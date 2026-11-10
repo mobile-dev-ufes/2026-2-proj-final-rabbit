@@ -1,9 +1,6 @@
 plugins {
     alias(libs.plugins.android.application)
-<<<<<<< HEAD
-=======
     alias(libs.plugins.ksp)
->>>>>>> master
 }
 
 android {
@@ -33,12 +30,9 @@ android {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
     }
-<<<<<<< HEAD
-=======
     buildFeatures {
         viewBinding = true
     }
->>>>>>> master
 }
 
 dependencies {
@@ -50,8 +44,6 @@ dependencies {
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.junit)
-<<<<<<< HEAD
-=======
 
     // room
     implementation("androidx.room:room-runtime:2.6.1")
@@ -72,5 +64,4 @@ dependencies {
 
     // Glide
     implementation("com.github.bumptech.glide:glide:4.16.0")
->>>>>>> master
 }
