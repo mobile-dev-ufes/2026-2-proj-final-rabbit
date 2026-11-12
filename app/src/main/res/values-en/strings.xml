@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App -->
+    <string name="app_tagline">Follow the clue. Dodge the burrow.</string>
+    <string name="app_tagline_caps">ONE PHONE, TWO TEAMS</string>
+
+    <!-- Common -->
+    <string name="action_back">Back</string>
+    <string name="action_menu">Open menu</string>
+    <string name="action_close_menu">Close menu</string>
+    <string name="team_orange">Orange</string>
+    <string name="team_green">Green</string>
+    <string name="team_orange_caps">ORANGE</string>
+    <string name="team_green_caps">GREEN</string>
+    <string name="score_format">%1$d / %2$d</string>
+    <string name="score_versus">%1$s %2$d × %3$d %4$s</string>
+
+    <!-- Splash -->
+    <string name="splash_subtitle">One phone, two teams.</string>
+    <string name="splash_loading">Preparing the burrow…</string>
+    <string name="splash_initials">R · A · B — team initials</string>
+    <string name="splash_view_widget">View Android widget</string>
+
+    <!-- Navigation drawer (no "Create teams" entry) -->
+    <string name="nav_home">Home</string>
+    <string name="nav_history">History</string>
+    <string name="nav_how_to_play">How to play</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Home -->
+    <string name="home_description">Team up and uncover the words.\nBut watch out for the burrow!</string>
+    <string name="home_new_game">New game</string>
+    <string name="home_pick_history">Pick history</string>
+    <string name="home_settings">Settings</string>
+    <string name="home_last_game_label">LAST GAME</string>
+    <string name="home_last_game_value">%1$s %2$d × %3$d %4$s</string>
+
+    <!-- Create teams -->
+    <string name="teams_title">Create teams</string>
+    <string name="teams_headline">One team, one ear.</string>
+    <string name="teams_subtitle">Choose the teams and their spymasters.</string>
+    <string name="teams_orange_header">Orange team</string>
+    <string name="teams_green_header">Green team</string>
+    <string name="teams_name_label">Team name</string>
+    <string name="teams_master_label">Spymaster</string>
+    <string name="teams_orange_name_default">Fire Ears</string>
+    <string name="teams_green_name_default">Lucky Clovers</string>
+    <string name="teams_orange_master_default">Rafa</string>
+    <string name="teams_green_master_default">Bia</string>
+    <string name="teams_password_label">Spymasters\' password</string>
+    <string name="teams_password_hint">At least 4 characters · example: RABBIT</string>
+    <string name="teams_start">Draw words and start</string>
+    <string name="teams_footer">25 words · 2 teams · 1 burrow to avoid</string>
+    <string name="teams_error_password_short">Use at least 4 characters</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_headline">Make it yours.</string>
+    <string name="settings_subtitle">A cozy burrow for everyone.</string>
+    <string name="settings_appearance">Appearance</string>
+    <string name="settings_theme_light">Light</string>
+    <string name="settings_theme_dark">Dark</string>
+    <string name="settings_theme_system">System</string>
+    <string name="settings_language">Language</string>
+    <string name="settings_language_pt" translatable="false">Português</string>
+    <string name="settings_language_en" translatable="false">English</string>
+    <string name="settings_note_title">More than just color.</string>
+    <string name="settings_note_body">Ears identify each team, too. Neutral cards have two ears; the assassin has a burrow.</string>
+    <string name="settings_footer">RABBIT · made to play together</string>
+
+    <!-- Spymaster clue -->
+    <string name="clue_title">Spymaster\'s clue</string>
+    <string name="clue_round_turn">ROUND %1$d · %2$s\'S TURN</string>
+    <string name="clue_your_turn">Your turn, %1$s.</string>
+    <string name="clue_private_notice">Only the spymaster can see this screen.\nThink of one word that connects your cards.</string>
+    <string name="clue_word_label">CLUE WORD</string>
+    <string name="clue_word_hint">One word, no spaces.</string>
+    <string name="clue_count_question">How many words?</string>
+    <string name="clue_preview_label">YOUR CLUE</string>
+    <string name="clue_format">%1$s · %2$d</string>
+    <string name="clue_view_key">View key</string>
+    <string name="clue_pass_to_team">Pass to team</string>
+
+    <!-- Board -->
+    <string name="board_title">Your turn to guess</string>
+    <string name="board_master_clue_label">SPYMASTER\'S CLUE</string>
+    <string name="board_progress">%1$d / %2$d</string>
+    <string name="board_team_orange_label">ORANGE</string>
+    <string name="board_team_green_label">GREEN</string>
+    <string name="board_view_key">View key</string>
+    <string name="board_choose_word">Choose %1$s</string>
+    <string name="board_end_turn">End turn</string>
+    <string name="board_tap_hint">Tap %1$s to reveal the first card.</string>
+    <string name="board_pick_correct_orange">%1$s belongs to the orange team. Nice pick!</string>
+    <string name="board_pick_correct_green">%1$s belongs to the green team. Nice pick!</string>
+
+    <!-- Card roles -->
+    <string name="card_role_correct">Hit</string>
+    <string name="card_role_neutral">Neutral</string>
+    <string name="card_role_opponent">Opponent\'s</string>
+    <string name="card_role_assassin">Assassin</string>
+
+    <!-- Spymaster access -->
+    <string name="access_title">Spymasters only</string>
+    <string name="access_headline">Team secret.</string>
+    <string name="access_description">Before opening the key, hand the phone to one of the spymasters.</string>
+    <string name="access_card_title">Protected key</string>
+    <string name="access_password_label">Spymasters\' password</string>
+    <string name="access_unlock">Unlock key</string>
+    <string name="access_back_without_opening">Go back without opening</string>
+    <string name="access_footer">Cards are locked again when you leave.</string>
+    <string name="access_error_wrong_password">Wrong password</string>
+
+    <!-- Key -->
+    <string name="key_title">Spymaster\'s key</string>
+    <string name="key_subtitle">The secret stays between the spymasters.</string>
+    <string name="key_unlocked_title">Unlocked for this visit</string>
+    <string name="key_unlocked_body">The key will be locked when you leave.</string>
+    <string name="key_summary">Orange %1$d · Green %2$d · Neutral %3$d · Burrow %4$d</string>
+    <string name="key_back_to_game">Back to game</string>
+
+    <!-- History -->
+    <string name="history_title">History</string>
+    <string name="history_headline">Every pick counts.</string>
+    <string name="history_last_game">Last game · %1$s × %2$s</string>
+    <string name="history_picks_rounds">%1$d picks · %2$d rounds</string>
+    <string name="history_search_hint">Search word…</string>
+    <string name="history_clear_search">Clear search</string>
+    <string name="history_filter_all">All</string>
+    <string name="history_filter_orange">Orange</string>
+    <string name="history_filter_green">Green</string>
+    <plurals name="history_results_found">
+        <item quantity="one">%d PICK FOUND</item>
+        <item quantity="other">%d PICKS FOUND</item>
+    </plurals>
+    <string name="history_item_meta">R%1$d · Clue %2$s (%3$d)</string>
+    <string name="history_view_result">View game result</string>
+    <string name="history_footer">Picks are saved so you can check them later.</string>
+    <string name="history_empty">No picks yet. Start a game!</string>
+    <string name="history_empty_search">No picks match your search.</string>
+
+    <!-- Result -->
+    <string name="result_title">Game over</string>
+    <string name="result_winner">%1$s won!</string>
+    <string name="result_assassin">%1$s found the burrow. Game over.</string>
+    <string name="result_all_found">%1$s found all their words. Game over.</string>
+    <string name="result_score_orange_label">ORANGE</string>
+    <string name="result_score_green_label">GREEN</string>
+    <string name="result_score_value">%1$d × %2$d</string>
+    <string name="result_chart_title">Hits per round</string>
+    <string name="result_round_short">R%1$d</string>
+    <string name="result_export_pdf">Export PDF</string>
+    <string name="result_share">Share</string>
+    <string name="result_new_game">New game</string>
+
+    <!-- Match summary -->
+    <string name="summary_title">Game summary</string>
+    <string name="summary_headline">Ready to save.</string>
+    <string name="summary_preview_caption">Summary preview for PDF or sharing.</string>
+    <string name="summary_winner_score">%1$s won · %2$d × %3$d</string>
+    <string name="summary_rounds_assassin">%1$d rounds · Win by assassin card</string>
+    <string name="summary_rounds_normal">%1$d rounds · Win by finding all words</string>
+    <string name="summary_round_entry">R%1$d · %2$s (%3$d)</string>
+    <string name="summary_back_to_result">Back to result</string>
+    <string name="summary_share_subject">RABBIT · game summary</string>
+    <string name="summary_share_chooser">Share summary</string>
+
+    <!-- Android widget -->
+    <string name="widget_title">Android · Widget</string>
+    <string name="widget_headline">Your next game starts here.</string>
+    <string name="widget_description">RABBIT on your Android home screen.</string>
+    <string name="widget_app_description">Start a new RABBIT game from the home screen.</string>
+    <string name="widget_cta_question">Ready to play?</string>
+    <string name="widget_last_game">Last game · %1$s %2$d × %3$d %4$s</string>
+    <string name="widget_play_now">Play now</string>
+    <string name="widget_open_app">Open RABBIT</string>
+
+    <!-- How to play -->
+    <string name="how_title">How to play</string>
+    <string name="how_headline">Follow the clue.</string>
+    <string name="how_subtitle">One clue. Many possibilities.</string>
+    <string name="how_step1_title">Team up</string>
+    <string name="how_step1_body">Form two teams: orange and green. Each team picks its spymaster.</string>
+    <string name="how_step2_title">The spymaster gives the clue</string>
+    <string name="how_step2_body">Only the spymasters see the key. They choose one clue word and say how many words it connects.</string>
+    <string name="how_step3_title">The team picks</string>
+    <string name="how_step3_body">Talk it over and choose the board words that match the clue.</string>
+    <string name="how_step4_title">Dodge the burrow</string>
+    <string name="how_step4_body">Find your team\'s words and avoid the assassin burrow: it ends the game.</string>
+    <string name="how_start">Let\'s play</string>
+    <string name="how_footer">One phone, two teams, everybody together.</string>
+</resources>

@@ -1,3 +1,191 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">codenames</string>
+    <!-- App -->
+    <string name="app_name" translatable="false">RABBIT</string>
+    <string name="app_tagline">Siga a dica. Fuja da toca.</string>
+    <string name="app_tagline_caps">UM CELULAR, DUAS EQUIPES</string>
+
+    <!-- Comum -->
+    <string name="action_back">Voltar</string>
+    <string name="action_menu">Abrir menu</string>
+    <string name="action_close_menu">Fechar menu</string>
+    <string name="team_orange">Laranja</string>
+    <string name="team_green">Verde</string>
+    <string name="team_orange_caps">LARANJA</string>
+    <string name="team_green_caps">VERDE</string>
+    <string name="score_format">%1$d / %2$d</string>
+    <string name="score_versus">%1$s %2$d × %3$d %4$s</string>
+
+    <!-- Abertura -->
+    <string name="splash_subtitle">Um celular, duas equipes.</string>
+    <string name="splash_loading">Preparando a toca…</string>
+    <string name="splash_initials">R · A · B — as iniciais da equipe</string>
+    <string name="splash_view_widget">Ver widget Android</string>
+
+    <!-- Menu lateral (sem "Criar equipes") -->
+    <string name="nav_home">Início</string>
+    <string name="nav_history">Histórico</string>
+    <string name="nav_how_to_play">Como jogar</string>
+    <string name="nav_settings">Configurações</string>
+
+    <!-- Início -->
+    <string name="home_description">Junte os times e descubra as palavras.\nMas cuidado com a toca!</string>
+    <string name="home_new_game">Nova partida</string>
+    <string name="home_pick_history">Histórico de escolhas</string>
+    <string name="home_settings">Configurações</string>
+    <string name="home_last_game_label">ÚLTIMA PARTIDA</string>
+    <string name="home_last_game_value">%1$s %2$d × %3$d %4$s</string>
+
+    <!-- Criar equipes -->
+    <string name="teams_title">Criar equipes</string>
+    <string name="teams_headline">Cada equipe, uma orelha.</string>
+    <string name="teams_subtitle">Escolham os times e seus mestres.</string>
+    <string name="teams_orange_header">Equipe laranja</string>
+    <string name="teams_green_header">Equipe verde</string>
+    <string name="teams_name_label">Nome da equipe</string>
+    <string name="teams_master_label">Mestre</string>
+    <string name="teams_orange_name_default">Orelhas de fogo</string>
+    <string name="teams_green_name_default">Trevos da sorte</string>
+    <string name="teams_orange_master_default">Rafa</string>
+    <string name="teams_green_master_default">Bia</string>
+    <string name="teams_password_label">Senha dos mestres</string>
+    <string name="teams_password_hint">Mínimo de 4 caracteres · exemplo: RABBIT</string>
+    <string name="teams_start">Sortear palavras e começar</string>
+    <string name="teams_footer">25 palavras · 2 equipes · 1 toca para evitar</string>
+    <string name="teams_error_password_short">Use pelo menos 4 caracteres</string>
+
+    <!-- Configurações -->
+    <string name="settings_title">Configurações</string>
+    <string name="settings_headline">Do seu jeito.</string>
+    <string name="settings_subtitle">Uma toca confortável para todo mundo.</string>
+    <string name="settings_appearance">Aparência</string>
+    <string name="settings_theme_light">Claro</string>
+    <string name="settings_theme_dark">Escuro</string>
+    <string name="settings_theme_system">Sistema</string>
+    <string name="settings_language">Idioma</string>
+    <string name="settings_note_title">Não é só sobre cor.</string>
+    <string name="settings_note_body">As orelhas também identificam os times. Neutras têm duas orelhas; a assassina, uma toca.</string>
+    <string name="settings_footer">RABBIT · feito para jogar junto</string>
+
+    <!-- Dica do mestre -->
+    <string name="clue_title">Dica do mestre</string>
+    <string name="clue_round_turn">RODADA %1$d · VEZ DO %2$s</string>
+    <string name="clue_your_turn">Sua vez, %1$s.</string>
+    <string name="clue_private_notice">Só o mestre pode ver esta tela.\nPense em uma palavra que conecte suas cartas.</string>
+    <string name="clue_word_label">PALAVRA-DICA</string>
+    <string name="clue_word_hint">Uma palavra, sem espaços.</string>
+    <string name="clue_count_question">Quantas palavras?</string>
+    <string name="clue_preview_label">SUA DICA</string>
+    <string name="clue_format">%1$s · %2$d</string>
+    <string name="clue_view_key">Ver gabarito</string>
+    <string name="clue_pass_to_team">Passar para a equipe</string>
+
+    <!-- Tabuleiro -->
+    <string name="board_title">Sua vez de adivinhar</string>
+    <string name="board_master_clue_label">DICA DO MESTRE</string>
+    <string name="board_progress">%1$d / %2$d</string>
+    <string name="board_team_orange_label">LARANJA</string>
+    <string name="board_team_green_label">VERDE</string>
+    <string name="board_view_key">Ver gabarito</string>
+    <string name="board_choose_word">Escolha %1$s</string>
+    <string name="board_end_turn">Encerrar vez</string>
+    <string name="board_tap_hint">Toque em %1$s para revelar a primeira carta.</string>
+    <string name="board_pick_correct_orange">%1$s é do time laranja. Boa escolha!</string>
+    <string name="board_pick_correct_green">%1$s é do time verde. Boa escolha!</string>
+
+    <!-- Papéis das cartas -->
+    <string name="card_role_correct">Acerto</string>
+    <string name="card_role_neutral">Neutra</string>
+    <string name="card_role_opponent">Do adversário</string>
+    <string name="card_role_assassin">Assassina</string>
+
+    <!-- Acesso dos mestres -->
+    <string name="access_title">Só para os mestres</string>
+    <string name="access_headline">Segredo de equipe.</string>
+    <string name="access_description">Antes de abrir o gabarito, passe o celular a um dos mestres.</string>
+    <string name="access_card_title">Gabarito protegido</string>
+    <string name="access_password_label">Senha dos mestres</string>
+    <string name="access_unlock">Desbloquear gabarito</string>
+    <string name="access_back_without_opening">Voltar sem abrir</string>
+    <string name="access_footer">As cartas são bloqueadas novamente ao sair.</string>
+    <string name="access_error_wrong_password">Senha incorreta</string>
+
+    <!-- Gabarito -->
+    <string name="key_title">Gabarito do mestre</string>
+    <string name="key_subtitle">O segredo fica entre os mestres.</string>
+    <string name="key_unlocked_title">Desbloqueado nesta visita</string>
+    <string name="key_unlocked_body">Ao sair, o gabarito será bloqueado.</string>
+    <string name="key_summary">Laranja %1$d · Verde %2$d · Neutras %3$d · Toca %4$d</string>
+    <string name="key_back_to_game">Voltar ao jogo</string>
+
+    <!-- Histórico -->
+    <string name="history_title">Histórico</string>
+    <string name="history_headline">Cada escolha conta.</string>
+    <string name="history_last_game">Última partida · %1$s × %2$s</string>
+    <string name="history_picks_rounds">%1$d escolhas · %2$d rodadas</string>
+    <string name="history_search_hint">Buscar palavra…</string>
+    <string name="history_clear_search">Limpar busca</string>
+    <string name="history_filter_all">Todas</string>
+    <string name="history_filter_orange">Laranja</string>
+    <string name="history_filter_green">Verde</string>
+    <plurals name="history_results_found">
+        <item quantity="one">%d ESCOLHA ENCONTRADA</item>
+        <item quantity="other">%d ESCOLHAS ENCONTRADAS</item>
+    </plurals>
+    <string name="history_item_meta">R%1$d · Dica %2$s (%3$d)</string>
+    <string name="history_view_result">Ver resultado da partida</string>
+    <string name="history_footer">As escolhas ficam salvas para consultar depois.</string>
+    <string name="history_empty">Nenhuma escolha ainda. Comece uma partida!</string>
+    <string name="history_empty_search">Nenhuma escolha encontrada para a busca.</string>
+
+    <!-- Resultado -->
+    <string name="result_title">Fim de partida</string>
+    <string name="result_winner">%1$s venceu!</string>
+    <string name="result_assassin">%1$s encontrou a toca. Fim de jogo.</string>
+    <string name="result_all_found">%1$s encontrou todas as palavras. Fim de jogo.</string>
+    <string name="result_score_orange_label">LARANJA</string>
+    <string name="result_score_green_label">VERDE</string>
+    <string name="result_score_value">%1$d × %2$d</string>
+    <string name="result_chart_title">Acertos por rodada</string>
+    <string name="result_round_short">R%1$d</string>
+    <string name="result_export_pdf">Exportar PDF</string>
+    <string name="result_share">Compartilhar</string>
+    <string name="result_new_game">Nova partida</string>
+
+    <!-- Resumo da partida -->
+    <string name="summary_title">Resumo da partida</string>
+    <string name="summary_headline">Pronto para guardar.</string>
+    <string name="summary_preview_caption">Prévia do resumo para PDF ou compartilhamento.</string>
+    <string name="summary_winner_score">%1$s venceu · %2$d × %3$d</string>
+    <string name="summary_rounds_assassin">%1$d rodadas · Vitória pela carta assassina</string>
+    <string name="summary_rounds_normal">%1$d rodadas · Vitória por encontrar todas as palavras</string>
+    <string name="summary_round_entry">R%1$d · %2$s (%3$d)</string>
+    <string name="summary_back_to_result">Voltar ao resultado</string>
+    <string name="summary_share_subject">RABBIT · resumo da partida</string>
+    <string name="summary_share_chooser">Compartilhar resumo</string>
+
+    <!-- Widget Android -->
+    <string name="widget_title">Android · Widget</string>
+    <string name="widget_headline">A próxima partida começa aqui.</string>
+    <string name="widget_description">RABBIT na tela inicial do Android.</string>
+    <string name="widget_app_description">Comece uma nova partida de RABBIT pela tela inicial.</string>
+    <string name="widget_cta_question">Bora jogar?</string>
+    <string name="widget_last_game">Última partida · %1$s %2$d × %3$d %4$s</string>
+    <string name="widget_play_now">Jogar agora</string>
+    <string name="widget_open_app">Abrir RABBIT</string>
+
+    <!-- Como jogar -->
+    <string name="how_title">Como jogar</string>
+    <string name="how_headline">Siga a dica.</string>
+    <string name="how_subtitle">Uma pista. Muitas possibilidades.</string>
+    <string name="how_step1_title">Juntem as equipes</string>
+    <string name="how_step1_body">Formem dois times: laranja e verde. Cada equipe escolhe seu mestre.</string>
+    <string name="how_step2_title">O mestre dá a dica</string>
+    <string name="how_step2_body">Só o mestre vê o gabarito. Ele escolhe uma palavra-dica e diz quantas palavras ela conecta.</string>
+    <string name="how_step3_title">A equipe escolhe</string>
+    <string name="how_step3_body">Conversem e escolham as palavras do tabuleiro que combinam com a dica.</string>
+    <string name="how_step4_title">Fujam da toca</string>
+    <string name="how_step4_body">Encontrem as palavras da sua equipe e evitem a toca assassina: ela encerra a partida.</string>
+    <string name="how_start">Vamos jogar</string>
+    <string name="how_footer">Um celular, duas equipes, todo mundo junto.</string>
 </resources>
