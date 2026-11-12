@@ -4,13 +4,13 @@ plugins {
 }
 
 android {
-    namespace = "com.mobile.codenames"
+    namespace = "com.mobile.rabbit"
     compileSdk {
         version = release(37)
     }
 
     defaultConfig {
-        applicationId = "com.mobile.codenames"
+        applicationId = "com.mobile.rabbit"
         minSdk = 31
         targetSdk = 37
         versionCode = 1

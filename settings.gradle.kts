@@ -22,6 +22,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "codenames"
+rootProject.name = "rabbit"
 include(":app")
  

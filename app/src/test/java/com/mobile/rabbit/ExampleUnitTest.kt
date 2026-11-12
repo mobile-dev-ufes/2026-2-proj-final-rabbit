@@ -1,4 +1,4 @@
-package com.mobile.codenames
+package com.mobile.rabbit
 
 import org.junit.Test
 
