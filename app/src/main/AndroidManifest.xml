@@ -14,7 +14,7 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Rabbit">
         <activity
-            android:name=".SplashScreen"
+            android:name=".view.ui.SplashActivity"
             android:exported="true"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
@@ -23,6 +23,44 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <activity
+            android:name=".view.ui.MainActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".view.ui.CriarEquipesActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Rabbit"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".view.ui.CriarEquipeActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Rabbit"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".view.ui.HistoricoActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".view.ui.DicasActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".view.ui.JogoActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".view.ui.GabaritoSenhaActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".view.ui.GabaritoActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".view.ui.ResultadoActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>
