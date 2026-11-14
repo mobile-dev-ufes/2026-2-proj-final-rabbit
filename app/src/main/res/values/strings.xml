@@ -63,6 +63,8 @@
     <string name="settings_theme_dark">Escuro</string>
     <string name="settings_theme_system">Sistema</string>
     <string name="settings_language">Idioma</string>
+    <string name="settings_language_pt" translatable="false">Português</string>
+    <string name="settings_language_en" translatable="false">English</string>
     <string name="settings_note_title">Não é só sobre cor.</string>
     <string name="settings_note_body">As orelhas também identificam os times. Neutras têm duas orelhas; a assassina, uma toca.</string>
     <string name="settings_footer">RABBIT · feito para jogar junto</string>
