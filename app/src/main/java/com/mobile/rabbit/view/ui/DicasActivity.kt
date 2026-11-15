@@ -12,9 +12,14 @@ class DicasActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.activity_dicas)
+
+        val paddingExtra = (24 * resources.displayMetrics.density).toInt()
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
+            v.setPadding(
+                systemBars.left + paddingExtra, systemBars.top + paddingExtra,
+                systemBars.right + paddingExtra, systemBars.bottom + paddingExtra
+            )
             insets
         }
     }

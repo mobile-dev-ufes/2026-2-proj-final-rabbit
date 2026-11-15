@@ -22,7 +22,7 @@ class SplashActivity : AppCompatActivity() {
         }
 
         Handler(Looper.getMainLooper()).postDelayed({
-            startActivity(Intent(this, HistoricoActivity::class.java))
+            startActivity(Intent(this, GabaritoSenhaActivity::class.java))
             finish()
         }, 2000)
     }

@@ -17,10 +17,8 @@ class GabaritoActivity : AppCompatActivity() {
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(
-                systemBars.left + paddingExtra,
-                systemBars.top + paddingExtra,
-                systemBars.right + paddingExtra,
-                systemBars.bottom + paddingExtra
+                systemBars.left + paddingExtra, systemBars.top + paddingExtra,
+                systemBars.right + paddingExtra, systemBars.bottom + paddingExtra
             )
             insets
         }

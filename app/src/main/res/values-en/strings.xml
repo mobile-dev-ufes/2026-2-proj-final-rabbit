@@ -208,4 +208,6 @@
 
     <!-- Default value and log -->
     <string name="default_value">NONE</string>
+    <string name="type_password">Type the password</string>
+
 </resources>
