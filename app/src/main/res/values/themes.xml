@@ -6,4 +6,21 @@
     </style>
 
     <style name="Theme.Rabbit" parent="Base.Theme.Rabbit" />
+
+    <style name="BoardCardStyle">
+        <!-- Largura 0dp + columnWeight 1 garante 5 colunas de tamanhos idênticos -->
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">64dp</item>
+        <item name="android:layout_columnWeight">1</item>
+        <item name="android:layout_margin">2dp</item>
+
+        <!-- Visual da carta -->
+        <item name="android:background">@drawable/corner_with_stroke_surface_color</item>
+        <item name="android:gravity">center</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:paddingHorizontal">4dp</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
 </resources>

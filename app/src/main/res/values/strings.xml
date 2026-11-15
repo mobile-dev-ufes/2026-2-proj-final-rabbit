@@ -94,6 +94,7 @@
     <string name="board_tap_hint">Toque em %1$s para revelar a primeira carta.</string>
     <string name="board_pick_correct_orange">%1$s é do time laranja. Boa escolha!</string>
     <string name="board_pick_correct_green">%1$s é do time verde. Boa escolha!</string>
+    <string name="board_share_title">Compartilhar mapa</string>
 
     <!-- Papéis das cartas -->
     <string name="card_role_correct">Acerto</string>
@@ -234,4 +235,7 @@
         libero vel nunc consequat, quis tincidunt nisl eleifend. Cras bibendum enim a justo luctus
         vestibulum. Fusce dictum libero quis erat maximus, vitae volutpat diam dignissim.
     </string>
+
+    <!-- Valores padrões e log -->
+    <string name="default_value">NONE</string>
 </resources>

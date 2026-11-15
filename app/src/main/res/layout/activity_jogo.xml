@@ -5,6 +5,190 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".view.ui.JogoActivity">
+    tools:context=".view.ui.JogoActivity"
+    android:background="@color/background">
+
+    <!-- NAVBAR -->
+    <LinearLayout
+        android:id="@+id/linear_navbar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        android:layout_marginVertical="10dp"
+        android:orientation="horizontal"
+        android:gravity="center">
+
+        <ImageView
+            android:id="@+id/img_left_arrow"
+            android:layout_width="30dp"
+            android:layout_height="30dp"
+            android:src="@drawable/left_arrow"/>
+
+        <TextView
+            android:id="@+id/text_board_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingHorizontal="30dp"
+            android:text="@string/board_title"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- informacoes da rodada e turno de que equipe -->
+    <LinearLayout
+        android:id="@+id/linear_round_info"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/corner_orange_container_color"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/linear_navbar"
+        android:paddingVertical="5dp"
+        android:paddingHorizontal="20dp"
+        android:layout_marginVertical="10dp"
+        android:orientation="horizontal"
+        android:gravity="center">
+
+        <ImageView
+            android:id="@+id/img_carrot"
+            android:layout_width="30dp"
+            android:layout_height="30dp"
+            android:src="@drawable/carrot"
+            />
+
+        <TextView
+            android:id="@+id/text_round_info"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingHorizontal="30dp"
+            android:text="@string/clue_round_turn"
+            android:textSize="15sp"
+            />
+    </LinearLayout>
+
+    <!-- informacoes sobre a dica do mestre -->
+    <LinearLayout
+        android:id="@+id/linear_master_clue"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginVertical="10dp"
+        android:background="@drawable/corner_outline_color"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="20dp"
+        android:paddingVertical="8dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/linear_round_info">
+
+        <LinearLayout
+            android:id="@+id/linear_master_clue_left"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/text_board_master_clue_label_top"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:letterSpacing="0.05"
+                android:text="@string/board_master_clue_label"
+                android:textAllCaps="true"
+                android:textColor="#6E5D4F"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/text_board_master_clue_label_bottom"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="@string/default_value"
+                android:textColor="#2C221E"
+                android:textSize="22sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- Texto da direita (0 / 3) -->
+        <TextView
+            android:id="@+id/linear_master_clue_right"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/board_progress"
+            android:textColor="#2C221E"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- Tabuleiro -->
+    <GridLayout
+        android:id="@+id/grid_board"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:columnCount="5"
+        android:rowCount="5"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/linear_master_clue">
+
+        <!-- Linha 1 -->
+        <TextView android:id="@+id/card_0" style="@style/BoardCardStyle" android:text="@string/default_value" />
+        <TextView android:id="@+id/card_1" style="@style/BoardCardStyle" android:text="@string/default_value" />
+        <TextView android:id="@+id/card_2" style="@style/BoardCardStyle" android:text="@string/default_value" />
+        <TextView android:id="@+id/card_3" style="@style/BoardCardStyle" android:text="@string/default_value" />
+        <TextView android:id="@+id/card_4" style="@style/BoardCardStyle" android:text="@string/default_value" />
+
+        <!-- Linha 2 -->
+        <TextView android:id="@+id/card_5" style="@style/BoardCardStyle" android:text="@string/default_value" />
+        <TextView android:id="@+id/card_6" style="@style/BoardCardStyle" android:text="@string/default_value" />
+        <TextView android:id="@+id/card_7" style="@style/BoardCardStyle" android:text="@string/default_value" />
+        <TextView android:id="@+id/card_8" style="@style/BoardCardStyle" android:text="@string/default_value" />
+        <TextView android:id="@+id/card_9" style="@style/BoardCardStyle" android:text="@string/default_value" />
+
+        <!-- Linha 3 -->
+        <TextView android:id="@+id/card_10" style="@style/BoardCardStyle" android:text="@string/default_value" />
+        <TextView android:id="@+id/card_11" style="@style/BoardCardStyle" android:text="@string/default_value" />
+        <TextView android:id="@+id/card_12" style="@style/BoardCardStyle" android:text="@string/default_value" />
+        <TextView android:id="@+id/card_13" style="@style/BoardCardStyle" android:text="@string/default_value" />
+        <TextView android:id="@+id/card_14" style="@style/BoardCardStyle" android:text="@string/default_value" />
+
+        <!-- Linha 4 -->
+        <TextView android:id="@+id/card_15" style="@style/BoardCardStyle" android:text="@string/default_value" />
+        <TextView android:id="@+id/card_16" style="@style/BoardCardStyle" android:text="@string/default_value" />
+        <TextView android:id="@+id/card_17" style="@style/BoardCardStyle" android:text="@string/default_value" />
+        <TextView android:id="@+id/card_18" style="@style/BoardCardStyle" android:text="@string/default_value" />
+        <TextView android:id="@+id/card_19" style="@style/BoardCardStyle" android:text="@string/default_value" />
+
+        <!-- Linha 5 -->
+        <TextView android:id="@+id/card_20" style="@style/BoardCardStyle" android:text="@string/default_value" />
+        <TextView android:id="@+id/card_21" style="@style/BoardCardStyle" android:text="@string/default_value" />
+        <TextView android:id="@+id/card_22" style="@style/BoardCardStyle" android:text="@string/default_value" />
+        <TextView android:id="@+id/card_23" style="@style/BoardCardStyle" android:text="@string/default_value" />
+        <TextView android:id="@+id/card_24" style="@style/BoardCardStyle" android:text="@string/default_value" />
+    </GridLayout>
+
+    <!-- botao do mapa -->
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/button_share_map"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/corner_with_stroke_surface_color"
+        android:stateListAnimator="@null"
+        android:text="@string/board_share_title"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        />
+
+
+
+
+
+
+
+
 
 </androidx.constraintlayout.widget.ConstraintLayout>
