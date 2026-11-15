@@ -259,4 +259,5 @@
 
     <!-- Valores padrões e log -->
     <string name="default_value">NONE</string>
+    <string name="type_password">Digite a senha</string>
 </resources>
