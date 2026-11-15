@@ -124,23 +124,30 @@
 
     <!-- History -->
     <string name="history_title">History</string>
-    <string name="history_headline">Every pick counts.</string>
-    <string name="history_last_game">Last game · %1$s × %2$s</string>
-    <string name="history_picks_rounds">%1$d picks · %2$d rounds</string>
-    <string name="history_search_hint">Search word…</string>
-    <string name="history_clear_search">Clear search</string>
+    <string name="history_headline">Every game counts.</string>
+    <string name="history_subtitle">Browse each team\'s games.</string>
+    <string name="history_search_hint">Search team…</string>
     <string name="history_filter_all">All</string>
     <string name="history_filter_orange">Orange</string>
     <string name="history_filter_green">Green</string>
     <plurals name="history_results_found">
-        <item quantity="one">%d PICK FOUND</item>
-        <item quantity="other">%d PICKS FOUND</item>
+        <item quantity="one">%d GAME FOUND</item>
+        <item quantity="other">%d GAMES FOUND</item>
     </plurals>
-    <string name="history_item_meta">R%1$d · Clue %2$s (%3$d)</string>
+    <string name="history_status_finished">Finished</string>
+    <string name="history_item_meta">Game %1$02d · %2$s</string>
+    <plurals name="history_rounds">
+        <item quantity="one">%d round</item>
+        <item quantity="other">%d rounds</item>
+    </plurals>
+    <string name="history_item_score">%1$s %2$d × %3$d %4$s</string>
+    <!-- %1$s = winning color in lowercase (orange / green) -->
+    <string name="history_outcome_assassin">%1$s team wins · Burrow revealed</string>
+    <string name="history_outcome_all_found">%1$s team wins · All words found</string>
     <string name="history_view_result">View game result</string>
-    <string name="history_footer">Picks are saved so you can check them later.</string>
-    <string name="history_empty">No picks yet. Start a game!</string>
-    <string name="history_empty_search">No picks match your search.</string>
+    <string name="history_footer">Check teams, score and game result.</string>
+    <string name="history_empty">No games saved yet.</string>
+    <string name="history_empty_search">No games match your search.</string>
 
     <!-- Result -->
     <string name="result_title">Game over</string>
@@ -155,6 +162,12 @@
     <string name="result_export_pdf">Export PDF</string>
     <string name="result_share">Share</string>
     <string name="result_new_game">New game</string>
+    <!-- %1$s = losing color in lowercase (orange / green) -->
+    <string name="result_subtitle_assassin">The %1$s team found the burrow. Game over.</string>
+    <!-- %1$s = winning color in lowercase -->
+    <string name="result_subtitle_all_found">The %1$s team found all their words. Game over.</string>
+    <string name="result_btn_history">History</string>
+    <string name="result_btn_home">Home</string>
 
     <!-- Match summary -->
     <string name="summary_title">Game summary</string>

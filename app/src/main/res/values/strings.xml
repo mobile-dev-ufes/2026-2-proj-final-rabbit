@@ -125,23 +125,30 @@
 
     <!-- Histórico -->
     <string name="history_title">Histórico</string>
-    <string name="history_headline">Cada escolha conta.</string>
-    <string name="history_last_game">Última partida · %1$s × %2$s</string>
-    <string name="history_picks_rounds">%1$d escolhas · %2$d rodadas</string>
-    <string name="history_search_hint">Buscar palavra…</string>
-    <string name="history_clear_search">Limpar busca</string>
+    <string name="history_headline">Cada partida conta.</string>
+    <string name="history_subtitle">Consulte as partidas de cada equipe.</string>
+    <string name="history_search_hint">Buscar equipe…</string>
     <string name="history_filter_all">Todas</string>
     <string name="history_filter_orange">Laranja</string>
     <string name="history_filter_green">Verde</string>
     <plurals name="history_results_found">
-        <item quantity="one">%d ESCOLHA ENCONTRADA</item>
-        <item quantity="other">%d ESCOLHAS ENCONTRADAS</item>
+        <item quantity="one">%d PARTIDA ENCONTRADA</item>
+        <item quantity="other">%d PARTIDAS ENCONTRADAS</item>
     </plurals>
-    <string name="history_item_meta">R%1$d · Dica %2$s (%3$d)</string>
+    <string name="history_status_finished">Finalizada</string>
+    <string name="history_item_meta">Partida %1$02d · %2$s</string>
+    <plurals name="history_rounds">
+        <item quantity="one">%d rodada</item>
+        <item quantity="other">%d rodadas</item>
+    </plurals>
+    <string name="history_item_score">%1$s %2$d × %3$d %4$s</string>
+    <!-- %1$s = cor vencedora em minúsculas (laranja / verde) -->
+    <string name="history_outcome_assassin">Vitória do %1$s · Toca revelada</string>
+    <string name="history_outcome_all_found">Vitória do %1$s · Todas as palavras encontradas</string>
     <string name="history_view_result">Ver resultado da partida</string>
-    <string name="history_footer">As escolhas ficam salvas para consultar depois.</string>
-    <string name="history_empty">Nenhuma escolha ainda. Comece uma partida!</string>
-    <string name="history_empty_search">Nenhuma escolha encontrada para a busca.</string>
+    <string name="history_footer">Consulte equipes, placar e resultado da partida.</string>
+    <string name="history_empty">Nenhuma partida salva ainda.</string>
+    <string name="history_empty_search">Nenhuma partida encontrada para a busca.</string>
 
     <!-- Resultado -->
     <string name="result_title">Fim de partida</string>
@@ -156,6 +163,12 @@
     <string name="result_export_pdf">Exportar PDF</string>
     <string name="result_share">Compartilhar</string>
     <string name="result_new_game">Nova partida</string>
+    <!-- %1$s = cor perdedora em minúsculas (laranja / verde) -->
+    <string name="result_subtitle_assassin">O %1$s encontrou a toca. Fim de jogo.</string>
+    <!-- %1$s = cor vencedora em minúsculas -->
+    <string name="result_subtitle_all_found">O %1$s encontrou todas as palavras. Fim de jogo.</string>
+    <string name="result_btn_history">Histórico</string>
+    <string name="result_btn_home">Início</string>
 
     <!-- Resumo da partida -->
     <string name="summary_title">Resumo da partida</string>
@@ -183,6 +196,10 @@
     <string name="how_title">Como jogar</string>
     <string name="how_headline">Siga a dica.</string>
     <string name="how_subtitle">Uma pista. Muitas possibilidades.</string>
+    <string name="how_number1" translatable="false">01</string>
+    <string name="how_number2" translatable="false">02</string>
+    <string name="how_number3" translatable="false">03</string>
+    <string name="how_number4" translatable="false">04</string>
     <string name="how_step1_title">Juntem as equipes</string>
     <string name="how_step1_body">Formem dois times: laranja e verde. Cada equipe escolhe seu mestre.</string>
     <string name="how_step2_title">O mestre dá a dica</string>
@@ -193,6 +210,8 @@
     <string name="how_step4_body">Encontrem as palavras da sua equipe e evitem a toca assassina: ela encerra a partida.</string>
     <string name="how_start">Vamos jogar</string>
     <string name="how_footer">Um celular, duas equipes, todo mundo junto.</string>
+
+
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
     <!-- Strings used for fragments for navigation -->
