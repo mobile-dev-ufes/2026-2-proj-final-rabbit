@@ -96,6 +96,7 @@
     <string name="board_pick_correct_green">%1$s é do time verde. Boa escolha!</string>
     <string name="board_share_title">Compartilhar mapa</string>
 
+
     <!-- Papéis das cartas -->
     <string name="card_role_correct">Acerto</string>
     <string name="card_role_neutral">Neutra</string>
@@ -120,6 +121,7 @@
     <string name="key_unlocked_body">Ao sair, o gabarito será bloqueado.</string>
     <string name="key_summary">Laranja %1$d · Verde %2$d · Neutras %3$d · Toca %4$d</string>
     <string name="key_back_to_game">Voltar ao jogo</string>
+    <string name="key_share">Compartilhar mapa com o gabarito</string>
 
     <!-- Histórico -->
     <string name="history_title">Histórico</string>

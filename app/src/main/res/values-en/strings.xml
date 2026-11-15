@@ -119,6 +119,8 @@
     <string name="key_unlocked_body">The key will be locked when you leave.</string>
     <string name="key_summary">Orange %1$d · Green %2$d · Neutral %3$d · Burrow %4$d</string>
     <string name="key_back_to_game">Back to game</string>
+    <string name="key_share">Share map with keys</string>
+
 
     <!-- History -->
     <string name="history_title">History</string>
