@@ -7,7 +7,6 @@
     android:layout_height="match_parent"
     tools:context=".view.ui.SplashActivity"
     android:background="@color/background"
-    android:padding="30dp"
     >
 
     <ImageView

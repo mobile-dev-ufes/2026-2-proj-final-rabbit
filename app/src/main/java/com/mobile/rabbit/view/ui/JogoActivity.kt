@@ -14,7 +14,6 @@ class JogoActivity : AppCompatActivity() {
         setContentView(R.layout.activity_jogo)
 
         val paddingExtra = (24 * resources.displayMetrics.density).toInt()
-
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(
