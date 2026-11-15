@@ -93,6 +93,7 @@
     <string name="board_tap_hint">Tap %1$s to reveal the first card.</string>
     <string name="board_pick_correct_orange">%1$s belongs to the orange team. Nice pick!</string>
     <string name="board_pick_correct_green">%1$s belongs to the green team. Nice pick!</string>
+    <string name="board_share_title">Share map</string>
 
     <!-- Card roles -->
     <string name="card_role_correct">Hit</string>
@@ -118,6 +119,8 @@
     <string name="key_unlocked_body">The key will be locked when you leave.</string>
     <string name="key_summary">Orange %1$d · Green %2$d · Neutral %3$d · Burrow %4$d</string>
     <string name="key_back_to_game">Back to game</string>
+    <string name="key_share">Share map with keys</string>
+
 
     <!-- History -->
     <string name="history_title">History</string>
@@ -202,4 +205,7 @@
     <string name="how_step4_body">Find your team\'s words and avoid the assassin burrow: it ends the game.</string>
     <string name="how_start">Let\'s play</string>
     <string name="how_footer">One phone, two teams, everybody together.</string>
+
+    <!-- Default value and log -->
+    <string name="default_value">NONE</string>
 </resources>
