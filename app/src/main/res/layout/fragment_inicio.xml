@@ -1,14 +1,130 @@
 <?xml version="1.0" encoding="utf-8"?>
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     tools:context=".view.fragments.InicioFragment">
 
-    <!-- TODO: Update blank fragment layout -->
-    <TextView
+    <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:text="@string/hello_blank_fragment" />
+        android:background="@color/background"
+        android:padding="30dp">
+
+        <!-- Container vertical que centraliza e empilha todos os elementos no meio -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center_horizontal"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent">
+
+            <!-- Logo -->
+            <ImageView
+                android:id="@+id/img_rabbit_logo"
+                android:layout_width="150dp"
+                android:layout_height="150dp"
+                android:layout_marginBottom="16dp"
+                android:src="@drawable/rabbit" />
+
+            <!-- Tipografia -->
+            <ImageView
+                android:id="@+id/img_rabbit_tipografia"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:padding="10dp"
+                android:src="@drawable/logo" />
+
+            <!-- Tagline -->
+            <TextView
+                android:id="@+id/text_app_tagline"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:paddingBottom="5dp"
+                android:text="@string/app_tagline"
+                android:textStyle="bold" />
+
+            <!-- Descrição -->
+            <TextView
+                android:id="@+id/text_app_tagline_caps"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textAlignment="center"
+                android:text="@string/home_description" />
+
+            <!-- Ações e Botões -->
+            <LinearLayout
+                android:id="@+id/linear_bottom_actions"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="30dp"
+                android:orientation="vertical">
+
+                <!-- Botão Principal Verde -->
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btn_create_teams"
+                    android:layout_width="match_parent"
+                    android:layout_height="54dp"
+                    android:layout_marginBottom="12dp"
+                    android:background="@drawable/corner_dark_green"
+                    android:stateListAnimator="@null"
+                    android:text="@string/teams_title"
+                    android:textAllCaps="false"
+                    android:textColor="@color/on_primary"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <!-- Botão Secundário -->
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btn_history"
+                    android:layout_width="match_parent"
+                    android:layout_height="54dp"
+                    android:background="@drawable/corner_with_stroke_surface_color"
+                    android:stateListAnimator="@null"
+                    android:text="@string/history_title"
+                    android:textAllCaps="false"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <!-- Informações da última partida -->
+                <LinearLayout
+                    android:id="@+id/preview"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    android:background="@drawable/bg_card_beige"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:paddingVertical="20dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="5dp"
+                        android:text="@string/home_last_game_label"
+                        android:textColor="@color/on_background"
+                        android:textSize="10sp" />
+
+                    <TextView
+                        android:id="@+id/previewText"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/on_background"
+                        android:textSize="20sp"
+                        android:textStyle="bold"
+                        tools:text="@string/home_last_game_value" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
 
 </FrameLayout>
