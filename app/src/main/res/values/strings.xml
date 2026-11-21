@@ -28,6 +28,19 @@
     <string name="nav_how_to_play">Como jogar</string>
     <string name="nav_settings">Configurações</string>
 
+    <!-- Rótulos de navegação -->
+    <string name="nav_label_splash">Abertura</string>
+    <string name="nav_label_inicio">Início</string>
+    <string name="nav_label_criar_equipes">Criar equipes</string>
+    <string name="nav_label_config">Configurações</string>
+    <string name="nav_label_como_jogar">Como jogar</string>
+    <string name="nav_label_historico">Histórico</string>
+    <string name="nav_label_dicas">Dica do mestre</string>
+    <string name="nav_label_jogo">Tabuleiro</string>
+    <string name="nav_label_gabarito_senha">Acesso dos mestres</string>
+    <string name="nav_label_gabarito">Gabarito</string>
+    <string name="nav_label_resultado">Resultado</string>
+
     <!-- Início -->
     <string name="home_description">Junte os times e descubra as palavras.\nMas cuidado com a toca!</string>
     <string name="home_new_game">Nova partida</string>
@@ -210,7 +223,6 @@
     <string name="how_step4_body">Encontrem as palavras da sua equipe e evitem a toca assassina: ela encerra a partida.</string>
     <string name="how_start">Vamos jogar</string>
     <string name="how_footer">Um celular, duas equipes, todo mundo junto.</string>
-
 
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>

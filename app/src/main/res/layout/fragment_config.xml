@@ -4,7 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/background"
-    tools:context=".view.fragments.ConfigFragment">
+    tools:context=".view.ui.ConfigFragment">
 
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
@@ -18,15 +18,11 @@
             android:orientation="vertical"
             android:padding="30dp">
 
-            <TextView
-                android:id="@+id/title"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:paddingBottom="25dp"
-                android:text="@string/settings_title"
-                android:textColor="@color/on_background"
-                android:textSize="25sp"
-                android:textStyle="bold" />
+            <include
+                android:id="@+id/cabecalho"
+                layout="@layout/layout_cabecalho"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
 
             <TextView
                 android:id="@+id/headline"

@@ -5,6 +5,7 @@
     <uses-permission android:name="android.permission.INTERNET" />
 
     <application
+        android:name=".RabbitApplication"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
@@ -13,8 +14,9 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.Rabbit">
+
         <activity
-            android:name=".view.ui.SplashActivity"
+            android:name=".view.ui.PreparacaoActivity"
             android:exported="true"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
@@ -23,44 +25,20 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
         <activity
-            android:name=".view.ui.MainActivity"
+            android:name=".view.ui.PartidaActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
-        <activity
-            android:name=".view.ui.CriarEquipesActivity"
-            android:exported="false"
-            android:theme="@style/Theme.Rabbit"
-            android:windowSoftInputMode="adjustResize" />
-        <activity
-            android:name=".view.ui.CriarEquipeActivity"
-            android:exported="false"
-            android:theme="@style/Theme.Rabbit"
-            android:windowSoftInputMode="adjustResize" />
-        <activity
-            android:name=".view.ui.HistoricoActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
-        <activity
-            android:name=".view.ui.DicasActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
-        <activity
-            android:name=".view.ui.JogoActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
-        <activity
-            android:name=".view.ui.GabaritoSenhaActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
-        <activity
-            android:name=".view.ui.GabaritoActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
-        <activity
-            android:name=".view.ui.ResultadoActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
+
+        <service
+            android:name="androidx.appcompat.app.AppLocalesMetadataHolderService"
+            android:enabled="false"
+            android:exported="false">
+            <meta-data
+                android:name="autoStoreLocales"
+                android:value="true" />
+        </service>
     </application>
 
 </manifest>
