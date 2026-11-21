@@ -66,6 +66,9 @@
     <string name="teams_start">Sortear palavras e começar</string>
     <string name="teams_footer">25 palavras · 2 equipes · 1 toca para evitar</string>
     <string name="teams_error_password_short">Use pelo menos 4 caracteres</string>
+    <string name="teams_error_name_required">Informe o nome da equipe</string>
+    <string name="teams_error_master_required">Informe o nome do mestre</string>
+    <string name="teams_error_names_equal">As equipes precisam ter nomes diferentes</string>
 
     <!-- Configurações -->
     <string name="settings_title">Configurações</string>

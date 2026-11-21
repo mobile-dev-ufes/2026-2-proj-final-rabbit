@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <!-- Create teams: validation -->
-    <string name="teams_error_name_required">Enter the team name</string>
-    <string name="teams_error_master_required">Enter the master\'s name</string>
-    <string name="teams_error_names_equal">Teams must have different names</string>
-</resources>

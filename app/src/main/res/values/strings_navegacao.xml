@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <!-- Criar equipes: validação -->
-    <string name="teams_error_name_required">Informe o nome da equipe</string>
-    <string name="teams_error_master_required">Informe o nome do mestre</string>
-    <string name="teams_error_names_equal">As equipes precisam ter nomes diferentes</string>
-</resources>
