@@ -27,6 +27,19 @@
     <string name="nav_how_to_play">How to play</string>
     <string name="nav_settings">Settings</string>
 
+    <!-- Navigation labels -->
+    <string name="nav_label_splash">Splash</string>
+    <string name="nav_label_inicio">Home</string>
+    <string name="nav_label_criar_equipes">Create teams</string>
+    <string name="nav_label_config">Settings</string>
+    <string name="nav_label_como_jogar">How to play</string>
+    <string name="nav_label_historico">History</string>
+    <string name="nav_label_dicas">Spymaster\'s clue</string>
+    <string name="nav_label_jogo">Board</string>
+    <string name="nav_label_gabarito_senha">Spymasters access</string>
+    <string name="nav_label_gabarito">Key</string>
+    <string name="nav_label_resultado">Result</string>
+
     <!-- Home -->
     <string name="home_description">Team up and uncover the words.\nBut watch out for the burrow!</string>
     <string name="home_new_game">New game</string>
@@ -52,6 +65,9 @@
     <string name="teams_start">Draw words and start</string>
     <string name="teams_footer">25 words · 2 teams · 1 burrow to avoid</string>
     <string name="teams_error_password_short">Use at least 4 characters</string>
+    <string name="teams_error_name_required">Enter the team name</string>
+    <string name="teams_error_master_required">Enter the master\'s name</string>
+    <string name="teams_error_names_equal">Teams must have different names</string>
 
     <!-- Settings -->
     <string name="settings_title">Settings</string>

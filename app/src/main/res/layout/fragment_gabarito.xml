@@ -6,7 +6,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/background"
-    tools:context=".view.ui.GabaritoActivity">
+    tools:context=".view.ui.GabaritoFragment">
 
     <!-- NAVBAR -->
     <LinearLayout

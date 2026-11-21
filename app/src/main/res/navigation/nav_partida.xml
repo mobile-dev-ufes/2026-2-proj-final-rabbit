@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_partida"
+    app:startDestination="@id/dicasFragment">
+
+    <fragment
+        android:id="@+id/dicasFragment"
+        android:name=".view.ui.DicasFragment"
+        android:label="@string/nav_label_dicas"
+        tools:layout="@layout/fragment_dicas">
+        <action
+            android:id="@+id/action_dicas_to_jogo"
+            app:destination="@id/jogoFragment" />
+        <action
+            android:id="@+id/action_dicas_to_gabarito_senha"
+            app:destination="@id/gabaritoSenhaFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/jogoFragment"
+        android:name=".view.ui.JogoFragment"
+        android:label="@string/nav_label_jogo"
+        tools:layout="@layout/fragment_jogo">
+        <action
+            android:id="@+id/action_jogo_to_dicas"
+            app:destination="@id/dicasFragment"
+            app:popUpTo="@id/dicasFragment"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_jogo_to_gabarito_senha"
+            app:destination="@id/gabaritoSenhaFragment" />
+        <action
+            android:id="@+id/action_jogo_to_resultado"
+            app:destination="@id/resultadoFragment"
+            app:popUpTo="@id/dicasFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/gabaritoSenhaFragment"
+        android:name=".view.ui.GabaritoSenhaFragment"
+        android:label="@string/nav_label_gabarito_senha"
+        tools:layout="@layout/fragment_gabarito_senha">
+        <action
+            android:id="@+id/action_gabarito_senha_to_gabarito"
+            app:destination="@id/gabaritoFragment"
+            app:popUpTo="@id/gabaritoSenhaFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/gabaritoFragment"
+        android:name=".view.ui.GabaritoFragment"
+        android:label="@string/nav_label_gabarito"
+        tools:layout="@layout/fragment_gabarito" />
+
+    <!-- "Nova partida" abre a PreparacaoActivity por Intent e finaliza esta Activity. -->
+    <fragment
+        android:id="@+id/resultadoFragment"
+        android:name=".view.ui.ResultadoFragment"
+        android:label="@string/nav_label_resultado"
+        tools:layout="@layout/fragment_resultado">
+        <action
+            android:id="@+id/action_resultado_to_historico"
+            app:destination="@id/historicoFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/historicoFragment"
+        android:name=".view.ui.HistoricoFragment"
+        android:label="@string/nav_label_historico"
+        tools:layout="@layout/fragment_historico" />
+
+</navigation>

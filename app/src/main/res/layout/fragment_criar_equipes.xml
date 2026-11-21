@@ -5,7 +5,7 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".view.ui.CriarEquipesActivity"
+    tools:context=".view.ui.CriarEquipesFragment"
     android:background="@color/background"
     android:padding="30dp">
 
@@ -103,6 +103,7 @@
             />
 
         <EditText
+            android:id="@+id/orangeNameInput"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:inputType="text"
@@ -124,6 +125,7 @@
             />
 
         <EditText
+            android:id="@+id/orangeMasterInput"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:inputType="text"
@@ -182,6 +184,7 @@
             />
 
         <EditText
+            android:id="@+id/greenNameInput"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:inputType="text"
@@ -203,6 +206,7 @@
             />
 
         <EditText
+            android:id="@+id/greenMasterInput"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:inputType="text"
@@ -234,6 +238,7 @@
             />
 
         <EditText
+            android:id="@+id/passwordInput"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:inputType="textPassword"

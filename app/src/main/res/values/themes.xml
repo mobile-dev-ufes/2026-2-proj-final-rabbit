@@ -73,4 +73,10 @@
         <item name="android:textStyle">bold</item>
     </style>
 
+    <!-- Textos em negrito -->
+    <style name="TextAppearance.Rabbit.DrawerItem" parent="TextAppearance.Material3.TitleMedium">
+        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+
 </resources>
