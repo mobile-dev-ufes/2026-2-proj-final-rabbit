@@ -1,4 +1,4 @@
-package com.mobile.rabbit.view.ui
+package com.mobile.rabbit.view.ui.fragments
 
 import android.os.Bundle
 import android.view.View
@@ -6,6 +6,7 @@ import androidx.fragment.app.Fragment
 import androidx.navigation.NavOptions
 import androidx.navigation.fragment.findNavController
 import com.mobile.rabbit.R
+import com.mobile.rabbit.view.ui.configurarCabecalho
 
 /**
  * Tela com as regras do jogo. O botão final leva à criação de equipes.

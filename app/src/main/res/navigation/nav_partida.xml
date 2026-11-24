@@ -7,7 +7,7 @@
 
     <fragment
         android:id="@+id/dicasFragment"
-        android:name=".view.ui.DicasFragment"
+        android:name="com.mobile.rabbit.view.ui.fragments.DicasFragment"
         android:label="@string/nav_label_dicas"
         tools:layout="@layout/fragment_dicas">
         <action
@@ -20,7 +20,7 @@
 
     <fragment
         android:id="@+id/jogoFragment"
-        android:name=".view.ui.JogoFragment"
+        android:name="com.mobile.rabbit.view.ui.fragments.JogoFragment"
         android:label="@string/nav_label_jogo"
         tools:layout="@layout/fragment_jogo">
         <action
@@ -40,7 +40,7 @@
 
     <fragment
         android:id="@+id/gabaritoSenhaFragment"
-        android:name=".view.ui.GabaritoSenhaFragment"
+        android:name="com.mobile.rabbit.view.ui.fragments.GabaritoSenhaFragment"
         android:label="@string/nav_label_gabarito_senha"
         tools:layout="@layout/fragment_gabarito_senha">
         <action
@@ -52,14 +52,14 @@
 
     <fragment
         android:id="@+id/gabaritoFragment"
-        android:name=".view.ui.GabaritoFragment"
+        android:name="com.mobile.rabbit.view.ui.fragments.GabaritoFragment"
         android:label="@string/nav_label_gabarito"
         tools:layout="@layout/fragment_gabarito" />
 
     <!-- "Nova partida" abre a PreparacaoActivity por Intent e finaliza esta Activity. -->
     <fragment
         android:id="@+id/resultadoFragment"
-        android:name=".view.ui.ResultadoFragment"
+        android:name="com.mobile.rabbit.view.ui.fragments.ResultadoFragment"
         android:label="@string/nav_label_resultado"
         tools:layout="@layout/fragment_resultado">
         <action
@@ -69,7 +69,7 @@
 
     <fragment
         android:id="@+id/historicoFragment"
-        android:name=".view.ui.HistoricoFragment"
+        android:name="com.mobile.rabbit.view.ui.fragments.HistoricoFragment"
         android:label="@string/nav_label_historico"
         tools:layout="@layout/fragment_historico" />
 

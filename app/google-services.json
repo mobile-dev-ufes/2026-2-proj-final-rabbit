@@ -1,0 +1,29 @@
+fir{
+  "project_info": {
+    "project_number": "970511738466",
+    "project_id": "rabbit-2e834",
+    "storage_bucket": "rabbit-2e834.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:970511738466:android:517e433b263ade9758933b",
+        "android_client_info": {
+          "package_name": "com.mobile.rabbit"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC9LdOYcLEByf7ORfDSzhuSQQVZFOJJ5wM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

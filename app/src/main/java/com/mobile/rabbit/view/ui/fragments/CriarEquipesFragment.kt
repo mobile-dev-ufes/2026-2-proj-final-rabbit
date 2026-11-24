@@ -1,4 +1,4 @@
-package com.mobile.rabbit.view.ui
+package com.mobile.rabbit.view.ui.fragments
 
 import android.os.Bundle
 import android.view.View
@@ -6,9 +6,11 @@ import android.widget.EditText
 import androidx.annotation.StringRes
 import androidx.fragment.app.Fragment
 import com.mobile.rabbit.R
+import com.mobile.rabbit.view.ui.PartidaActivity
+import com.mobile.rabbit.view.ui.voltar
 
 /**
- * Tela de criação das equipes: valida o formulário e abre a [PartidaActivity].
+ * Tela de criação das equipes: valida o formulário e abre a [com.mobile.rabbit.view.ui.PartidaActivity].
  */
 class CriarEquipesFragment : Fragment(R.layout.fragment_criar_equipes) {
 
@@ -69,7 +71,7 @@ class CriarEquipesFragment : Fragment(R.layout.fragment_criar_equipes) {
     }
 
     /**
-     * Abre a [PartidaActivity] e encerra o fluxo de preparação.
+     * Abre a [com.mobile.rabbit.view.ui.PartidaActivity] e encerra o fluxo de preparação.
      *
      * O id é provisório até o Repository salvar a partida e devolver o id real.
      */

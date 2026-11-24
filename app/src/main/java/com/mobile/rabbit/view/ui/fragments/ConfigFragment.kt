@@ -1,4 +1,4 @@
-package com.mobile.rabbit.view.ui
+package com.mobile.rabbit.view.ui.fragments
 
 import android.os.Bundle
 import android.view.View
@@ -9,6 +9,7 @@ import androidx.core.os.LocaleListCompat
 import androidx.fragment.app.Fragment
 import com.mobile.rabbit.R
 import com.mobile.rabbit.utils.Preferencias
+import com.mobile.rabbit.view.ui.configurarCabecalho
 
 /**
  * Tela de configurações: escolha de tema (claro, escuro ou do sistema) e de idioma.

@@ -1,9 +1,11 @@
-package com.mobile.rabbit.view.ui
+package com.mobile.rabbit.view.ui.fragments
 
 import android.os.Bundle
 import android.view.View
 import androidx.fragment.app.Fragment
 import com.mobile.rabbit.R
+import com.mobile.rabbit.view.ui.navegar
+import com.mobile.rabbit.view.ui.voltar
 
 /**
  * Tela da dica do mestre: de lá, a equipe vai ao tabuleiro ou o mestre abre o gabarito.

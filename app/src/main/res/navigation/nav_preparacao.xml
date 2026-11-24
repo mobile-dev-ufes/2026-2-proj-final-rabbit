@@ -7,7 +7,7 @@
 
     <fragment
         android:id="@+id/splashFragment"
-        android:name=".view.ui.SplashFragment"
+        android:name="com.mobile.rabbit.view.ui.SplashFragment"
         android:label="@string/nav_label_splash"
         tools:layout="@layout/fragment_splash">
         <action
@@ -19,7 +19,7 @@
 
     <fragment
         android:id="@+id/inicioFragment"
-        android:name=".view.ui.InicioFragment"
+        android:name="com.mobile.rabbit.view.ui.fragments.InicioFragment"
         android:label="@string/nav_label_inicio"
         tools:layout="@layout/fragment_inicio">
         <action
@@ -39,25 +39,25 @@
     <!-- Ao salvar as equipes, abre a PartidaActivity por Intent (EXTRA_ID_PARTIDA). -->
     <fragment
         android:id="@+id/criarEquipesFragment"
-        android:name=".view.ui.CriarEquipesFragment"
+        android:name="com.mobile.rabbit.view.ui.fragments.CriarEquipesFragment"
         android:label="@string/nav_label_criar_equipes"
         tools:layout="@layout/fragment_criar_equipes" />
 
     <fragment
         android:id="@+id/configFragment"
-        android:name=".view.ui.ConfigFragment"
+        android:name="com.mobile.rabbit.view.ui.fragments.ConfigFragment"
         android:label="@string/nav_label_config"
         tools:layout="@layout/fragment_config" />
 
     <fragment
         android:id="@+id/comoJogarFragment"
-        android:name=".view.ui.ComoJogarFragment"
+        android:name="com.mobile.rabbit.view.ui.fragments.ComoJogarFragment"
         android:label="@string/nav_label_como_jogar"
         tools:layout="@layout/fragment_como_jogar" />
 
     <fragment
         android:id="@+id/historicoFragment"
-        android:name=".view.ui.HistoricoFragment"
+        android:name="com.mobile.rabbit.view.ui.fragments.HistoricoFragment"
         android:label="@string/nav_label_historico"
         tools:layout="@layout/fragment_historico" />
 

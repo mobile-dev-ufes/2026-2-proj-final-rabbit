@@ -1,4 +1,4 @@
-package com.mobile.rabbit.view.ui
+package com.mobile.rabbit.view.ui.fragments
 
 import android.content.Intent
 import android.os.Bundle
@@ -6,6 +6,7 @@ import android.view.View
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 import com.mobile.rabbit.R
+import com.mobile.rabbit.view.ui.PreparacaoActivity
 
 class ResultadoFragment : Fragment(R.layout.fragment_resultado) {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {

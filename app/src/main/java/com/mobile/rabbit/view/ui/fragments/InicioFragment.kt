@@ -1,9 +1,11 @@
-package com.mobile.rabbit.view.ui
+package com.mobile.rabbit.view.ui.fragments
 
 import android.os.Bundle
 import android.view.View
 import androidx.fragment.app.Fragment
 import com.mobile.rabbit.R
+import com.mobile.rabbit.view.ui.configurarCabecalho
+import com.mobile.rabbit.view.ui.navegar
 
 /**
  * Tela inicial: leva à criação de equipes e ao histórico, e abre o *drawer* pelo cabeçalho.

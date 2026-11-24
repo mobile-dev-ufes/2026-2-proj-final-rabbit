@@ -1,9 +1,10 @@
-package com.mobile.rabbit.view.ui
+package com.mobile.rabbit.view.ui.fragments
 
 import android.os.Bundle
 import android.view.View
 import androidx.fragment.app.Fragment
 import com.mobile.rabbit.R
+import com.mobile.rabbit.view.ui.voltar
 
 /**
  * Tela do histórico de partidas, usada nos dois fluxos (preparação e partida).
