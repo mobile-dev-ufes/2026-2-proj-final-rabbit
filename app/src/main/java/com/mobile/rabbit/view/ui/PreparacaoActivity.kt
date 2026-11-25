@@ -3,6 +3,7 @@ package com.mobile.rabbit.view.ui
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import android.util.Log
 import android.view.View
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.enableEdgeToEdge
@@ -11,11 +12,17 @@ import androidx.core.view.GravityCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.drawerlayout.widget.DrawerLayout
+import androidx.lifecycle.lifecycleScope
 import androidx.navigation.NavController
 import androidx.navigation.NavOptions
 import androidx.navigation.fragment.NavHostFragment
 import com.google.android.material.navigation.NavigationView
+import com.google.firebase.firestore.FirebaseFirestore
 import com.mobile.rabbit.R
+import com.mobile.rabbit.remote.PalavrasRemoteSource
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.tasks.await
+import org.json.JSONObject
 
 /**
  * Activity do fluxo de preparação do jogo.
@@ -57,6 +64,19 @@ class PreparacaoActivity : AppCompatActivity() {
         val navController = (supportFragmentManager.findFragmentById(R.id.nav_host)
             as NavHostFragment).navController
         configurarDrawer(findViewById(R.id.nav_view), navController)
+
+        /**
+         * Usado para botar as palavras no firestore
+        lifecycleScope.launch {
+            try {
+                WordSeeder.semear(applicationContext)
+                Log.d("Firestore", "Palavras enviadas")
+            } catch (e: Exception) {
+                Log.e("Firestore", "Falha ao enviar", e)
+            }
+        }
+         */
+
     }
 
     /**
@@ -109,5 +129,30 @@ class PreparacaoActivity : AppCompatActivity() {
          */
         fun criarIntent(contexto: Context): Intent =
             Intent(contexto, PreparacaoActivity::class.java)
+    }
+
+    /** script para inserir as palavras no firestore */
+    object WordSeeder {
+        private val arquivos = mapOf(
+            "en" to "words_en.json",
+            "pt" to "words_pt_br.json"
+        )
+
+        suspend fun semear(context: Context) {
+            val firestore = FirebaseFirestore.getInstance()
+            for ((idioma, arquivo) in arquivos) {
+                val json = context.assets.open(arquivo).bufferedReader().use { it.readText() }
+                val obj = JSONObject(json)
+                val arr = obj.getJSONArray("words")
+                val words = List(arr.length()) { arr.getString(it) }
+
+                firestore.collection("palavras").document(idioma)
+                    .set(mapOf(
+                            "lang" to obj.getString("lang"),
+                            "version" to obj.getLong("version"),
+                            "words" to words
+                    )).await()
+            }
+        }
     }
 }
