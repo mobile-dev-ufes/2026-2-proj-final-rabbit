@@ -1,7 +1,9 @@
 package com.mobile.rabbit.view.ui.fragments
 
 import android.os.Bundle
+import android.view.LayoutInflater
 import android.view.View
+import android.view.ViewGroup
 import android.widget.TextView
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
@@ -15,10 +17,10 @@ import com.mobile.rabbit.view.viewModel.JogoViewModel
 /**
  * Tela do tabuleiro, onde a equipe escolhe as palavras da rodada.
  */
-class JogoFragment : Fragment(R.layout.fragment_jogo) {
+class JogoFragment : Fragment() {
     private val viewModel: JogoViewModel by activityViewModels()
 
-    /** Binding da view do Fragment; só existe entre [onViewCreated] e [onDestroyView]. */
+    /** Binding da view do Fragment; só existe entre [onCreateView] e [onDestroyView]. */
     private var _binding: FragmentJogoBinding? = null
     private val binding get() = _binding!!
 
@@ -34,6 +36,15 @@ class JogoFragment : Fragment(R.layout.fragment_jogo) {
             )
         }
 
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View {
+        _binding = FragmentJogoBinding.inflate(inflater, container, false)
+        return binding.root
+    }
+
     /**
      * Liga a seta de voltar, o botão que abre o gabarito, as cartas e a dica da rodada.
      *
@@ -42,7 +53,6 @@ class JogoFragment : Fragment(R.layout.fragment_jogo) {
      */
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        _binding = FragmentJogoBinding.bind(view)
 
         binding.imgLeftArrow.setOnClickListener { voltar() }
         binding.linearBottomButtonsClueViewKey.setOnClickListener {

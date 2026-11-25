@@ -1,18 +1,32 @@
 package com.mobile.rabbit.view.ui.fragments
 
 import android.os.Bundle
+import android.view.LayoutInflater
 import android.view.View
+import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
-import com.mobile.rabbit.R
+import com.mobile.rabbit.databinding.FragmentGabaritoBinding
 import com.mobile.rabbit.view.ui.voltar
 import com.mobile.rabbit.view.viewModel.JogoViewModel
 
 /**
  * Tela do gabarito, vista só pelos mestres.
  */
-class GabaritoFragment : Fragment(R.layout.fragment_gabarito) {
+class GabaritoFragment : Fragment() {
     private val viewModel: JogoViewModel by activityViewModels()
+
+    private var _binding: FragmentGabaritoBinding? = null
+    private val binding get() = _binding!!
+
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View {
+        _binding = FragmentGabaritoBinding.inflate(inflater, container, false)
+        return binding.root
+    }
 
     /**
      * Liga a seta de voltar e o botão "Voltar ao jogo".
@@ -22,7 +36,12 @@ class GabaritoFragment : Fragment(R.layout.fragment_gabarito) {
      */
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        view.findViewById<View>(R.id.img_left_arrow)?.setOnClickListener { voltar() }
-        view.findViewById<View>(R.id.btn_back_to_game)?.setOnClickListener { voltar() }
+        binding.imgLeftArrow.setOnClickListener { voltar() }
+        binding.btnBackToGame.setOnClickListener { voltar() }
+    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
     }
 }

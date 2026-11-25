@@ -1,7 +1,9 @@
 package com.mobile.rabbit.view.ui.fragments
 
 import android.os.Bundle
+import android.view.LayoutInflater
 import android.view.View
+import android.view.ViewGroup
 import android.widget.TextView
 import androidx.core.content.ContextCompat
 import androidx.core.widget.doAfterTextChanged
@@ -17,17 +19,26 @@ import com.mobile.rabbit.view.viewModel.JogoViewModel
  * Tela da dica do mestre: ele escreve a palavra, escolhe quantos palpites a equipe terá
  * e passa o aparelho para a equipe. Também pode abrir o gabarito.
  */
-class DicasFragment : Fragment(R.layout.fragment_dicas) {
+class DicasFragment : Fragment() {
 
     private val viewModel: JogoViewModel by activityViewModels()
 
-    /** Binding da view do Fragment; só existe entre [onViewCreated] e [onDestroyView]. */
+    /** Binding da view do Fragment; só existe entre [onCreateView] e [onDestroyView]. */
     private var _binding: FragmentDicasBinding? = null
     private val binding get() = _binding!!
 
     /** Os botões de número, de 1 a 9, na ordem. */
     private val numeros: List<TextView>
         get() = with(binding) { listOf(num1, num2, num3, num4, num5, num6, num7, num8, num9) }
+
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View {
+        _binding = FragmentDicasBinding.inflate(inflater, container, false)
+        return binding.root
+    }
 
     /**
      * Liga os botões, o campo da dica, a escolha de palpites e o cabeçalho da vez.
@@ -37,7 +48,6 @@ class DicasFragment : Fragment(R.layout.fragment_dicas) {
      */
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        _binding = FragmentDicasBinding.bind(view)
 
         binding.arrow.setOnClickListener { voltar() }
         binding.viewKeyButton.setOnClickListener {

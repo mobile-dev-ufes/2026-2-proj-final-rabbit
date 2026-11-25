@@ -1,18 +1,33 @@
 package com.mobile.rabbit.view.ui.fragments
 
 import android.os.Bundle
+import android.view.LayoutInflater
 import android.view.View
+import android.view.ViewGroup
 import android.widget.EditText
 import androidx.annotation.StringRes
 import androidx.fragment.app.Fragment
 import com.mobile.rabbit.R
+import com.mobile.rabbit.databinding.FragmentCriarEquipesBinding
 import com.mobile.rabbit.view.ui.PartidaActivity
 import com.mobile.rabbit.view.ui.voltar
 
 /**
- * Tela de criação das equipes: valida o formulário e abre a [com.mobile.rabbit.view.ui.PartidaActivity].
+ * Tela de criação das equipes: valida o formulário e abre a [PartidaActivity].
  */
-class CriarEquipesFragment : Fragment(R.layout.fragment_criar_equipes) {
+class CriarEquipesFragment : Fragment() {
+
+    private var _binding: FragmentCriarEquipesBinding? = null
+    private val binding get() = _binding!!
+
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View {
+        _binding = FragmentCriarEquipesBinding.inflate(inflater, container, false)
+        return binding.root
+    }
 
     /**
      * Liga a seta de voltar e o botão de iniciar.
@@ -22,10 +37,15 @@ class CriarEquipesFragment : Fragment(R.layout.fragment_criar_equipes) {
      */
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        view.findViewById<View>(R.id.arrow)?.setOnClickListener { voltar() }
-        view.findViewById<View>(R.id.startButton)?.setOnClickListener {
-            if (formularioValido(view)) iniciarPartida()
+        binding.arrow.setOnClickListener { voltar() }
+        binding.startButton.setOnClickListener {
+            if (formularioValido()) iniciarPartida()
         }
+    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
     }
 
     /**
@@ -34,15 +54,14 @@ class CriarEquipesFragment : Fragment(R.layout.fragment_criar_equipes) {
      * Regras: nomes das equipes e dos mestres obrigatórios, nomes de equipe diferentes
      * entre si e senha com pelo menos [TAMANHO_MINIMO_SENHA] caracteres.
      *
-     * @param view view raiz do Fragment, onde os campos são procurados.
      * @return `true` se todos os campos estão válidos.
      */
-    private fun formularioValido(view: View): Boolean {
-        val nomeLaranja = view.findViewById<EditText>(R.id.orangeNameInput)
-        val mestreLaranja = view.findViewById<EditText>(R.id.orangeMasterInput)
-        val nomeVerde = view.findViewById<EditText>(R.id.greenNameInput)
-        val mestreVerde = view.findViewById<EditText>(R.id.greenMasterInput)
-        val senha = view.findViewById<EditText>(R.id.passwordInput)
+    private fun formularioValido(): Boolean {
+        val nomeLaranja = binding.orangeNameInput
+        val mestreLaranja = binding.orangeMasterInput
+        val nomeVerde = binding.greenNameInput
+        val mestreVerde = binding.greenMasterInput
+        val senha = binding.passwordInput
         val campos = listOf(nomeLaranja, mestreLaranja, nomeVerde, mestreVerde, senha)
         campos.forEach { it.error = null }
 
@@ -71,7 +90,7 @@ class CriarEquipesFragment : Fragment(R.layout.fragment_criar_equipes) {
     }
 
     /**
-     * Abre a [com.mobile.rabbit.view.ui.PartidaActivity] e encerra o fluxo de preparação.
+     * Abre a [PartidaActivity] e encerra o fluxo de preparação.
      *
      * O id é provisório até o Repository salvar a partida e devolver o id real.
      */
