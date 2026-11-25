@@ -1,31 +1,31 @@
 -- adicionar referencia de video
-
 -- adicionar fotos do projeto
 
 # RABBIT
 ## Descrição do projeto
-lorem ipsun
-
----
+O **RABBIT** é um aplicativo Android nativo desenvolvido em Kotlin como projeto final da disciplina de **Desenvolvimento Mobile (2026/2)** da **Universidade Federal do Espírito Santo (UFES)**. Inspirado no clássico jogo de tabuleiro *Codenames*, o app digitaliza partidas presenciais de dedução, mantendo o modo natural de funcionamento do jogo, com duas equipes e dois mestres competindo para a vitória!
 
 ## Propósito
-lorem ipsun
+Facilitar e dinamizar partidas presenciais de jogos de adivinhação em grupo, eliminando a necessidade de transportar cartas físicas, tabuleiros de gabarito ou ampulhetas.
 
-
-## Púiblico alvo
-lorem ipsun
-
+## Público-alvo
+Todos os tipos de grupos, com ao menos quatro pessoas, são bem-vindos e aptos a jogar, desde amigos, famílias e até pessoas com ou sem experiência em jogos de tabuleiro. O único requisito é se divertir!
 
 ## Funcionalidades
-lorem ipsun
-
+* **Partidas em Duas Equipes:** Cadastro personalizado dos nomes dos times e dos mestres de pista;
+* **Tabuleiro Dinâmico de 25 Palavras:** 25 palavras sorteadas aleatóriamente dentre mais de 450 palavras por idioma.
+* **Gabarito Protegido por Senha:** Visualização restrita do mapa de cores (Equipe 1, Equipe 2, Neutro e Assassino) bloqueada por senha para impedir que os jogadores vejam as respostas durante a partida.
+* **Controle de Rodadas, Dicas e Retomada:** Registro da dicas utilizadas pelo mestre, limite de palpites por turno, contagem automática de acertos e retomada automática caso o aplicativo seja fechado no meio do jogo.
+* **Resultados, Gráfico e Exportação em PDF:** Exibição da equipe vencedora ao final da partida com gráfico de acertos por rodada, além de geração e compartilhamento do resumo do tabuleiro em PDF.
+* **Histórico com Busca e Filtros:** Listagem das partidas finalizadas com filtro por equipe vencedora e busca pelo nome das equipes participantes.
+* **Widget na Tela Inicial:** Acompanhamento rápido do resultado da última partida diretamente na tela inicial do smartphone.
+* **Internacionalização e Temas:** Suporte completo aos idiomas **Português (PT-BR)** e **Inglês (EN)** e alternância persistente entre **Tema Claro e Escuro**.
 
 ## Como Usar
-lorem ipsun
+TO DO
 
 
 ## Mapa de Implementação
-
 As tabela abaixo mapeiam cada requisito do **Núcleo Obrigatório** e os itens selecionados do **Cardápio de Funcionalidades**.
 
 > **Nota:** Gere os permalinks no GitHub (atalho `Y` na página do arquivo) somente após o congelamento do código no último commit de entrega.
