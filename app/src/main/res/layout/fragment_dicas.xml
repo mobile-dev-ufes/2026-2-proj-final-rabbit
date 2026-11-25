@@ -48,7 +48,7 @@
             android:id="@+id/team_icon"
             android:layout_width="18dp"
             android:layout_height="18dp"
-            android:src="@drawable/ic_search"
+            android:src="@drawable/carrot"
             app:tint="@color/on_background"
             android:layout_marginEnd="10dp"
             />

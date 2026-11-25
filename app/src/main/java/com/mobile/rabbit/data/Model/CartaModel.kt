@@ -3,7 +3,6 @@ package com.mobile.rabbit.data.model
 import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.PrimaryKey
-import com.mobile.rabbit.data.Model.CorCarta
 
 /** Carta do tabuleiro 5x5; `posicao` vai de 0 a 24. */
 @Entity(tableName = "carta")

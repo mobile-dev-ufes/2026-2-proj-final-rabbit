@@ -22,4 +22,7 @@ data class PartidaModel(
 
     @ColumnInfo(name = "finalizada")
     val finalizada: Boolean = false,
+
+    @ColumnInfo(name = "senha_hash")
+    val senhaHash: String = "",
 )

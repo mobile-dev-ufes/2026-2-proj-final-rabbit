@@ -3,15 +3,17 @@ package com.mobile.rabbit.view.ui.fragments
 import android.os.Bundle
 import android.view.View
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.activityViewModels
 import com.mobile.rabbit.R
 import com.mobile.rabbit.view.ui.navegar
 import com.mobile.rabbit.view.ui.voltar
+import com.mobile.rabbit.view.viewModel.JogoViewModel
 
 /**
  * Tela de acesso dos mestres: pede a senha antes de mostrar o gabarito.
  */
 class GabaritoSenhaFragment : Fragment(R.layout.fragment_gabarito_senha) {
-
+    private val viewModel: JogoViewModel by activityViewModels()
     /**
      * Liga os botões de voltar e de desbloquear.
      *

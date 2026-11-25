@@ -2,30 +2,124 @@ package com.mobile.rabbit.view.ui.fragments
 
 import android.os.Bundle
 import android.view.View
+import android.widget.TextView
+import androidx.core.content.ContextCompat
+import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.activityViewModels
 import com.mobile.rabbit.R
+import com.mobile.rabbit.databinding.FragmentDicasBinding
 import com.mobile.rabbit.view.ui.navegar
 import com.mobile.rabbit.view.ui.voltar
+import com.mobile.rabbit.view.viewModel.JogoViewModel
 
 /**
- * Tela da dica do mestre: de lá, a equipe vai ao tabuleiro ou o mestre abre o gabarito.
+ * Tela da dica do mestre: ele escreve a palavra, escolhe quantos palpites a equipe terá
+ * e passa o aparelho para a equipe. Também pode abrir o gabarito.
  */
 class DicasFragment : Fragment(R.layout.fragment_dicas) {
 
+    private val viewModel: JogoViewModel by activityViewModels()
+
+    /** Binding da view do Fragment; só existe entre [onViewCreated] e [onDestroyView]. */
+    private var _binding: FragmentDicasBinding? = null
+    private val binding get() = _binding!!
+
+    /** Os botões de número, de 1 a 9, na ordem. */
+    private val numeros: List<TextView>
+        get() = with(binding) { listOf(num1, num2, num3, num4, num5, num6, num7, num8, num9) }
+
     /**
-     * Liga a seta de voltar, o botão do gabarito e o botão de passar para a equipe.
+     * Liga os botões, o campo da dica, a escolha de palpites e o cabeçalho da vez.
      *
      * @param view view raiz do Fragment.
      * @param savedInstanceState estado salvo do Fragment, se existir.
      */
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        view.findViewById<View>(R.id.arrow)?.setOnClickListener { voltar() }
-        view.findViewById<View>(R.id.passButton)?.setOnClickListener {
-            navegar(R.id.action_dicas_to_jogo)
-        }
-        view.findViewById<View>(R.id.viewKeyButton)?.setOnClickListener {
+        _binding = FragmentDicasBinding.bind(view)
+
+        binding.arrow.setOnClickListener { voltar() }
+        binding.viewKeyButton.setOnClickListener {
             navegar(R.id.action_dicas_to_gabarito_senha)
         }
+        binding.passButton.setOnClickListener { passarParaEquipe() }
+
+        viewModel.equipeDaVez.observe(viewLifecycleOwner) { equipe ->
+            mostrarCabecalho(equipe)
+        }
+
+        numeros.forEachIndexed { indice, numero ->
+            numero.setOnClickListener {
+                viewModel.palpitesEscolhidos = indice + 1
+                mostrarNumeros()
+                mostrarPrevia()
+            }
+        }
+        binding.clueInput.doAfterTextChanged { mostrarPrevia() }
+
+        mostrarNumeros()
+        mostrarPrevia()
+    }
+
+    /** Libera o binding quando a view do Fragment é destruída, para não vazar memória. */
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
+    }
+
+    /**
+     * Registra a dica e vai para o tabuleiro; se o campo estiver vazio, mostra o erro.
+     */
+    private fun passarParaEquipe() {
+        val dica = binding.clueInput.text.toString().trim()
+        if (dica.isEmpty()) {
+            binding.clueInput.error = getString(R.string.clue_error_required)
+            binding.clueInput.requestFocus()
+        } else {
+            viewModel.registrarDica(dica)
+            navegar(R.id.action_dicas_to_jogo)
+        }
+    }
+
+    /**
+     * Mostra o número da rodada, a equipe da vez e o nome do mestre.
+     *
+     * @param equipe número da equipe (1 ou 2) que joga agora.
+     */
+    private fun mostrarCabecalho(equipe: Int) {
+        val cor = getString(if (equipe == 1) R.string.team_orange_caps else R.string.team_green_caps)
+        val mestre = viewModel.mestreDaEquipe(equipe).orEmpty()
+        binding.roundText.text = getString(R.string.clue_round_turn, viewModel.numeroDaRodada, cor)
+        binding.headline.text = getString(R.string.clue_your_turn, mestre)
+    }
+
+    /**
+     * Destaca o número de palpites escolhido e deixa os outros no estilo normal.
+     */
+    private fun mostrarNumeros() {
+        numeros.forEachIndexed { indice, numero ->
+            val selecionado = indice + 1 == viewModel.palpitesEscolhidos
+            numero.setBackgroundResource(
+                if (selecionado) R.drawable.bg_number_selected_orange else R.drawable.bg_number
+            )
+            numero.setTextColor(
+                ContextCompat.getColor(
+                    requireContext(),
+                    if (selecionado) R.color.on_orange else R.color.on_background
+                )
+            )
+        }
+    }
+
+    /**
+     * Atualiza a prévia da dica, no formato "PALAVRA · palpites".
+     *
+     * Se o campo estiver vazio, a prévia mostra um traço no lugar da palavra.
+     */
+    private fun mostrarPrevia() {
+        val palavra = binding.clueInput.text.toString().trim().uppercase().ifEmpty { "—" }
+        binding.previewText.text =
+            getString(R.string.clue_format, palavra, viewModel.palpitesEscolhidos)
     }
 }

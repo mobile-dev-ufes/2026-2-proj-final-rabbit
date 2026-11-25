@@ -19,4 +19,7 @@ data class EquipeModel(
 
     @ColumnInfo(name = "nome")
     val nome: String,
+
+    @ColumnInfo(name = "mestre")
+    val mestre: String = "",
 )

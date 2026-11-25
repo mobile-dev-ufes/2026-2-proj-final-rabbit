@@ -97,6 +97,7 @@
     <string name="clue_format">%1$s · %2$d</string>
     <string name="clue_view_key">Ver gabarito</string>
     <string name="clue_pass_to_team">Passar para a equipe</string>
+    <string name="clue_error_required">Digite a dica.</string>
 
     <!-- Tabuleiro -->
     <string name="board_title">Sua vez de adivinhar</string>
