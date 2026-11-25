@@ -1,4 +1,4 @@
-package com.mobile.rabbit.data.dao
+package com.mobile.rabbit.data.local.dao
 
 import androidx.lifecycle.LiveData
 import androidx.room.Dao

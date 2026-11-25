@@ -1,4 +1,4 @@
-package com.mobile.rabbit.data.repository.entity
+package com.mobile.rabbit.data.local.entity
 
 /**
  * Documento de `palavras/{idioma}` no Firestore.
