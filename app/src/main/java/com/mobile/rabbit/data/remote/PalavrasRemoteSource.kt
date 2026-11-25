@@ -1,4 +1,4 @@
-package com.mobile.rabbit.remote
+package com.mobile.rabbit.data.remote
 
 import com.google.firebase.firestore.FirebaseFirestore
 import kotlinx.coroutines.tasks.await

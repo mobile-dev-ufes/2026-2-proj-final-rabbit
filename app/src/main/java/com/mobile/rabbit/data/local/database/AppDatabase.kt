@@ -1,14 +1,14 @@
-package com.mobile.rabbit.data.database
+package com.mobile.rabbit.data.local.database
 
 import android.content.Context
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
-import com.mobile.rabbit.data.dao.CartaDAO
-import com.mobile.rabbit.data.dao.EquipeDAO
-import com.mobile.rabbit.data.dao.PalavraDAO
-import com.mobile.rabbit.data.dao.PartidaDAO
-import com.mobile.rabbit.data.dao.RodadaDAO
+import com.mobile.rabbit.data.local.dao.CartaDAO
+import com.mobile.rabbit.data.local.dao.EquipeDAO
+import com.mobile.rabbit.data.local.dao.PalavraDAO
+import com.mobile.rabbit.data.local.dao.PartidaDAO
+import com.mobile.rabbit.data.local.dao.RodadaDAO
 import com.mobile.rabbit.data.model.CartaModel
 import com.mobile.rabbit.data.model.EquipeModel
 import com.mobile.rabbit.data.model.PalavraModel
@@ -30,16 +30,22 @@ abstract class AppDatabase : RoomDatabase() {
 
     companion object {
         @Volatile
-        private var instancia: AppDatabase? = null
+        private var INSTANCE: AppDatabase? = null
 
         /** Devolve a única instância do banco, criando-a na primeira chamada. */
-        fun getInstance(context: Context): AppDatabase =
-            instancia ?: synchronized(this) {
-                Room.databaseBuilder(
+        fun getDatabase(context: Context): AppDatabase {
+            return INSTANCE ?: synchronized(this) {
+                val instance = Room.databaseBuilder(
                     context.applicationContext,
                     AppDatabase::class.java,
                     "rabbit.db"
-                ).build().also { instancia = it }
+                )
+                    .allowMainThreadQueries()
+                    .build()
+
+                INSTANCE = instance
+                instance
             }
+        }
     }
 }
