@@ -4,11 +4,15 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.activityViewModels
 import androidx.navigation.fragment.findNavController
 import com.mobile.rabbit.R
 import com.mobile.rabbit.view.ui.PreparacaoActivity
+import com.mobile.rabbit.view.viewModel.JogoViewModel
 
 class ResultadoFragment : Fragment(R.layout.fragment_resultado) {
+    private val viewModel: JogoViewModel by activityViewModels()
+
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 

@@ -96,6 +96,7 @@
     <string name="clue_format">%1$s · %2$d</string>
     <string name="clue_view_key">View key</string>
     <string name="clue_pass_to_team">Pass to team</string>
+    <string name="clue_error_required">Enter a clue.</string>
 
     <!-- Board -->
     <string name="board_title">Your turn to guess</string>
