@@ -11,6 +11,7 @@ import androidx.navigation.fragment.findNavController
 import com.mobile.rabbit.R
 import com.mobile.rabbit.databinding.FragmentResultadoBinding
 import com.mobile.rabbit.view.ui.PreparacaoActivity
+import com.mobile.rabbit.view.ui.components.setRodadas
 import com.mobile.rabbit.view.viewModel.JogoViewModel
 
 /**
@@ -40,6 +41,17 @@ class ResultadoFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+        setListener()
+        setObserver()
+
+    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
+    }
+
+    fun setListener() {
         binding.arrow.setOnClickListener {
             if (!findNavController().navigateUp()) {
                 activity?.finish()
@@ -70,8 +82,11 @@ class ResultadoFragment : Fragment() {
         }
     }
 
-    override fun onDestroyView() {
-        super.onDestroyView()
-        _binding = null
+    fun setObserver() {
+        /**
+        viewModel.rodada.observe(viewLifecycleOwner) {
+            binding.roundsChart.setRodadas(it)
+        }
+        */
     }
 }

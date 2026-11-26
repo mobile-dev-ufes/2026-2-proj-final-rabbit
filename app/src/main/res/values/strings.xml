@@ -188,6 +188,7 @@
     <string name="result_subtitle_all_found">O %1$s encontrou todas as palavras. Fim de jogo.</string>
     <string name="result_btn_history">Histórico</string>
     <string name="result_btn_home">Início</string>
+    <string name="result_chart_empty">Nenhuma rodada para mostrar.</string>
 
     <!-- Resumo da partida -->
     <string name="summary_title">Resumo da partida</string>

@@ -188,6 +188,7 @@
     <string name="result_subtitle_all_found">The %1$s team found all their words. Game over.</string>
     <string name="result_btn_history">History</string>
     <string name="result_btn_home">Home</string>
+    <string name="result_chart_empty">No rounds to show.</string>
 
     <!-- Match summary -->
     <string name="summary_title">Game summary</string>
