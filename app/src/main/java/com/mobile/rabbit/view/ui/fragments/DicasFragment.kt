@@ -1,5 +1,6 @@
 package com.mobile.rabbit.view.ui.fragments
 
+import android.content.res.ColorStateList
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -11,6 +12,8 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import com.mobile.rabbit.R
 import com.mobile.rabbit.databinding.FragmentDicasBinding
+import com.mobile.rabbit.utils.corContainerDaEquipe
+import com.mobile.rabbit.utils.corPrincipalDaEquipe
 import com.mobile.rabbit.view.ui.navegar
 import com.mobile.rabbit.view.ui.voltar
 import com.mobile.rabbit.view.viewModel.JogoViewModel
@@ -78,8 +81,11 @@ class DicasFragment : Fragment() {
         _binding = null
     }
 
+
     /**
      * Registra a dica e vai para o tabuleiro; se o campo estiver vazio, mostra o erro.
+     *
+     * O campo é limpo antes de sair, para a dica da próxima equipe começar em branco.
      */
     private fun passarParaEquipe() {
         val dica = binding.clueInput.text.toString().trim()
@@ -88,12 +94,13 @@ class DicasFragment : Fragment() {
             binding.clueInput.requestFocus()
         } else {
             viewModel.registrarDica(dica)
+            binding.clueInput.text?.clear()
             navegar(R.id.action_dicas_to_jogo)
         }
     }
 
     /**
-     * Mostra o número da rodada, a equipe da vez e o nome do mestre.
+     * Mostra o número da rodada, a equipe da vez e o nome do mestre, com as cores da equipe.
      *
      * @param equipe número da equipe (1 ou 2) que joga agora.
      */
@@ -102,21 +109,34 @@ class DicasFragment : Fragment() {
         val mestre = viewModel.mestreDaEquipe(equipe).orEmpty()
         binding.roundText.text = getString(R.string.clue_round_turn, viewModel.numeroDaRodada, cor)
         binding.headline.text = getString(R.string.clue_your_turn, mestre)
+        binding.roundBanner.backgroundTintList =
+            ColorStateList.valueOf(requireContext().corContainerDaEquipe(equipe))
+        binding.passButton.backgroundTintList =
+            ColorStateList.valueOf(requireContext().corPrincipalDaEquipe(equipe))
+        mostrarNumeros()
     }
 
     /**
-     * Destaca o número de palpites escolhido e deixa os outros no estilo normal.
+     * Destaca o número de palpites escolhido, na cor da equipe da vez, e desabilita os
+     * números maiores que o total de cartas que a equipe ainda tem a acertar.
      */
     private fun mostrarNumeros() {
+        val equipe = viewModel.equipeDaVez.value ?: 1
+        val corSelecionada = ColorStateList.valueOf(requireContext().corPrincipalDaEquipe(equipe))
+        val maximo = viewModel.maximoDePalpites
         numeros.forEachIndexed { indice, numero ->
             val selecionado = indice + 1 == viewModel.palpitesEscolhidos
+            val habilitado = indice + 1 <= maximo
+            numero.isEnabled = habilitado
+            numero.alpha = if (habilitado) 1f else 0.35f
             numero.setBackgroundResource(
                 if (selecionado) R.drawable.bg_number_selected_orange else R.drawable.bg_number
             )
+            numero.backgroundTintList = if (selecionado) corSelecionada else null
             numero.setTextColor(
                 ContextCompat.getColor(
                     requireContext(),
-                    if (selecionado) R.color.on_orange else R.color.on_background
+                    if (selecionado) R.color.on_primary else R.color.on_background
                 )
             )
         }
