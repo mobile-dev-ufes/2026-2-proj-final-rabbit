@@ -1,14 +1,17 @@
 package com.mobile.rabbit.view.ui.fragments
 
 import android.os.Bundle
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import com.mobile.rabbit.R
+import com.mobile.rabbit.data.repository.PartidaRepository
 import com.mobile.rabbit.databinding.FragmentInicioBinding
 import com.mobile.rabbit.view.ui.configurarCabecalho
 import com.mobile.rabbit.view.ui.navegar
+import kotlin.math.log
 
 /**
  * Tela inicial: leva à criação de equipes e ao histórico, e abre o *drawer* pelo cabeçalho.
@@ -17,6 +20,7 @@ class InicioFragment : Fragment() {
 
     private var _binding: FragmentInicioBinding? = null
     private val binding get() = _binding!!
+    private lateinit var repository: PartidaRepository
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -36,7 +40,18 @@ class InicioFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         configurarCabecalho(binding.cabecalho, comMenu = true)
+        repository = PartidaRepository(requireContext())
 
+        setListener()
+        setBiding()
+    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
+    }
+
+    fun setListener() {
         binding.btnCreateTeams.setOnClickListener {
             navegar(R.id.action_inicio_to_criar_equipes)
         }
@@ -45,8 +60,23 @@ class InicioFragment : Fragment() {
         }
     }
 
-    override fun onDestroyView() {
-        super.onDestroyView()
-        _binding = null
+    fun setBiding() {
+        val ultimaPartida = repository.getUltimaPartida()
+        Log.d("Idpartida", ultimaPartida?.id.toString())
+        var texto = ""
+
+        if (ultimaPartida != null) {
+            val rodadas = repository.getRodadas(ultimaPartida.id)
+            val acertosLaranja = rodadas.filter { it.equipe == 0 }.sumOf { it.acertos }
+            val acertosVerde = rodadas.filter { it.equipe == 1 }.sumOf { it.acertos }
+
+            texto = getString(R.string.home_last_game_value,
+                getString(R.string.team_orange),
+                acertosLaranja, acertosVerde,
+                getString(R.string.team_green)
+            )
+        }
+        else { texto = getString(R.string.history_empty) }
+        binding.previewText.text = texto
     }
 }
