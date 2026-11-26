@@ -2,7 +2,9 @@ package com.mobile.rabbit.view.viewModel
 
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
-import androidx.lifecycle.ViewModel
+import android.app.Application
+import android.content.Context
+import androidx.lifecycle.AndroidViewModel
 import com.mobile.rabbit.data.model.CartaModel
 import com.mobile.rabbit.data.model.CorCarta
 import com.mobile.rabbit.data.model.EquipeModel
@@ -14,13 +16,16 @@ import kotlin.random.Random
 /**
  * Guarda o estado e as regras de uma partida de RABBIT.
  *
- * Compartilhado pelas telas de Dica, Jogo e Gabarito, para que todas vejam o mesmo tabuleiro
+ * Compartilhado pelas telas de Dica, Jogo e Gabarito, para que todas vejam o mesmo tabuleiro.
  *
+ * @param application aplicação, usada para acessar o banco e outros recursos sem guardar uma Activity.
  * @property cartas as 25 cartas do tabuleiro, ordenadas pela posição (0 a 24).
  * @property equipeDaVez número da equipe (1 ou 2) que joga no momento.
  * @property rodada dados da rodada atual.
+ * @property estado fase em que a partida se encontra.
+ * @property vencedor número da equipe vencedora, ou `null` se a partida não terminou.
  */
-class JogoViewModel : ViewModel() {
+class JogoViewModel(application: Application) : AndroidViewModel(application) {
 
     private val _cartas = MutableLiveData<List<CartaModel>>()
     val cartas: LiveData<List<CartaModel>> = _cartas
@@ -31,6 +36,13 @@ class JogoViewModel : ViewModel() {
     private val _rodada = MutableLiveData<RodadaModel>()
     val rodada: LiveData<RodadaModel> = _rodada
 
+    private val _estado = MutableLiveData(EstadoPartida.AGUARDANDO_DICA)
+    val estado: LiveData<EstadoPartida> = _estado
+
+    private val _vencedor = MutableLiveData<Int?>()
+    val vencedor: LiveData<Int?> = _vencedor
+
+    private val contexto: Context = application.applicationContext
     private var partida: PartidaModel? = null
     private var equipes: List<EquipeModel> = emptyList()
     private var iniciada = false
@@ -39,6 +51,14 @@ class JogoViewModel : ViewModel() {
         private set
 
     var palpitesEscolhidos = 3
+        get() = field.coerceAtMost(maximoDePalpites)
+
+    val maximoDePalpites: Int
+        get() {
+            val equipe = _equipeDaVez.value ?: return 9
+            val cartas = _cartas.value ?: return 9
+            return restantes(cartas, equipe).coerceIn(1, 9)
+        }
 
     /**
      * Inicia a partida: guarda equipes e senha, decide quem começa e sorteia o tabuleiro.
@@ -115,6 +135,7 @@ class JogoViewModel : ViewModel() {
      */
     private fun gerarTabuleiro(palavras: List<String>, equipeInicial: Int): List<CartaModel> {
         val unicas = palavras.distinct()
+        require(unicas.size >= 25) { "São necessárias pelo menos 25 palavras diferentes" }
 
         val outraEquipe = if (equipeInicial == 1) 2 else 1
         val cores = buildList {
@@ -147,5 +168,92 @@ class JogoViewModel : ViewModel() {
             palpitesPermitidos = palpitesEscolhidos
         )
         palpitesEscolhidos = 3
+        _estado.value = EstadoPartida.JOGANDO
     }
+
+    /**
+     * Revela uma carta e aplica as regras do jogo.
+     *
+     * Acerto na própria equipe soma um acerto na rodada; neutra, carta do adversário ou
+     * excesso de palpites passam a vez; o assassino faz o adversário vencer. A equipe também
+     * vence ao revelar a sua última carta. Ignora a jogada se a partida não está em [EstadoPartida.JOGANDO]
+     * ou se a carta já foi revelada.
+     *
+     * @param posicao posição da carta no tabuleiro (0 a 24).
+     */
+    fun revelarCarta(posicao: Int) {
+        val lista = _cartas.value ?: return
+        val rodada = _rodada.value ?: return
+        val equipe = _equipeDaVez.value ?: return
+        if (_estado.value != EstadoPartida.JOGANDO) return
+        val carta = lista[posicao]
+        if (carta.revelada) return
+
+        val atualizada = lista.toMutableList().also { it[posicao] = carta.copy(revelada = true) }
+        _cartas.value = atualizada
+
+        when {
+            carta.cor == CorCarta.ASSASSINO -> finalizar(outraEquipe(equipe))
+
+            carta.cor == corDaEquipe(equipe) -> {
+                val novaRodada = rodada.copy(acertos = rodada.acertos + 1)
+                _rodada.value = novaRodada
+                when {
+                    restantes(atualizada, equipe) == 0 -> finalizar(equipe)
+                    novaRodada.acertos >= rodada.palpitesPermitidos -> passarAVez()
+                }
+            }
+
+            else -> {
+                val adversario = outraEquipe(equipe)
+                val ultimaDoAdversario = carta.cor == corDaEquipe(adversario) &&
+                        restantes(atualizada, adversario) == 0
+                if (ultimaDoAdversario) finalizar(adversario) else passarAVez()
+            }
+        }
+    }
+
+    /**
+     * Devolve o número da outra equipe
+     *
+     * @param equipe número da equipe (1 ou 2)
+     */
+    private fun outraEquipe(equipe: Int): Int = if (equipe == 1) 2 else 1
+
+    /**
+     * Conta as cartas de uma equipe que ainda não foram rereveladas
+     *
+     * @param cartas cartas do tabuleiro
+     * @param equipe número da equipe (1 ou 2)
+     */
+    private fun restantes(cartas: List<CartaModel>, equipe: Int): Int =
+        cartas.count { it.cor == corDaEquipe(equipe) && !it.revelada }
+
+    /** Passa a vez para a outra equipe, abre a próxima rodada e espera a nova dica. */
+    private fun passarAVez() {
+        val equipe = _equipeDaVez.value ?: return
+        numeroDaRodada++
+        _equipeDaVez.value = outraEquipe(equipe)
+        _estado.value = EstadoPartida.AGUARDANDO_DICA
+    }
+
+    /**
+     * Encerra a partida.
+     *
+     * @param vencedor número da equipe vencedora (1 ou 2)
+     */
+    private fun finalizar(vencedor: Int) {
+        _vencedor.value = vencedor
+        _estado.value = EstadoPartida.FINALIZADA
+    }
+}
+
+/** Fase em que a partida se encontra */
+enum class EstadoPartida {
+    /** O mestre da equipe da vez ainda vai dar a dica */
+    AGUARDANDO_DICA,
+    /** A equipe da vez está escolhendo cartas */
+    JOGANDO,
+    /** A partida terminou */
+    FINALIZADA
 }
