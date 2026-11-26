@@ -3,6 +3,7 @@ package com.mobile.rabbit.view.ui
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import android.util.Log
 import android.view.View
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.enableEdgeToEdge
@@ -16,7 +17,14 @@ import androidx.navigation.NavOptions
 import androidx.navigation.fragment.NavHostFragment
 import com.google.android.material.navigation.NavigationView
 import com.google.firebase.firestore.FirebaseFirestore
+import com.mobile.rabbit.BuildConfig
 import com.mobile.rabbit.R
+import com.mobile.rabbit.data.model.CartaModel
+import com.mobile.rabbit.data.model.CorCarta
+import com.mobile.rabbit.data.model.EquipeModel
+import com.mobile.rabbit.data.model.PartidaModel
+import com.mobile.rabbit.data.model.RodadaModel
+import com.mobile.rabbit.data.repository.PartidaRepository
 import kotlinx.coroutines.tasks.await
 import org.json.JSONObject
 
@@ -72,6 +80,52 @@ class PreparacaoActivity : AppCompatActivity() {
                 is Resource.Empty -> Log.d("Palavras", "vazio")
                 is Resource.Error -> Log.e("Palavras", "erro", r.cause)
                 is Resource.Loading -> Unit
+            }
+        }
+        */
+
+
+        /**
+         * teste do historico !!
+        Log.d("TesteHistorico", "antes do oncreate")
+        if (BuildConfig.DEBUG) {
+            Log.d("TesteHistorico", "onCreate da PreparacaoActivity rodou")
+            val repo = PartidaRepository(applicationContext)
+            repeat(7) {
+                val id = repo.iniciarPartida(
+                    partida = PartidaModel(dataInicio = System.currentTimeMillis(), idioma = "pt"),
+                    equipes = listOf(
+                        EquipeModel(
+                            partidaId = 0,
+                            numero = 1,
+                            nome = "rayssa's team",
+                            mestre = "ray"
+                        ),
+                        EquipeModel(partidaId = 0, numero = 2, nome = "abaporu da sorte", mestre = "pe grande"),
+                    ),
+                    cartas = List(25) { i ->
+                        CartaModel(
+                            partidaId = 0,
+                            posicao = i,
+                            palavra = "palavra$i",
+                            cor = if (i == 0) CorCarta.ASSASSINO else CorCarta.NEUTRA,
+                            revelada = i == 0,
+                        )
+                    },
+                )
+                repo.registrarRodada(
+                    RodadaModel(
+                        partidaId = id,
+                        equipe = 0,
+                        numero = 1,
+                        dica = "teste",
+                        palpitesPermitidos = 3,
+                        acertos = 2
+                    )
+                )
+                repo.registrarRodada(RodadaModel(partidaId = id, equipe = 1, numero = 2, dica = "teste", palpitesPermitidos = 2, acertos = 1))
+                repo.finalizarPartida(id, equipeVencedora = 1)
+                Log.d("TesteHistorico", "finalizadas = ${repo.getFinalizada()}")
             }
         }
         */
