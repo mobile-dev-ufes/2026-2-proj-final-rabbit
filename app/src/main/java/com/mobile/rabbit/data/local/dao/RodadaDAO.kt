@@ -21,4 +21,7 @@ interface RodadaDAO {
 
     @Query("SELECT * FROM rodada WHERE partida_id = :matchId ORDER BY numero DESC LIMIT 1")
     fun getLastByMatch(matchId: Long): RodadaModel?
+
+    @Query("SELECT * FROM rodada WHERE partida_id = :matchId ORDER BY numero")
+    fun getListByMatch(matchId: Long): List<RodadaModel>
 }

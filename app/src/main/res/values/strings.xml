@@ -166,6 +166,8 @@
     <string name="history_footer">Consulte equipes, placar e resultado da partida.</string>
     <string name="history_empty">Nenhuma partida salva ainda.</string>
     <string name="history_empty_search">Nenhuma partida encontrada para a busca.</string>
+    <string name="history_error">Não foi possível carregar o histórico.</string>
+    <string name="history_retry">Tentar novamente</string>
 
     <!-- Resultado -->
     <string name="result_title">Fim de partida</string>

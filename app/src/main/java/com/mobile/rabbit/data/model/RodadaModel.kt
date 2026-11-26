@@ -15,7 +15,7 @@ data class RodadaModel(
     val partidaId: Long,
 
     @ColumnInfo(name = "equipe")
-    val equipe: Int,
+    val equipe: Int, // equipe q vai jogar (do arquivo de constantes 0 ou 1
 
     @ColumnInfo(name = "numero")
     val numero: Int,
