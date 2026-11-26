@@ -1,13 +1,16 @@
 package com.mobile.rabbit.view.ui.fragments
 
 import android.os.Bundle
+import android.view.LayoutInflater
 import android.view.View
+import android.view.ViewGroup
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.content.ContextCompat
 import androidx.core.os.LocaleListCompat
 import androidx.fragment.app.Fragment
 import com.mobile.rabbit.R
+import com.mobile.rabbit.databinding.FragmentConfigBinding
 import com.mobile.rabbit.utils.Preferencias
 import com.mobile.rabbit.view.ui.configurarCabecalho
 
@@ -16,7 +19,19 @@ import com.mobile.rabbit.view.ui.configurarCabecalho
  *
  * O tema fica salvo em [Preferencias]; o idioma é guardado pelo próprio AppCompat.
  */
-class ConfigFragment : Fragment(R.layout.fragment_config) {
+class ConfigFragment : Fragment() {
+
+    private var _binding: FragmentConfigBinding? = null
+    private val binding get() = _binding!!
+
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View {
+        _binding = FragmentConfigBinding.inflate(inflater, container, false)
+        return binding.root
+    }
 
     /**
      * Mostra a opção atual de cada grupo e liga os toques nas opções.
@@ -26,29 +41,36 @@ class ConfigFragment : Fragment(R.layout.fragment_config) {
      */
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        configurarCabecalho(view.findViewById(R.id.cabecalho), R.string.settings_title, comMenu = true)
-        configurarTema(view)
-        configurarIdioma(view)
+        configurarCabecalho(
+            binding.cabecalho,
+            R.string.settings_title,
+            comMenu = true
+        )
+        configurarTema()
+        configurarIdioma()
+    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
     }
 
     /**
      * Destaca o tema salvo e aplica o novo tema quando o usuário escolhe outro.
-     *
-     * @param view view raiz do Fragment.
      */
-    private fun configurarTema(view: View) {
+    private fun configurarTema() {
         val opcoes = mapOf(
-            R.id.optThemeLight to AppCompatDelegate.MODE_NIGHT_NO,
-            R.id.optThemeDark to AppCompatDelegate.MODE_NIGHT_YES,
-            R.id.optThemeSystem to AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM
+            binding.optThemeLight to AppCompatDelegate.MODE_NIGHT_NO,
+            binding.optThemeDark to AppCompatDelegate.MODE_NIGHT_YES,
+            binding.optThemeSystem to AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM
         )
         val temaAtual = Preferencias.obterTema(requireContext())
         val selecionada = opcoes.entries.firstOrNull { it.value == temaAtual }?.key
-            ?: R.id.optThemeSystem
-        destacarOpcao(view, opcoes.keys, selecionada)
+            ?: binding.optThemeSystem
+        destacarOpcao(opcoes.keys, selecionada)
 
-        opcoes.forEach { (id, modo) ->
-            view.findViewById<View>(id).setOnClickListener {
+        opcoes.forEach { (viewOpcao, modo) ->
+            viewOpcao.setOnClickListener {
                 if (modo != Preferencias.obterTema(requireContext())) {
                     Preferencias.salvarTema(requireContext(), modo)
                     AppCompatDelegate.setDefaultNightMode(modo)
@@ -59,16 +81,14 @@ class ConfigFragment : Fragment(R.layout.fragment_config) {
 
     /**
      * Destaca o idioma em uso e troca o idioma do app quando o usuário escolhe outro.
-     *
-     * @param view view raiz do Fragment.
      */
-    private fun configurarIdioma(view: View) {
-        val opcoes = mapOf(R.id.optLangPt to "pt", R.id.optLangEn to "en")
+    private fun configurarIdioma() {
+        val opcoes = mapOf(binding.optLangPt to "pt", binding.optLangEn to "en")
         val idiomaAtual = idiomaEmUso()
-        destacarOpcao(view, opcoes.keys, opcoes.entries.first { it.value == idiomaAtual }.key)
+        destacarOpcao(opcoes.keys, opcoes.entries.first { it.value == idiomaAtual }.key)
 
-        opcoes.forEach { (id, idioma) ->
-            view.findViewById<View>(id).setOnClickListener {
+        opcoes.forEach { (viewOpcao, idioma) ->
+            viewOpcao.setOnClickListener {
                 if (idioma != idiomaEmUso()) {
                     AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(idioma))
                 }
@@ -94,14 +114,12 @@ class ConfigFragment : Fragment(R.layout.fragment_config) {
     /**
      * Pinta como selecionada a opção [selecionada] e como normais as demais do grupo.
      *
-     * @param view view raiz do Fragment.
-     * @param ids ids de todas as opções do grupo.
-     * @param selecionada id da opção atual.
+     * @param opcoes coleção de views do grupo.
+     * @param selecionada view da opção atual.
      */
-    private fun destacarOpcao(view: View, ids: Collection<Int>, selecionada: Int) {
-        ids.forEach { id ->
-            val opcao = view.findViewById<TextView>(id)
-            val ativa = id == selecionada
+    private fun destacarOpcao(opcoes: Collection<TextView>, selecionada: TextView) {
+        opcoes.forEach { opcao ->
+            val ativa = opcao == selecionada
             opcao.setBackgroundResource(if (ativa) R.drawable.bg_option_selected else R.drawable.bg_option)
             opcao.setTextColor(
                 ContextCompat.getColor(

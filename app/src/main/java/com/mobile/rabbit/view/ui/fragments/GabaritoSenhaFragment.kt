@@ -1,10 +1,13 @@
 package com.mobile.rabbit.view.ui.fragments
 
 import android.os.Bundle
+import android.view.LayoutInflater
 import android.view.View
+import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import com.mobile.rabbit.R
+import com.mobile.rabbit.databinding.FragmentGabaritoSenhaBinding
 import com.mobile.rabbit.view.ui.navegar
 import com.mobile.rabbit.view.ui.voltar
 import com.mobile.rabbit.view.viewModel.JogoViewModel
@@ -12,8 +15,21 @@ import com.mobile.rabbit.view.viewModel.JogoViewModel
 /**
  * Tela de acesso dos mestres: pede a senha antes de mostrar o gabarito.
  */
-class GabaritoSenhaFragment : Fragment(R.layout.fragment_gabarito_senha) {
+class GabaritoSenhaFragment : Fragment() {
     private val viewModel: JogoViewModel by activityViewModels()
+
+    private var _binding: FragmentGabaritoSenhaBinding? = null
+    private val binding get() = _binding!!
+
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View {
+        _binding = FragmentGabaritoSenhaBinding.inflate(inflater, container, false)
+        return binding.root
+    }
+
     /**
      * Liga os botões de voltar e de desbloquear.
      *
@@ -22,10 +38,15 @@ class GabaritoSenhaFragment : Fragment(R.layout.fragment_gabarito_senha) {
      */
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        view.findViewById<View>(R.id.img_left_arrow)?.setOnClickListener { voltar() }
-        view.findViewById<View>(R.id.btn_back_without_opening)?.setOnClickListener { voltar() }
-        view.findViewById<View>(R.id.btn_unlock_key)?.setOnClickListener {
+        binding.imgLeftArrow.setOnClickListener { voltar() }
+        binding.btnBackWithoutOpening.setOnClickListener { voltar() }
+        binding.btnUnlockKey.setOnClickListener {
             navegar(R.id.action_gabarito_senha_to_gabarito)
         }
+    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
     }
 }
