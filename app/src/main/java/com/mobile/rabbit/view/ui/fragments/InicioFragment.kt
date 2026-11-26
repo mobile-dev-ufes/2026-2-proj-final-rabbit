@@ -9,9 +9,9 @@ import androidx.fragment.app.Fragment
 import com.mobile.rabbit.R
 import com.mobile.rabbit.data.repository.PartidaRepository
 import com.mobile.rabbit.databinding.FragmentInicioBinding
+import com.mobile.rabbit.view.ui.PartidaActivity
 import com.mobile.rabbit.view.ui.configurarCabecalho
 import com.mobile.rabbit.view.ui.navegar
-import kotlin.math.log
 
 /**
  * Tela inicial: leva à criação de equipes e ao histórico, e abre o *drawer* pelo cabeçalho.
@@ -53,7 +53,7 @@ class InicioFragment : Fragment() {
 
     fun setListener() {
         binding.btnCreateTeams.setOnClickListener {
-            navegar(R.id.action_inicio_to_criar_equipes)
+            startActivity(PartidaActivity.criarIntent(requireContext()))
         }
         binding.btnHistory.setOnClickListener {
             navegar(R.id.action_inicio_to_historico)
