@@ -23,9 +23,6 @@
         android:label="@string/nav_label_inicio"
         tools:layout="@layout/fragment_inicio">
         <action
-            android:id="@+id/action_inicio_to_criar_equipes"
-            app:destination="@id/criarEquipesFragment" />
-        <action
             android:id="@+id/action_inicio_to_config"
             app:destination="@id/configFragment" />
         <action
@@ -35,13 +32,6 @@
             android:id="@+id/action_inicio_to_historico"
             app:destination="@id/historicoFragment" />
     </fragment>
-
-    <!-- Ao salvar as equipes, abre a PartidaActivity por Intent (EXTRA_ID_PARTIDA). -->
-    <fragment
-        android:id="@+id/criarEquipesFragment"
-        android:name="com.mobile.rabbit.view.ui.fragments.CriarEquipesFragment"
-        android:label="@string/nav_label_criar_equipes"
-        tools:layout="@layout/fragment_criar_equipes" />
 
     <fragment
         android:id="@+id/configFragment"

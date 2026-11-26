@@ -7,15 +7,21 @@ import android.view.ViewGroup
 import android.widget.EditText
 import androidx.annotation.StringRes
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.activityViewModels
 import com.mobile.rabbit.R
+import com.mobile.rabbit.data.model.EquipeModel
 import com.mobile.rabbit.databinding.FragmentCriarEquipesBinding
-import com.mobile.rabbit.view.ui.PartidaActivity
+import com.mobile.rabbit.view.ui.navegar
 import com.mobile.rabbit.view.ui.voltar
+import com.mobile.rabbit.view.viewModel.JogoViewModel
 
 /**
- * Tela de criação das equipes: valida o formulário e abre a [PartidaActivity].
+ * Tela de criação das equipes: valida o formulário, inicializa a partida na [JogoViewModel]
+ * e navega para a tela de dicas do mestre.
  */
 class CriarEquipesFragment : Fragment() {
+
+    private val viewModel: JogoViewModel by activityViewModels()
 
     private var _binding: FragmentCriarEquipesBinding? = null
     private val binding get() = _binding!!
@@ -81,7 +87,9 @@ class CriarEquipesFragment : Fragment() {
         if (textoNomeLaranja.isNotEmpty() && textoNomeLaranja.equals(textoNomeVerde, ignoreCase = true)) {
             marcarErro(nomeVerde, R.string.teams_error_names_equal)
         }
-        if (senha.text.length < TAMANHO_MINIMO_SENHA) {
+        if (senha.text.isBlank()) {
+            marcarErro(senha, R.string.teams_error_password_required)
+        } else if (senha.text.length < TAMANHO_MINIMO_SENHA) {
             marcarErro(senha, R.string.teams_error_password_short)
         }
 
@@ -90,17 +98,32 @@ class CriarEquipesFragment : Fragment() {
     }
 
     /**
-     * Abre a [PartidaActivity] e encerra o fluxo de preparação.
-     *
-     * O id é provisório até o Repository salvar a partida e devolver o id real.
+     * Inicializa os dados da partida na [JogoViewModel] e navega para a tela de Dicas.
      */
     private fun iniciarPartida() {
-        startActivity(PartidaActivity.criarIntent(requireContext(), ID_PARTIDA_PROVISORIO))
-        requireActivity().finish()
+        val equipe1 = EquipeModel(
+            partidaId = 0L,
+            numero = 1,
+            nome = binding.orangeNameInput.text.toString().trim(),
+            mestre = binding.orangeMasterInput.text.toString().trim()
+        )
+        val equipe2 = EquipeModel(
+            partidaId = 0L,
+            numero = 2,
+            nome = binding.greenNameInput.text.toString().trim(),
+            mestre = binding.greenMasterInput.text.toString().trim()
+        )
+        val senha = binding.passwordInput.text.toString()
+
+        viewModel.iniciarPartida(
+            equipe1 = equipe1,
+            equipe2 = equipe2,
+            senha = senha
+        )
+        navegar(R.id.action_criar_equipes_to_dicas)
     }
 
     private companion object {
         const val TAMANHO_MINIMO_SENHA = 4
-        const val ID_PARTIDA_PROVISORIO = 1L
     }
 }

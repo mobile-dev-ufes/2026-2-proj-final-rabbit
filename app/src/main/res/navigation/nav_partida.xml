@@ -3,7 +3,19 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/nav_partida"
-    app:startDestination="@id/dicasFragment">
+    app:startDestination="@id/criarEquipesFragment">
+
+    <fragment
+        android:id="@+id/criarEquipesFragment"
+        android:name="com.mobile.rabbit.view.ui.fragments.CriarEquipesFragment"
+        android:label="@string/nav_label_criar_equipes"
+        tools:layout="@layout/fragment_criar_equipes">
+        <action
+            android:id="@+id/action_criar_equipes_to_dicas"
+            app:destination="@id/dicasFragment"
+            app:popUpTo="@id/criarEquipesFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
 
     <fragment
         android:id="@+id/dicasFragment"

@@ -7,7 +7,7 @@ import android.content.Context
 import android.content.Intent
 import android.widget.RemoteViews
 import com.mobile.rabbit.R
-import com.mobile.rabbit.view.ui.PreparacaoActivity
+import com.mobile.rabbit.view.ui.fragments.CriarEquipesFragment
 
 class RabbitWidgetProvider : AppWidgetProvider() {
 
@@ -27,7 +27,7 @@ class RabbitWidgetProvider : AppWidgetProvider() {
         appWidgetId: Int
     ) {
 
-        val intent = Intent(context, PreparacaoActivity::class.java).apply {
+        val intent = Intent(context, CriarEquipesFragment::class.java).apply {
             flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
         }
 

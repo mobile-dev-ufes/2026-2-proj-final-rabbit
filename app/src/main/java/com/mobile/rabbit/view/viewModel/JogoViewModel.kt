@@ -72,8 +72,8 @@ class JogoViewModel(application: Application) : AndroidViewModel(application) {
      * @param senha senha dos espiões mestres, guardada apenas em hash.
      */
     fun iniciarPartida(
-        palavras: List<String>,
-        idioma: String,
+        palavras: List<String> = PALAVRAS_PADRAO,
+        idioma: String = "pt",
         equipe1: EquipeModel,
         equipe2: EquipeModel,
         senha: String
@@ -245,6 +245,15 @@ class JogoViewModel(application: Application) : AndroidViewModel(application) {
     private fun finalizar(vencedor: Int) {
         _vencedor.value = vencedor
         _estado.value = EstadoPartida.FINALIZADA
+    }
+
+    companion object {
+        val PALAVRAS_PADRAO = listOf(
+            "MAR", "LUA", "SOL", "CASA", "FOGO", "ÁGUA", "TERRA", "VENTO", "PEDRA", "ÁRVORE",
+            "LIVRO", "PONTE", "CHAVE", "RELÓGIO", "ESPELHO", "JANELA", "PORTA", "CAMINHO", "TOCA",
+            "CENOURA", "COUVE", "CHAPÉU", "ESTRELA", "NUVEM", "RIO", "MONTANHA", "FLORESTA",
+            "CASTELO", "DRAGÃO", "BARCO", "SINO"
+        )
     }
 }
 
