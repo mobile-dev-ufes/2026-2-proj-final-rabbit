@@ -42,4 +42,10 @@ interface PartidaDAO {
 
     @Query("SELECT * FROM partida ORDER BY data_inicio DESC LIMIT 1")
     fun getLast(): PartidaModel?
+
+    @Query("SELECT * FROM partida WHERE finalizada = 0 ORDER BY data_inicio DESC LIMIT 1")
+    fun getEmAndamento(): PartidaModel?
+
+    @Query("SELECT * FROM partida WHERE finalizada = 1 ORDER BY data_inicio DESC LIMIT 1")
+    fun getFinalizada(): PartidaModel?
 }
