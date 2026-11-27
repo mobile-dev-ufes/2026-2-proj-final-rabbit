@@ -16,6 +16,8 @@ import com.mobile.rabbit.data.model.CartaModel
 import com.mobile.rabbit.data.model.CorCarta
 import com.mobile.rabbit.databinding.FragmentJogoBinding
 import com.mobile.rabbit.utils.corContainerDaEquipe
+import com.mobile.rabbit.utils.corDeFundoDaCarta
+import com.mobile.rabbit.utils.corDoTextoDaCarta
 import com.mobile.rabbit.view.ui.navegar
 import com.mobile.rabbit.view.ui.voltar
 import com.mobile.rabbit.view.viewModel.EstadoPartida
@@ -108,8 +110,9 @@ class JogoFragment : Fragment(R.layout.fragment_jogo) {
                 campo, 8, 14, 1, TypedValue.COMPLEX_UNIT_SP
             )
             if (carta.revelada) {
-                campo.backgroundTintList = ColorStateList.valueOf(corDeFundo(carta.cor))
-                campo.setTextColor(corDoTexto(carta.cor))
+                campo.backgroundTintList =
+                    ColorStateList.valueOf(requireContext().corDeFundoDaCarta(carta.cor))
+                campo.setTextColor(requireContext().corDoTextoDaCarta(carta.cor))
             }
             campo.setOnClickListener { viewModel.revelarCarta(carta.posicao) }
         }
@@ -128,40 +131,6 @@ class JogoFragment : Fragment(R.layout.fragment_jogo) {
         binding.textTeamGreenScore.text =
             getString(R.string.score_format, verde.count { it.revelada }, verde.size)
     }
-
-    /**
-     * Cor de fundo de uma carta revelada.
-     *
-     * A neutra usa o bege em vez de `card_neutral`, que é quase igual ao branco da carta fechada.
-     *
-     * @param cor papel da carta no tabuleiro
-     * @return a cor resolvida
-     */
-    private fun corDeFundo(cor: CorCarta): Int = ContextCompat.getColor(
-        requireContext(),
-        when (cor) {
-            CorCarta.EQUIPE_1 -> R.color.card_team_orange
-            CorCarta.EQUIPE_2 -> R.color.card_team_green
-            CorCarta.NEUTRA -> R.color.surface_variant
-            CorCarta.ASSASSINO -> R.color.card_assassin
-        }
-    )
-
-    /**
-     * Cor do texto de uma carta revelada, escolhida para ter contraste com o fundo.
-     *
-     * @param cor papel da carta no tabuleiro.
-     * @return a cor resolvida.
-     */
-    private fun corDoTexto(cor: CorCarta): Int = ContextCompat.getColor(
-        requireContext(),
-        when (cor) {
-            CorCarta.EQUIPE_1 -> R.color.on_orange
-            CorCarta.EQUIPE_2 -> R.color.on_primary
-            CorCarta.NEUTRA -> R.color.on_background
-            CorCarta.ASSASSINO -> R.color.on_primary
-        }
-    )
 
     /**
      * Espera um instante, para os jogadores verem a carta revelada, e então executa a ação.

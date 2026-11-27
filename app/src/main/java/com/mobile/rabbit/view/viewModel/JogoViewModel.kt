@@ -22,6 +22,7 @@ import kotlin.random.Random
  * @property cartas as 25 cartas do tabuleiro, ordenadas pela posição (0 a 24).
  * @property equipeDaVez número da equipe (1 ou 2) que joga no momento.
  * @property rodada dados da rodada atual.
+ * @property rodadas todas as rodadas da partida, na ordem em que aconteceram; a última é a atual.
  * @property estado fase em que a partida se encontra.
  * @property vencedor número da equipe vencedora, ou `null` se a partida não terminou.
  */
@@ -35,6 +36,9 @@ class JogoViewModel(application: Application) : AndroidViewModel(application) {
 
     private val _rodada = MutableLiveData<RodadaModel>()
     val rodada: LiveData<RodadaModel> = _rodada
+
+    private val _rodadas = MutableLiveData<List<RodadaModel>>(emptyList())
+    val rodadas: LiveData<List<RodadaModel>> = _rodadas
 
     private val _estado = MutableLiveData(EstadoPartida.AGUARDANDO_DICA)
     val estado: LiveData<EstadoPartida> = _estado
@@ -160,13 +164,15 @@ class JogoViewModel(application: Application) : AndroidViewModel(application) {
      */
     fun registrarDica(dica: String) {
         val equipe = _equipeDaVez.value ?: return
-        _rodada.value = RodadaModel(
+        val nova = RodadaModel(
             partidaId = 0L,
             equipe = equipe,
             numero = numeroDaRodada,
             dica = dica.trim().uppercase(),
             palpitesPermitidos = palpitesEscolhidos
         )
+        _rodada.value = nova
+        _rodadas.value = _rodadas.value.orEmpty() + nova
         palpitesEscolhidos = 3
         _estado.value = EstadoPartida.JOGANDO
     }
@@ -197,7 +203,7 @@ class JogoViewModel(application: Application) : AndroidViewModel(application) {
 
             carta.cor == corDaEquipe(equipe) -> {
                 val novaRodada = rodada.copy(acertos = rodada.acertos + 1)
-                _rodada.value = novaRodada
+                atualizarRodadaAtual(novaRodada)
                 when {
                     restantes(atualizada, equipe) == 0 -> finalizar(equipe)
                     novaRodada.acertos >= rodada.palpitesPermitidos -> passarAVez()
@@ -235,6 +241,16 @@ class JogoViewModel(application: Application) : AndroidViewModel(application) {
         numeroDaRodada++
         _equipeDaVez.value = outraEquipe(equipe)
         _estado.value = EstadoPartida.AGUARDANDO_DICA
+    }
+
+    /**
+     * Atualiza a rodada atual e a sua cópia na lista de rodadas da partida.
+     *
+     * @param rodada a rodada atual, já com os novos dados
+     */
+    private fun atualizarRodadaAtual(rodada: RodadaModel) {
+        _rodada.value = rodada
+        _rodadas.value = _rodadas.value.orEmpty().dropLast(1) + rodada
     }
 
     /**

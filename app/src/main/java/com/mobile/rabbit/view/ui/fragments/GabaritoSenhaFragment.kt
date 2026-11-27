@@ -18,9 +18,18 @@ import com.mobile.rabbit.view.viewModel.JogoViewModel
 class GabaritoSenhaFragment : Fragment() {
     private val viewModel: JogoViewModel by activityViewModels()
 
+    /** Binding da view do Fragment; só existe entre [onCreateView] e [onDestroyView]. */
     private var _binding: FragmentGabaritoSenhaBinding? = null
     private val binding get() = _binding!!
 
+    /**
+     * Cria a view do Fragment a partir do binding.
+     *
+     * @param inflater usado para inflar o layout.
+     * @param container view pai, se existir.
+     * @param savedInstanceState estado salvo do Fragment, se existir.
+     * @return a view raiz do layout.
+     */
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
@@ -33,20 +42,36 @@ class GabaritoSenhaFragment : Fragment() {
     /**
      * Liga os botões de voltar e de desbloquear.
      *
-     * @param view view raiz do Fragment.
-     * @param savedInstanceState estado salvo do Fragment, se existir.
+     * @param view view raiz do Fragment
+     * @param savedInstanceState estado salvo do Fragment, se existir
      */
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         binding.imgLeftArrow.setOnClickListener { voltar() }
         binding.btnBackWithoutOpening.setOnClickListener { voltar() }
-        binding.btnUnlockKey.setOnClickListener {
-            navegar(R.id.action_gabarito_senha_to_gabarito)
-        }
+        binding.btnUnlockKey.setOnClickListener { tentarDesbloquear() }
     }
 
+    /** Libera o binding quando a view do Fragment é destruída, para não vazar memória. */
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null
+    }
+
+    /**
+     * Confere a senha digitada: se estiver certa, abre o gabarito; se não, mostra o erro.
+     *
+     * O campo é limpo nos dois casos, para a senha não ficar na tela.
+     */
+    private fun tentarDesbloquear() {
+        val campo = binding.editMasterPassword
+        val tentativa = campo.text.toString()
+        campo.text?.clear()
+        if (viewModel.senhaConfere(tentativa)) {
+            navegar(R.id.action_gabarito_senha_to_gabarito)
+        } else {
+            campo.error = getString(R.string.access_error_wrong_password)
+            campo.requestFocus()
+        }
     }
 }
