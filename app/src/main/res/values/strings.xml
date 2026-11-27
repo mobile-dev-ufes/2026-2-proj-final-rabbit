@@ -57,10 +57,10 @@
     <string name="teams_green_header">Equipe verde</string>
     <string name="teams_name_label">Nome da equipe</string>
     <string name="teams_master_label">Mestre</string>
-    <string name="teams_orange_name_default">Orelhas de fogo</string>
-    <string name="teams_green_name_default">Trevos da sorte</string>
-    <string name="teams_orange_master_default">Rafa</string>
-    <string name="teams_green_master_default">Bia</string>
+    <string name="teams_orange_name_default">Tartarugas Ninja</string>
+    <string name="teams_green_name_default">Ordem Jedi</string>
+    <string name="teams_orange_master_default">Splinter</string>
+    <string name="teams_green_master_default">Yoda</string>
     <string name="teams_password_label">Senha dos mestres</string>
     <string name="teams_password_hint">Mínimo de 4 caracteres · exemplo: RABBIT</string>
     <string name="teams_start">Sortear palavras e começar</string>

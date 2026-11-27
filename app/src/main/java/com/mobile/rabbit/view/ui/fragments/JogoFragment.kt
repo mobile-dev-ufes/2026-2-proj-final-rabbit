@@ -83,6 +83,7 @@ class JogoFragment : Fragment(R.layout.fragment_jogo) {
             binding.textBoardMasterClueLabelBottom.text = rodada.dica
             binding.linearMasterClueRight.text =
                 getString(R.string.board_progress, rodada.acertos, rodada.palpitesPermitidos)
+            binding.imgCarrot.setImageResource(if (rodada.equipe == 1) R.drawable.carrot else R.drawable.leaf)
         }
 
         viewModel.estado.observe(viewLifecycleOwner) { estado ->
