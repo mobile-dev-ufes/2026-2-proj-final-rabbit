@@ -6,7 +6,8 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/background"
-    tools:context=".view.ui.fragments.GabaritoFragment">
+    tools:context=".view.ui.fragments.GabaritoFragment"
+    android:padding="20dp">
 
     <!-- NAVBAR -->
     <LinearLayout
@@ -144,7 +145,7 @@
             android:paddingHorizontal="16dp"
             android:paddingVertical="14dp"
             android:text="@string/key_summary"
-            android:textColor="#2C221E"
+            android:textColor="@color/on_surface_muted"
             android:textSize="13sp"
             android:textStyle="bold" />
 
@@ -171,7 +172,7 @@
             android:stateListAnimator="@null"
             android:text="@string/key_share"
             android:textAllCaps="false"
-            android:textColor="#2C221E"
+            android:textColor="@color/on_surface_muted"
             android:textSize="15sp"
             android:textStyle="bold" />
 

@@ -7,7 +7,7 @@
     android:layout_height="match_parent"
     tools:context=".view.ui.fragments.DicasFragment"
     android:background="@color/background"
-    android:padding="30dp">
+    android:padding="20dp">
 
     <ImageView
         android:id="@+id/arrow"
