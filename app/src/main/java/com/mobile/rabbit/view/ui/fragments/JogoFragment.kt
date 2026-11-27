@@ -15,9 +15,11 @@ import com.mobile.rabbit.R
 import com.mobile.rabbit.data.model.CartaModel
 import com.mobile.rabbit.data.model.CorCarta
 import com.mobile.rabbit.databinding.FragmentJogoBinding
+import com.mobile.rabbit.export.ConteudoPdf
 import com.mobile.rabbit.utils.corContainerDaEquipe
 import com.mobile.rabbit.utils.corDeFundoDaCarta
 import com.mobile.rabbit.utils.corDoTextoDaCarta
+import com.mobile.rabbit.view.ui.compartilharPdf
 import com.mobile.rabbit.view.ui.navegar
 import com.mobile.rabbit.view.ui.voltar
 import com.mobile.rabbit.view.viewModel.EstadoPartida
@@ -60,6 +62,10 @@ class JogoFragment : Fragment(R.layout.fragment_jogo) {
         binding.imgLeftArrow.setOnClickListener { voltar() }
         binding.linearBottomButtonsClueViewKey.setOnClickListener {
             navegar(R.id.action_jogo_to_gabarito_senha)
+        }
+        binding.linearBottomButtonsShareMap.setOnClickListener {
+            val partidaPdf = viewModel.obterPartidaPdf()
+            compartilharPdf(partidaPdf, ConteudoPdf.TABULEIRO)
         }
 
         viewModel.cartas.observe(viewLifecycleOwner) { cartas ->

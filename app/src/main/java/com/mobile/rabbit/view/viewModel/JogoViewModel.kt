@@ -10,6 +10,10 @@ import com.mobile.rabbit.data.model.CorCarta
 import com.mobile.rabbit.data.model.EquipeModel
 import com.mobile.rabbit.data.model.PartidaModel
 import com.mobile.rabbit.data.model.RodadaModel
+import com.mobile.rabbit.export.CartaPdf
+import com.mobile.rabbit.export.JogadaPdf
+import com.mobile.rabbit.export.PartidaPdf
+import com.mobile.rabbit.export.TipoCarta
 import com.mobile.rabbit.utils.Senha
 import kotlin.random.Random
 import android.util.Log
@@ -312,6 +316,46 @@ class JogoViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     /**
+     * Converte o estado atual da partida para o modelo de exportação [PartidaPdf].
+     */
+    fun obterPartidaPdf(): PartidaPdf {
+        val cartasPdf = cartas.value.orEmpty().map { carta ->
+            val tipo = when (carta.cor) {
+                CorCarta.EQUIPE_1 -> TipoCarta.LARANJA
+                CorCarta.EQUIPE_2 -> TipoCarta.VERDE
+                CorCarta.NEUTRA -> TipoCarta.NEUTRA
+                CorCarta.ASSASSINO -> TipoCarta.ASSASSINA
+            }
+            CartaPdf(carta.palavra, tipo)
+        }
+
+        val vencedoraEquipe = when (vencedor.value) {
+            1 -> TipoCarta.LARANJA
+            else -> TipoCarta.VERDE
+        }
+
+        val assassinoRevelado = cartas.value.orEmpty().any {
+            it.cor == CorCarta.ASSASSINO && it.revelada
+        }
+
+        val jogadasPdf = _rodadas.value.orEmpty().map { r ->
+            JogadaPdf(
+                rodada = r.numero,
+                equipe = if (r.equipe == 1) TipoCarta.LARANJA else TipoCarta.VERDE,
+                dica = r.dica,
+                quantidade = r.palpitesPermitidos,
+                acertos = r.acertos
+            )
+        }
+
+        return PartidaPdf(
+            nomeLaranja = nomeDaEquipe(1) ?: "Laranja",
+            nomeVerde = nomeDaEquipe(2) ?: "Verde",
+            cartas = cartasPdf,
+            vencedora = vencedoraEquipe,
+            encerradaPelaAssassina = assassinoRevelado,
+            jogadas = jogadasPdf
+        )
      * Coloca uma gravação na fila, para rodar em segundo plano depois das anteriores.
      *
      * Se a gravação falhar, o erro vai para o Logcat e o jogo continua sem ser interrompido.

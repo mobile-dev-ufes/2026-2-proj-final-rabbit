@@ -14,8 +14,10 @@ import com.mobile.rabbit.R
 import com.mobile.rabbit.data.model.CartaModel
 import com.mobile.rabbit.data.model.CorCarta
 import com.mobile.rabbit.databinding.FragmentGabaritoBinding
+import com.mobile.rabbit.export.ConteudoPdf
 import com.mobile.rabbit.utils.corDeFundoDaCarta
 import com.mobile.rabbit.utils.corDoTextoDaCarta
+import com.mobile.rabbit.view.ui.compartilharPdf
 import com.mobile.rabbit.view.ui.voltar
 import com.mobile.rabbit.view.viewModel.JogoViewModel
 
@@ -68,6 +70,10 @@ class GabaritoFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
         binding.imgLeftArrow.setOnClickListener { voltar() }
         binding.btnBackToGame.setOnClickListener { voltar() }
+        binding.btnShareKeyMap.setOnClickListener {
+            val partidaPdf = viewModel.obterPartidaPdf()
+            compartilharPdf(partidaPdf, ConteudoPdf.GABARITO)
+        }
 
         viewModel.cartas.observe(viewLifecycleOwner) { cartas ->
             mostrarCartas(cartas)

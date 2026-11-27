@@ -5,13 +5,16 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.navigation.fragment.findNavController
 import com.mobile.rabbit.R
 import com.mobile.rabbit.databinding.FragmentResultadoBinding
+import com.mobile.rabbit.export.ConteudoPdf
 import com.mobile.rabbit.view.ui.PreparacaoActivity
-import com.mobile.rabbit.view.ui.components.setRodadas
+import com.mobile.rabbit.view.ui.compartilharPdf
+import com.mobile.rabbit.view.ui.gravarPdf
 import com.mobile.rabbit.view.viewModel.JogoViewModel
 import com.mobile.rabbit.view.viewModel.MotivoFim
 
@@ -24,6 +27,15 @@ class ResultadoFragment : Fragment() {
     /** Binding da view do Fragment; só existe entre [onCreateView] e [onDestroyView]. */
     private var _binding: FragmentResultadoBinding? = null
     private val binding get() = _binding!!
+
+    private val exportarPdfLauncher = registerForActivityResult(
+        ActivityResultContracts.CreateDocument("application/pdf")
+    ) { uri ->
+        uri?.let {
+            val partidaPdf = viewModel.obterPartidaPdf()
+            gravarPdf(it, partidaPdf, ConteudoPdf.RESUMO_E_GABARITO)
+        }
+    }
 
     /**
      * Cria a view do Fragment a partir do binding.
@@ -74,6 +86,15 @@ class ResultadoFragment : Fragment() {
             if (findNavController().currentDestination?.id == R.id.resultadoFragment) {
                 findNavController().navigate(R.id.action_resultado_to_historico)
             }
+        }
+
+        binding.exportPdfButton.setOnClickListener {
+            exportarPdfLauncher.launch("rabbit-resumo.pdf")
+        }
+
+        binding.sharePdfButton.setOnClickListener {
+            val partidaPdf = viewModel.obterPartidaPdf()
+            compartilharPdf(partidaPdf, ConteudoPdf.RESUMO_E_GABARITO)
         }
 
         val abrirPreparacao = {
