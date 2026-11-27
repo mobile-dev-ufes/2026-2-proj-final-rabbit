@@ -12,6 +12,10 @@ import com.mobile.rabbit.data.model.PartidaModel
 import com.mobile.rabbit.data.model.RodadaModel
 import com.mobile.rabbit.utils.Senha
 import kotlin.random.Random
+import android.util.Log
+import com.mobile.rabbit.data.repository.PartidaRepository
+import java.util.concurrent.ExecutorService
+import java.util.concurrent.Executors
 
 /**
  * Guarda o estado e as regras de uma partida de RABBIT.
@@ -50,10 +54,23 @@ class JogoViewModel(application: Application) : AndroidViewModel(application) {
     private val _motivoFim = MutableLiveData<MotivoFim?>()
     val motivoFim: LiveData<MotivoFim?> = _motivoFim
 
-    private val contexto: Context = application.applicationContext
     private var partida: PartidaModel? = null
     private var equipes: List<EquipeModel> = emptyList()
     private var iniciada = false
+
+    /** Acesso ao banco local (Room), onde a partida é guardada. */
+    private val repositorio = PartidaRepository(application)
+
+    /** Fila de gravação: executa uma tarefa por vez, em segundo plano, na ordem em que chegam. */
+    private val escritor: ExecutorService = Executors.newSingleThreadExecutor()
+
+    /** Id da partida no banco; é 0 até a gravação inicial terminar. */
+    @Volatile
+    private var partidaId = 0L
+
+    /** Id da rodada atual no banco; é 0 até ela ser gravada. */
+    @Volatile
+    private var rodadaId = 0L
 
     var numeroDaRodada = 1
         private set
@@ -89,16 +106,28 @@ class JogoViewModel(application: Application) : AndroidViewModel(application) {
         if (iniciada) return
         iniciada = true
 
-        partida = PartidaModel(
+        val novaPartida = PartidaModel(
             dataInicio = System.currentTimeMillis(),
             idioma = idioma,
             senhaHash = Senha.hash(senha)
         )
-        equipes = listOf(equipe1, equipe2)
+        val listaDeEquipes = listOf(equipe1, equipe2)
+        partida = novaPartida
+        equipes = listaDeEquipes
 
         val equipeInicial = sortearEquipeInicial()
+        val cartasSorteadas = gerarTabuleiro(palavras, equipeInicial)
         _equipeDaVez.value = equipeInicial
-        _cartas.value = gerarTabuleiro(palavras, equipeInicial)
+
+        escritor.execute {
+            try {
+                partidaId = repositorio.iniciarPartida(novaPartida, listaDeEquipes, cartasSorteadas)
+                _cartas.postValue(repositorio.getTabuleiro(partidaId))
+            } catch (e: Exception) {
+                Log.e("RABBIT", "Falha ao gravar a partida; o jogo segue sem salvar", e)
+                _cartas.postValue(cartasSorteadas)
+            }
+        }
     }
 
     /**
@@ -177,6 +206,7 @@ class JogoViewModel(application: Application) : AndroidViewModel(application) {
         )
         _rodada.value = nova
         _rodadas.value = _rodadas.value.orEmpty() + nova
+        gravar { rodadaId = repositorio.registrarRodada(nova.copy(partidaId = partidaId)) }
         palpitesEscolhidos = 3
         _estado.value = EstadoPartida.JOGANDO
     }
@@ -201,6 +231,7 @@ class JogoViewModel(application: Application) : AndroidViewModel(application) {
 
         val atualizada = lista.toMutableList().also { it[posicao] = carta.copy(revelada = true) }
         _cartas.value = atualizada
+        gravar { repositorio.revelarCarta(carta.id) }
 
         when {
             carta.cor == CorCarta.ASSASSINO -> finalizar(outraEquipe(equipe), MotivoFim.ASSASSINO)
@@ -208,6 +239,7 @@ class JogoViewModel(application: Application) : AndroidViewModel(application) {
             carta.cor == corDaEquipe(equipe) -> {
                 val novaRodada = rodada.copy(acertos = rodada.acertos + 1)
                 atualizarRodadaAtual(novaRodada)
+                gravar { repositorio.atualizarAcertosRodada(rodadaId, novaRodada.acertos) }
                 when {
                     restantes(atualizada, equipe) == 0 -> finalizar(equipe, MotivoFim.TODAS_AS_PALAVRAS)
                     novaRodada.acertos >= rodada.palpitesPermitidos -> passarAVez()
@@ -273,9 +305,33 @@ class JogoViewModel(application: Application) : AndroidViewModel(application) {
      * @param motivo o que levou ao fim da partida.
      */
     private fun finalizar(vencedor: Int, motivo: MotivoFim) {
+        gravar { repositorio.finalizarPartida(partidaId, vencedor) }
         _motivoFim.value = motivo
         _vencedor.value = vencedor
         _estado.value = EstadoPartida.FINALIZADA
+    }
+
+    /**
+     * Coloca uma gravação na fila, para rodar em segundo plano depois das anteriores.
+     *
+     * Se a gravação falhar, o erro vai para o Logcat e o jogo continua sem ser interrompido.
+     *
+     * @param acao o que gravar no banco.
+     */
+    private fun gravar(acao: () -> Unit) {
+        escritor.execute {
+            try {
+                acao()
+            } catch (e: Exception) {
+                Log.e("RABBIT", "Falha ao gravar no banco", e)
+            }
+        }
+    }
+
+    /** Encerra a fila de gravação, deixando terminar as tarefas que já estavam nela. */
+    override fun onCleared() {
+        super.onCleared()
+        escritor.shutdown()
     }
 
     companion object {
