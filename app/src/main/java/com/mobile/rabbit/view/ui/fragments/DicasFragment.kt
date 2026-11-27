@@ -113,6 +113,7 @@ class DicasFragment : Fragment() {
             ColorStateList.valueOf(requireContext().corContainerDaEquipe(equipe))
         binding.passButton.backgroundTintList =
             ColorStateList.valueOf(requireContext().corPrincipalDaEquipe(equipe))
+        binding.teamIcon.setImageResource(if (equipe == 1) R.drawable.carrot else R.drawable.leaf)
         mostrarNumeros()
     }
 
