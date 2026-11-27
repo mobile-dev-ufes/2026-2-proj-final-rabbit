@@ -21,7 +21,6 @@ import com.mobile.rabbit.view.ui.compartilharPdf
 import com.mobile.rabbit.view.ui.confirmarSaidaAoVoltar
 import com.mobile.rabbit.view.ui.exibirDialogoConfirmacaoSaida
 import com.mobile.rabbit.view.ui.navegar
-import com.mobile.rabbit.view.ui.voltar
 import com.mobile.rabbit.view.viewmodel.EstadoPartida
 import com.mobile.rabbit.view.viewmodel.JogoViewModel
 import kotlinx.coroutines.delay
@@ -89,7 +88,7 @@ class JogoFragment : Fragment(R.layout.fragment_jogo) {
 
         viewModel.estado.observe(viewLifecycleOwner) { estado ->
             when (estado) {
-                EstadoPartida.AGUARDANDO_DICA -> aposPausa { voltar() }
+                EstadoPartida.AGUARDANDO_DICA -> aposPausa { navegar(R.id.action_jogo_to_dicas) }
                 EstadoPartida.FINALIZADA -> aposPausa { navegar(R.id.action_jogo_to_resultado) }
                 EstadoPartida.JOGANDO -> Unit
             }

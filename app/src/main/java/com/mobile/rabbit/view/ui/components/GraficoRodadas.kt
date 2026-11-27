@@ -20,7 +20,7 @@ private const val GROUP_SPACE = 0.1f // (0.4 + 0.05) * 2 + 0.1 = 1.0, como o gru
  *
  * Cada rodada vira um grupo de duas barras (laranja e verde). Como cada rodada
  * é jogada por uma equipe só, a barra da outra equipe fica em zero.
- * Convenção de [RodadaModel.equipe]: 0 = laranja, 1 = verde.
+ * Convenção de [RodadaModel.equipe]: 1 = laranja, 2 = verde.
  *
  * @param rodadas rodadas da partida (ex.: de `PartidaRepository.observarRodadas`).
  */
@@ -38,11 +38,10 @@ fun BarChart.setRodadas(rodadas: List<RodadaModel>) {
     }
 
     val ordenadas = rodadas.sortedBy { it.numero }
-    val usaBase1 = ordenadas.any { it.equipe == 2 }
     val laranja = ArrayList<BarEntry>()
     val verde = ArrayList<BarEntry>()
     ordenadas.forEachIndexed { i, r ->
-        val ehLaranja = if (usaBase1) r.equipe == 1 else r.equipe == 0
+        val ehLaranja = r.equipe == 1
         laranja.add(BarEntry(i.toFloat(), if (ehLaranja) r.acertos.toFloat() else 0f))
         verde.add(BarEntry(i.toFloat(), if (!ehLaranja) r.acertos.toFloat() else 0f))
     }
@@ -60,37 +59,37 @@ fun BarChart.setRodadas(rodadas: List<RodadaModel>) {
             valueFormatter = inteiros
         }
 
-        data = BarData(
-            serie(laranja, R.string.team_orange, corLaranja),
-            serie(verde, R.string.team_green, corVerde)
-        ).apply { barWidth = BAR_WIDTH }
+    data = BarData(
+        serie(laranja, R.string.team_orange, corLaranja),
+        serie(verde, R.string.team_green, corVerde)
+    ).apply { barWidth = BAR_WIDTH }
 
-        val rotulos = ordenadas.map { context.getString(R.string.result_round_short, it.numero) }
-        xAxis.apply {
-            position = XAxis.XAxisPosition.BOTTOM
-            valueFormatter = IndexAxisValueFormatter(rotulos)
-            granularity = 1f
-            setCenterAxisLabels(true)
-            setDrawGridLines(false)
-            axisMinimum = 0f
-            axisMaximum = ordenadas.size.toFloat()
-            setLabelCount(ordenadas.size, false)
-            textColor = corTexto
-        }
-
-        axisLeft.apply {
-            axisMinimum = 0f
-            granularity = 1f
-            textColor = corTexto
-        }
-
-        axisRight.isEnabled = false
-        legend.textColor = corTexto
-        description.isEnabled = false
-
-        setScaleEnabled(false)
-        setTouchEnabled(false)
-
-        groupBars(0f, GROUP_SPACE, BAR_SPACE)
-        invalidate()
+    val rotulos = ordenadas.map { context.getString(R.string.result_round_short, it.numero) }
+    xAxis.apply {
+        position = XAxis.XAxisPosition.BOTTOM
+        valueFormatter = IndexAxisValueFormatter(rotulos)
+        granularity = 1f
+        setCenterAxisLabels(true)
+        setDrawGridLines(false)
+        axisMinimum = 0f
+        axisMaximum = ordenadas.size.toFloat()
+        setLabelCount(ordenadas.size, false)
+        textColor = corTexto
     }
+
+    axisLeft.apply {
+        axisMinimum = 0f
+        granularity = 1f
+        textColor = corTexto
+    }
+
+    axisRight.isEnabled = false
+    legend.textColor = corTexto
+    description.isEnabled = false
+
+    setScaleEnabled(false)
+    setTouchEnabled(false)
+
+    groupBars(0f, GROUP_SPACE, BAR_SPACE)
+    invalidate()
+}

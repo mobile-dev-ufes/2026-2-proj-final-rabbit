@@ -14,8 +14,8 @@ import com.mobile.rabbit.utils.Resource
 /**
  * Dados prontos para exibir um card do Histórico.
  *
- * Convenção: nas rodadas a equipe é 0 (laranja) ou 1 (verde); na partida,
- * `equipeVencedora` é 1 (laranja) ou 2 (verde).
+ * Convenção única em todo o app: equipe 1 é a laranja e equipe 2 é a verde, tanto
+ * nas rodadas (`RodadaModel.equipe`) quanto na partida (`equipeVencedora`).
  */
 data class HistoryItem(
     val partida: PartidaModel,
@@ -65,8 +65,8 @@ class HistoricoViewModel(application: Application) : AndroidViewModel(applicatio
             nomeLaranja = equipes.getOrNull(0)?.nome.orEmpty(),
             nomeVerde = equipes.getOrNull(1)?.nome.orEmpty(),
             rodadas = rodadas.size,
-            acertosLaranja = rodadas.filter { it.equipe == 0 }.sumOf { it.acertos },
-            acertosVerde = rodadas.filter { it.equipe == 1 }.sumOf { it.acertos },
+            acertosLaranja = rodadas.filter { it.equipe == 1 }.sumOf { it.acertos },
+            acertosVerde = rodadas.filter { it.equipe == 2 }.sumOf { it.acertos },
             assassinoRevelado = cartas.any { it.revelada && it.cor == CorCarta.ASSASSINO },
         )
     }
