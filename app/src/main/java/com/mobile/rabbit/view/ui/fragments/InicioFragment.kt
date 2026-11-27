@@ -67,14 +67,8 @@ class InicioFragment : Fragment() {
 
         if (ultimaPartida != null) {
             val rodadas = repository.getRodadas(ultimaPartida.id)
-            val acertosLaranja = rodadas.sumOf { r ->
-                val ehLaranja = if (r.equipe == 1 || r.equipe == 2) r.equipe == 1 else r.equipe == 0
-                if (ehLaranja) r.acertos else r.acertosAdversario
-            }
-            val acertosVerde = rodadas.sumOf { r ->
-                val ehLaranja = if (r.equipe == 1 || r.equipe == 2) r.equipe == 1 else r.equipe == 0
-                if (!ehLaranja) r.acertos else r.acertosAdversario
-            }
+            val acertosLaranja = rodadas.filter { it.equipe == 1 }.sumOf { it.acertos }
+            val acertosVerde = rodadas.filter { it.equipe == 2 }.sumOf { it.acertos }
 
             texto = getString(R.string.home_last_game_value,
                 getString(R.string.team_orange),

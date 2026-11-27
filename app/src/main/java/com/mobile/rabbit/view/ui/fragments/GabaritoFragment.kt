@@ -19,7 +19,7 @@ import com.mobile.rabbit.utils.corDeFundoDaCarta
 import com.mobile.rabbit.utils.corDoTextoDaCarta
 import com.mobile.rabbit.view.ui.compartilharPdf
 import com.mobile.rabbit.view.ui.voltar
-import com.mobile.rabbit.view.viewModel.JogoViewModel
+import com.mobile.rabbit.view.viewmodel.JogoViewModel
 
 /**
  * Tela do gabarito, vista só pelos mestres: mostra o papel de cada carta do tabuleiro.

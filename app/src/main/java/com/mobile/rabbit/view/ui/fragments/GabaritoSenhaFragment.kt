@@ -10,7 +10,7 @@ import com.mobile.rabbit.R
 import com.mobile.rabbit.databinding.FragmentGabaritoSenhaBinding
 import com.mobile.rabbit.view.ui.navegar
 import com.mobile.rabbit.view.ui.voltar
-import com.mobile.rabbit.view.viewModel.JogoViewModel
+import com.mobile.rabbit.view.viewmodel.JogoViewModel
 
 /**
  * Tela de acesso dos mestres: pede a senha antes de mostrar o gabarito.

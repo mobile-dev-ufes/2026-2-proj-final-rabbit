@@ -16,8 +16,8 @@ import com.mobile.rabbit.view.ui.PreparacaoActivity
 import com.mobile.rabbit.view.ui.compartilharPdf
 import com.mobile.rabbit.view.ui.components.setRodadas
 import com.mobile.rabbit.view.ui.gravarPdf
-import com.mobile.rabbit.view.viewModel.JogoViewModel
-import com.mobile.rabbit.view.viewModel.MotivoFim
+import com.mobile.rabbit.view.viewmodel.JogoViewModel
+import com.mobile.rabbit.view.viewmodel.MotivoFim
 
 /**
  * Tela de resultado da partida: mostra quem venceu, o motivo, o placar e o gráfico de acertos.

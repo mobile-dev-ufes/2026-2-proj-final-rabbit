@@ -169,6 +169,12 @@
     <string name="history_error">Could not load the history.</string>
     <string name="history_retry">Try again</string>
 
+    <!-- Exit confirmation -->
+    <string name="dialog_exit_game_title">Leave match?</string>
+    <string name="dialog_exit_game_message">If you leave now, current match progress will be lost.</string>
+    <string name="dialog_exit_game_confirm">Leave</string>
+    <string name="dialog_cancel">Cancel</string>
+
 
     <!-- Result -->
     <string name="result_title">Game over</string>

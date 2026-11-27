@@ -5,14 +5,13 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
-import androidx.navigation.NavOptions
-import androidx.navigation.fragment.findNavController
 import com.mobile.rabbit.R
 import com.mobile.rabbit.databinding.FragmentComoJogarBinding
+import com.mobile.rabbit.view.ui.PartidaActivity
 import com.mobile.rabbit.view.ui.configurarCabecalho
 
 /**
- * Tela com as regras do jogo. O botão final leva à criação de equipes.
+ * Tela com as regras do jogo. O botão final abre a [PartidaActivity], que começa na criação de equipes.
  */
 class ComoJogarFragment : Fragment() {
 
@@ -40,12 +39,7 @@ class ComoJogarFragment : Fragment() {
         configurarCabecalho(binding.cabecalho, R.string.how_title, comMenu = true)
 
         binding.start.setOnClickListener {
-            if (findNavController().currentDestination?.id == R.id.comoJogarFragment) {
-                val opcoes = NavOptions.Builder()
-                    .setPopUpTo(R.id.inicioFragment, false)
-                    .build()
-                findNavController().navigate(R.id.criarEquipesFragment, null, opcoes)
-            }
+            startActivity(PartidaActivity.criarIntent(requireContext()))
         }
     }
 
