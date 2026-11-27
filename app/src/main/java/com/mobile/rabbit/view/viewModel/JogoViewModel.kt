@@ -3,7 +3,6 @@ package com.mobile.rabbit.view.viewModel
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import android.app.Application
-import android.content.Context
 import androidx.lifecycle.AndroidViewModel
 import com.mobile.rabbit.data.model.CartaModel
 import com.mobile.rabbit.data.model.CorCarta
@@ -356,6 +355,9 @@ class JogoViewModel(application: Application) : AndroidViewModel(application) {
             encerradaPelaAssassina = assassinoRevelado,
             jogadas = jogadasPdf
         )
+    }
+
+    /**
      * Coloca uma gravação na fila, para rodar em segundo plano depois das anteriores.
      *
      * Se a gravação falhar, o erro vai para o Logcat e o jogo continua sem ser interrompido.

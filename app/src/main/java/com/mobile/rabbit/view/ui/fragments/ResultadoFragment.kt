@@ -14,6 +14,7 @@ import com.mobile.rabbit.databinding.FragmentResultadoBinding
 import com.mobile.rabbit.export.ConteudoPdf
 import com.mobile.rabbit.view.ui.PreparacaoActivity
 import com.mobile.rabbit.view.ui.compartilharPdf
+import com.mobile.rabbit.view.ui.components.setRodadas
 import com.mobile.rabbit.view.ui.gravarPdf
 import com.mobile.rabbit.view.viewModel.JogoViewModel
 import com.mobile.rabbit.view.viewModel.MotivoFim
@@ -21,7 +22,7 @@ import com.mobile.rabbit.view.viewModel.MotivoFim
 /**
  * Tela de resultado da partida: mostra quem venceu, o motivo, o placar e o gráfico de acertos.
  */
-class ResultadoFragment : Fragment() {
+class  ResultadoFragment : Fragment() {
     private val viewModel: JogoViewModel by activityViewModels()
 
     /** Binding da view do Fragment; só existe entre [onCreateView] e [onDestroyView]. */
