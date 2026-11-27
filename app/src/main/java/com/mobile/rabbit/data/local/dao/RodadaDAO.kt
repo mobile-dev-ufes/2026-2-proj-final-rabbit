@@ -16,6 +16,9 @@ interface RodadaDAO {
     @Query("UPDATE rodada SET acertos = :hits WHERE id = :id")
     fun updateHits(id: Long, hits: Int): Int
 
+    @Query("UPDATE rodada SET acertos_adversario = :hits WHERE id = :id")
+    fun updateOpponentHits(id: Long, hits: Int): Int
+
     @Query("SELECT * FROM rodada WHERE partida_id = :matchId ORDER BY numero")
     fun getByMatch(matchId: Long): LiveData<List<RodadaModel>>
 
