@@ -28,4 +28,7 @@ data class RodadaModel(
 
     @ColumnInfo(name = "acertos")
     val acertos: Int = 0,
+
+    @ColumnInfo(name = "acertos_adversario")
+    val acertosAdversario: Int = 0,
 )

@@ -248,8 +248,15 @@ class JogoViewModel(application: Application) : AndroidViewModel(application) {
 
             else -> {
                 val adversario = outraEquipe(equipe)
-                val ultimaDoAdversario = carta.cor == corDaEquipe(adversario) &&
-                        restantes(atualizada, adversario) == 0
+                val ehCartaAdversario = carta.cor == corDaEquipe(adversario)
+
+                if (ehCartaAdversario) {
+                    val novaRodada = rodada.copy(acertosAdversario = rodada.acertosAdversario + 1)
+                    atualizarRodadaAtual(novaRodada)
+                    gravar { repositorio.atualizarAcertosAdversarioRodada(rodadaId, novaRodada.acertosAdversario) }
+                }
+
+                val ultimaDoAdversario = ehCartaAdversario && restantes(atualizada, adversario) == 0
                 if (ultimaDoAdversario) finalizar(adversario, MotivoFim.TODAS_AS_PALAVRAS) else passarAVez()
             }
         }

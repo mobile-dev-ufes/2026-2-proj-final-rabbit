@@ -204,6 +204,16 @@ class PartidaRepository(
     }
 
     /**
+     * Atualiza a quantidade de acertos concedidos ao adversário em uma rodada específica.
+     * @param rodadaId Identificador da rodada.
+     * @param acertos Total de acertos do adversário na rodada.
+     * @return Número de linhas afetadas.
+     */
+    fun atualizarAcertosAdversarioRodada(rodadaId: Long, acertos: Int): Int {
+        return rodadaDao.updateOpponentHits(rodadaId, acertos)
+    }
+
+    /**
      * Observa todas as rodadas de uma partida ordenadas pelo número.
      * Alimenta o gráfico de acertos por rodada na tela de Resultados.
      * @param partidaId Identificador da partida.

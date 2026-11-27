@@ -43,8 +43,10 @@ fun BarChart.setRodadas(rodadas: List<RodadaModel>) {
     val verde = ArrayList<BarEntry>()
     ordenadas.forEachIndexed { i, r ->
         val ehLaranja = if (usaBase1) r.equipe == 1 else r.equipe == 0
-        laranja.add(BarEntry(i.toFloat(), if (ehLaranja) r.acertos.toFloat() else 0f))
-        verde.add(BarEntry(i.toFloat(), if (!ehLaranja) r.acertos.toFloat() else 0f))
+        val acertosLaranja = if (ehLaranja) r.acertos else r.acertosAdversario
+        val acertosVerde = if (!ehLaranja) r.acertos else r.acertosAdversario
+        laranja.add(BarEntry(i.toFloat(), acertosLaranja.toFloat()))
+        verde.add(BarEntry(i.toFloat(), acertosVerde.toFloat()))
     }
 
     val inteiros = object : ValueFormatter() {
