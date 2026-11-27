@@ -5,8 +5,6 @@ import android.os.Bundle
 import android.util.TypedValue
 import android.view.View
 import android.widget.TextView
-import android.widget.Toast
-import androidx.core.content.ContextCompat
 import androidx.core.widget.TextViewCompat
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
@@ -20,10 +18,12 @@ import com.mobile.rabbit.utils.corContainerDaEquipe
 import com.mobile.rabbit.utils.corDeFundoDaCarta
 import com.mobile.rabbit.utils.corDoTextoDaCarta
 import com.mobile.rabbit.view.ui.compartilharPdf
+import com.mobile.rabbit.view.ui.confirmarSaidaAoVoltar
+import com.mobile.rabbit.view.ui.exibirDialogoConfirmacaoSaida
 import com.mobile.rabbit.view.ui.navegar
 import com.mobile.rabbit.view.ui.voltar
-import com.mobile.rabbit.view.viewModel.EstadoPartida
-import com.mobile.rabbit.view.viewModel.JogoViewModel
+import com.mobile.rabbit.view.viewmodel.EstadoPartida
+import com.mobile.rabbit.view.viewmodel.JogoViewModel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -59,7 +59,8 @@ class JogoFragment : Fragment(R.layout.fragment_jogo) {
         super.onViewCreated(view, savedInstanceState)
         _binding = FragmentJogoBinding.bind(view)
 
-        binding.imgLeftArrow.setOnClickListener { voltar() }
+        confirmarSaidaAoVoltar()
+        binding.imgLeftArrow.setOnClickListener { exibirDialogoConfirmacaoSaida() }
         binding.linearBottomButtonsClueViewKey.setOnClickListener {
             navegar(R.id.action_jogo_to_gabarito_senha)
         }

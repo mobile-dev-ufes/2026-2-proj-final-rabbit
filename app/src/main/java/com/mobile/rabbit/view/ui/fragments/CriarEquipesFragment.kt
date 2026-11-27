@@ -13,7 +13,7 @@ import com.mobile.rabbit.data.model.EquipeModel
 import com.mobile.rabbit.databinding.FragmentCriarEquipesBinding
 import com.mobile.rabbit.view.ui.navegar
 import com.mobile.rabbit.view.ui.voltar
-import com.mobile.rabbit.view.viewModel.JogoViewModel
+import com.mobile.rabbit.view.viewmodel.JogoViewModel
 
 /**
  * Tela de criação das equipes: valida o formulário, inicializa a partida na [JogoViewModel]

@@ -14,9 +14,10 @@ import com.mobile.rabbit.R
 import com.mobile.rabbit.databinding.FragmentDicasBinding
 import com.mobile.rabbit.utils.corContainerDaEquipe
 import com.mobile.rabbit.utils.corPrincipalDaEquipe
+import com.mobile.rabbit.view.ui.confirmarSaidaAoVoltar
+import com.mobile.rabbit.view.ui.exibirDialogoConfirmacaoSaida
 import com.mobile.rabbit.view.ui.navegar
-import com.mobile.rabbit.view.ui.voltar
-import com.mobile.rabbit.view.viewModel.JogoViewModel
+import com.mobile.rabbit.view.viewmodel.JogoViewModel
 
 /**
  * Tela da dica do mestre: ele escreve a palavra, escolhe quantos palpites a equipe terá
@@ -52,7 +53,8 @@ class DicasFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        binding.arrow.setOnClickListener { voltar() }
+        confirmarSaidaAoVoltar()
+        binding.arrow.setOnClickListener { exibirDialogoConfirmacaoSaida() }
         binding.viewKeyButton.setOnClickListener {
             navegar(R.id.action_dicas_to_gabarito_senha)
         }

@@ -1,4 +1,4 @@
-package com.mobile.rabbit.view.viewModel
+package com.mobile.rabbit.view.viewmodel
 
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData

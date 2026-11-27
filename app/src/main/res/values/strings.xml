@@ -170,6 +170,12 @@
     <string name="history_error">Não foi possível carregar o histórico.</string>
     <string name="history_retry">Tentar novamente</string>
 
+    <!-- Confirmação de saída -->
+    <string name="dialog_exit_game_title">Sair da partida?</string>
+    <string name="dialog_exit_game_message">Se você sair agora, o progresso da partida atual será perdido.</string>
+    <string name="dialog_exit_game_confirm">Sair</string>
+    <string name="dialog_cancel">Cancelar</string>
+
     <!-- Resultado -->
     <string name="result_title">Fim de partida</string>
     <string name="result_winner">%1$s venceu!</string>
