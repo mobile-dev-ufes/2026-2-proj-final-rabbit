@@ -232,6 +232,10 @@
     <string name="how_start">Vamos jogar</string>
     <string name="how_footer">Um celular, duas equipes, todo mundo junto.</string>
 
+    <!--  Exportação e compartilhamento de PDF  -->
+    <string name="pdf_error_generate">Não foi possível gerar o PDF.</string>
+    <string name="pdf_saved">PDF salvo.</string>
+
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
     <!-- Strings used for fragments for navigation -->

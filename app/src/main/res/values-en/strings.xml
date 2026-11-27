@@ -228,6 +228,10 @@
     <string name="how_start">Let\'s play</string>
     <string name="how_footer">One phone, two teams, everybody together.</string>
 
+    <!--  PDF export and sharing  -->
+    <string name="pdf_error_generate">Could not create the PDF.</string>
+    <string name="pdf_saved">PDF saved.</string>
+
     <!-- Default value and log -->
     <string name="default_value">NONE</string>
     <string name="type_password">Type the password</string>
