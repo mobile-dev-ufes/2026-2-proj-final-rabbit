@@ -14,7 +14,7 @@ import com.mobile.rabbit.utils.Resource
 /**
  * Dados prontos para exibir um card do Histórico.
  *
- * Convenção única em todo o app: equipe 1 é a laranja e equipe 2 é a verde, tanto
+ * Convenção única no app: equipe 1 é a laranja e equipe 2 é a verde, tanto
  * nas rodadas (`RodadaModel.equipe`) quanto na partida (`equipeVencedora`).
  */
 data class HistoryItem(
