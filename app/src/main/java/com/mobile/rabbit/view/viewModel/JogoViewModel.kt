@@ -25,6 +25,7 @@ import kotlin.random.Random
  * @property rodadas todas as rodadas da partida, na ordem em que aconteceram; a última é a atual.
  * @property estado fase em que a partida se encontra.
  * @property vencedor número da equipe vencedora, ou `null` se a partida não terminou.
+ * @property motivoFim motivo do fim da partida, ou `null` se ela não terminou.
  */
 class JogoViewModel(application: Application) : AndroidViewModel(application) {
 
@@ -45,6 +46,9 @@ class JogoViewModel(application: Application) : AndroidViewModel(application) {
 
     private val _vencedor = MutableLiveData<Int?>()
     val vencedor: LiveData<Int?> = _vencedor
+
+    private val _motivoFim = MutableLiveData<MotivoFim?>()
+    val motivoFim: LiveData<MotivoFim?> = _motivoFim
 
     private val contexto: Context = application.applicationContext
     private var partida: PartidaModel? = null
@@ -199,13 +203,13 @@ class JogoViewModel(application: Application) : AndroidViewModel(application) {
         _cartas.value = atualizada
 
         when {
-            carta.cor == CorCarta.ASSASSINO -> finalizar(outraEquipe(equipe))
+            carta.cor == CorCarta.ASSASSINO -> finalizar(outraEquipe(equipe), MotivoFim.ASSASSINO)
 
             carta.cor == corDaEquipe(equipe) -> {
                 val novaRodada = rodada.copy(acertos = rodada.acertos + 1)
                 atualizarRodadaAtual(novaRodada)
                 when {
-                    restantes(atualizada, equipe) == 0 -> finalizar(equipe)
+                    restantes(atualizada, equipe) == 0 -> finalizar(equipe, MotivoFim.TODAS_AS_PALAVRAS)
                     novaRodada.acertos >= rodada.palpitesPermitidos -> passarAVez()
                 }
             }
@@ -214,7 +218,7 @@ class JogoViewModel(application: Application) : AndroidViewModel(application) {
                 val adversario = outraEquipe(equipe)
                 val ultimaDoAdversario = carta.cor == corDaEquipe(adversario) &&
                         restantes(atualizada, adversario) == 0
-                if (ultimaDoAdversario) finalizar(adversario) else passarAVez()
+                if (ultimaDoAdversario) finalizar(adversario, MotivoFim.TODAS_AS_PALAVRAS) else passarAVez()
             }
         }
     }
@@ -225,6 +229,15 @@ class JogoViewModel(application: Application) : AndroidViewModel(application) {
      * @param equipe número da equipe (1 ou 2)
      */
     private fun outraEquipe(equipe: Int): Int = if (equipe == 1) 2 else 1
+
+    /**
+     * Conta as cartas de uma equipe que já foram reveladas.
+     *
+     * @param equipe número da equipe (1 ou 2).
+     * @return quantidade de cartas reveladas dessa equipe, de 0 até o total dela.
+     */
+    fun cartasEncontradas(equipe: Int): Int =
+        _cartas.value.orEmpty().count { it.cor == corDaEquipe(equipe) && it.revelada }
 
     /**
      * Conta as cartas de uma equipe que ainda não foram rereveladas
@@ -256,9 +269,11 @@ class JogoViewModel(application: Application) : AndroidViewModel(application) {
     /**
      * Encerra a partida.
      *
-     * @param vencedor número da equipe vencedora (1 ou 2)
+     * @param vencedor número da equipe vencedora (1 ou 2).
+     * @param motivo o que levou ao fim da partida.
      */
-    private fun finalizar(vencedor: Int) {
+    private fun finalizar(vencedor: Int, motivo: MotivoFim) {
+        _motivoFim.value = motivo
         _vencedor.value = vencedor
         _estado.value = EstadoPartida.FINALIZADA
     }
@@ -281,4 +296,13 @@ enum class EstadoPartida {
     JOGANDO,
     /** A partida terminou */
     FINALIZADA
+}
+
+/** Motivo pelo qual a partida terminou */
+enum class MotivoFim {
+    /** A equipe perdedora revelou a carta do assassino (a toca) */
+    ASSASSINO,
+
+    /** A equipe vencedora encontrou todas as suas palavras */
+    TODAS_AS_PALAVRAS
 }

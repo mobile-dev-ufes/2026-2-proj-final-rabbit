@@ -56,10 +56,10 @@
     <string name="teams_green_header">Green team</string>
     <string name="teams_name_label">Team name</string>
     <string name="teams_master_label">Spymaster</string>
-    <string name="teams_orange_name_default">Fire Ears</string>
-    <string name="teams_green_name_default">Lucky Clovers</string>
-    <string name="teams_orange_master_default">Rafa</string>
-    <string name="teams_green_master_default">Bia</string>
+    <string name="teams_orange_name_default">Ninja Turtles</string>
+    <string name="teams_green_name_default">Jedi Order</string>
+    <string name="teams_orange_master_default">Splinter</string>
+    <string name="teams_green_master_default">Yoda</string>
     <string name="teams_password_label">Spymasters\' password</string>
     <string name="teams_password_hint">At least 4 characters · example: RABBIT</string>
     <string name="teams_start">Draw words and start</string>
