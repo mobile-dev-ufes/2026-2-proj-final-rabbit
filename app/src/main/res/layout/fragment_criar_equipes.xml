@@ -79,7 +79,7 @@
                 android:text="@string/how_number1"
                 android:textStyle="bold"
                 android:textSize="20sp"
-                android:textColor="@color/on_background"
+                android:textColor="@color/rabbit_orange_light"
                 android:paddingRight="15dp"/>
 
             <TextView
@@ -88,7 +88,7 @@
                 android:text="@string/teams_orange_header"
                 android:textStyle="bold"
                 android:textSize="20sp"
-                android:textColor="@color/on_background"
+                android:textColor="@color/rabbit_orange_light"
                 />
 
         </LinearLayout>
@@ -160,7 +160,7 @@
                 android:text="@string/how_number2"
                 android:textStyle="bold"
                 android:textSize="20sp"
-                android:textColor="@color/rabbit_green"
+                android:textColor="@color/rabbit_green_light"
                 android:paddingRight="15dp"/>
 
             <TextView
@@ -169,7 +169,7 @@
                 android:text="@string/teams_green_header"
                 android:textStyle="bold"
                 android:textSize="20sp"
-                android:textColor="@color/rabbit_green"
+                android:textColor="@color/rabbit_green_light"
                 />
 
         </LinearLayout>
@@ -270,6 +270,7 @@
         android:textSize="15sp"
         app:layout_constraintTop_toBottomOf="@id/password"
         android:backgroundTint="@color/rabbit_green"
+        android:textColor="@color/on_primary"
         android:paddingVertical="14dp"
         android:layout_marginTop="30dp"
         app:cornerRadius="10dp"

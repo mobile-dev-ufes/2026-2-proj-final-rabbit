@@ -1,33 +1,35 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Marca -->
-    <color name="rabbit_orange">#F57F0F</color>
-    <color name="rabbit_orange_container">#5A3416</color>
-    <color name="rabbit_green">#1E5C1E</color>
-    <color name="rabbit_green_light">#8CD18E</color>
-    <color name="rabbit_green_container">#2F4A25</color>
+    <color name="rabbit_orange">#FF9E40</color>
+    <color name="rabbit_orange_container">#4E2907</color>
+    <color name="rabbit_orange_light">#F6B36D</color>
+    <color name="rabbit_green">#81C784</color>
+    <color name="rabbit_green_light">#A5D6A7</color>
+    <color name="rabbit_green_container">#143817</color>
 
     <!-- Superfícies -->
-    <color name="background">#2A1A10</color>
-    <color name="surface">#3A271A</color>
-    <color name="surface_variant">#5A3F2D</color>
-    <color name="outline">#4D3626</color>
+    <color name="background">#160E09</color>
+    <color name="surface">#22160F</color>
+    <color name="surface_variant">#332318</color>
+    <color name="outline">#4D3829</color>
 
     <!-- Texto -->
-    <color name="on_background">#FFF6E3</color>
-    <color name="on_surface_muted">#C9B79C</color>
-    <color name="on_primary">#FFFFFF</color>
-    <color name="on_orange">#FFFFFF</color>
+    <color name="on_background">#FFF0D4</color>
+    <color name="on_surface_muted">#B8A590</color>
+    <color name="on_primary">#2B1810</color>
+    <color name="on_orange">#2B1810</color>
+    <color name="on_green">#DCEBD0</color>
 
     <!-- Papéis do tabuleiro -->
-    <color name="card_team_orange">#F57F0F</color>
-    <color name="card_team_green">#1E5C1E</color>
-    <color name="card_neutral">#FFFBF2</color>
-    <color name="card_assassin">#0F0805</color>
-    <color name="card_unrevealed">#FFFBF2</color>
+    <color name="card_team_orange">#E06D06</color>
+    <color name="card_team_green">#236B26</color>
+    <color name="card_neutral">#3A2A1E</color>
+    <color name="card_assassin">#0D0704</color>
+    <color name="card_unrevealed">#2B1D14</color>
 
     <!-- Estados -->
-    <color name="success_container">#2F4A25</color>
+    <color name="success_container">#143817</color>
     <color name="scrim">#B3000000</color>
     <color name="transparent">#00000000</color>
 </resources>
