@@ -3,6 +3,7 @@
     <!-- Marca -->
     <color name="rabbit_orange">#F57F0F</color>
     <color name="rabbit_orange_container">#FDE4C2</color>
+    <color name="rabbit_orange_light">#F6B36D</color>
     <color name="rabbit_green">#1E5C1E</color>
     <color name="rabbit_green_light">#8CD18E</color>
     <color name="rabbit_green_container">#DCEBD0</color>
