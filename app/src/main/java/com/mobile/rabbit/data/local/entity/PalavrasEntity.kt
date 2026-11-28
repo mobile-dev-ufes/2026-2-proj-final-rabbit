@@ -2,8 +2,9 @@ package com.mobile.rabbit.data.local.entity
 
 /**
  * Documento de `palavras/{idioma}` no Firestore.
- *
- * Os valores padrão são necessários para o Firestore conseguir montar o objeto.
+ * @param lang código do idioma ("pt" ou "en").
+ * @param version número da versão do documento.
+ * @param words lista de palavras.
  */
 data class PalavrasEntity(
     val lang: String = "",

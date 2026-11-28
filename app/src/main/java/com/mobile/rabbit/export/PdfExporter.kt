@@ -14,14 +14,11 @@ import java.text.DateFormat
 import java.util.Date
 
 /**
- * Gera o PDF do RABBIT (tabuleiro, gabarito e resumo da partida) com a API nativa
- * [PdfDocument], sem bibliotecas externas.
- *
+ * Gera o PDF do RABBIT (tabuleiro, gabarito e resumo da partida) com a API nativa [PdfDocument].
  * O PDF sempre usa as cores do tema claro e os textos no idioma do app, qualquer que seja
  * o tema do aparelho.
  */
 object PdfExporter {
-
     private const val LARGURA = 595
     private const val ALTURA = 842
     private const val MARGEM = 40f
@@ -32,17 +29,20 @@ object PdfExporter {
 
     /**
      * Escreve o PDF no fluxo de saída informado.
-     *
-     * @param contexto contexto usado para ler textos e cores.
-     * @param partida dados da partida a exportar.
-     * @param conteudo o que o PDF deve conter.
-     * @param destino fluxo onde o PDF é gravado; quem chama é responsável por fechá-lo.
+     * @param [contexto] contexto usado para ler textos e cores.
+     * @param [partida] dados da partida a exportar.
+     * @param [conteudo] o que o PDF deve conter.
+     * @param [destino] fluxo onde o PDF é gravado; quem chama é responsável por fechá-lo.
      */
     fun gerar(contexto: Context, partida: PartidaPdf, conteudo: ConteudoPdf, destino: OutputStream) {
         val ctx = contextoClaro(contexto)
         val documento = PdfDocument()
         var numeroPagina = 1
 
+        /**
+         * Função anonima apenas para cria uma nova página no PDF.
+         * @param [desenho] desenho a ser feito na página.
+         */
         fun novaPagina(desenho: (Canvas) -> Unit) {
             val info = PdfDocument.PageInfo.Builder(LARGURA, ALTURA, numeroPagina++).create()
             val pagina = documento.startPage(info)
@@ -67,7 +67,6 @@ object PdfExporter {
 
     /**
      * Cria um contexto igual ao original, mas com o tema claro, para o PDF não mudar com o tema.
-     *
      * @param contexto contexto original.
      * @return contexto com o modo noturno desligado.
      */
@@ -78,13 +77,23 @@ object PdfExporter {
         return contexto.createConfigurationContext(configuracao)
     }
 
+    /**
+     * Lê uma cor do tema.
+     * @param [ctx] contexto do app.
+     * @param [recurso] identificador da cor.
+     * @return cor em formato ARGB.
+     */
     private fun cor(ctx: Context, recurso: Int): Int = ContextCompat.getColor(ctx, recurso)
 
-    private fun texto(
-        cor: Int,
-        tamanho: Float,
-        negrito: Boolean = false,
-        alinhamento: Paint.Align = Paint.Align.LEFT
+    /**
+     * Cria um pincel de texto.
+     * @param [cor] cor do texto.
+     * @param [tamanho] tamanho da fonte.
+     * @param [negrito] `true` se a fonte deve estar em negrito.
+     * @param [alinhamento] alinhamento do texto.
+     * @return pincel configurado.
+     */
+    private fun texto(cor: Int, tamanho: Float, negrito: Boolean = false, alinhamento: Paint.Align = Paint.Align.LEFT
     ): Paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         color = cor
         textSize = tamanho
@@ -92,30 +101,58 @@ object PdfExporter {
         textAlign = alinhamento
     }
 
+    /**
+     * Cria um pincel de preenchimento.
+     * @param [cor] cor do preenchimento.
+     * @return pincel configurado.
+     */
     private fun preenchimento(cor: Int): Paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         color = cor
         style = Paint.Style.FILL
     }
 
+    /**
+     * Cria um pincel de contorno.
+     * @param [cor] cor do contorno.
+     * @return pincel configurado.
+     */
     private fun contorno(cor: Int): Paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         color = cor
         style = Paint.Style.STROKE
         strokeWidth = 1f
     }
 
+    /**
+     * Obtem o nome da equipe do tipo da carta.
+     * @param [partida] dados da partida.
+     * @param [tipo] papel da equipe.
+     * @return nome da equipe.
+     */
     private fun nomeEquipe(partida: PartidaPdf, tipo: TipoCarta): String =
         if (tipo == TipoCarta.LARANJA) partida.nomeLaranja else partida.nomeVerde
 
+    /**
+     * Obtem cor da equipe.
+     * @param [ctx] contexto do app.
+     * @param [tipo] papel da equipe.
+     * @return cor da equipe.
+     */
     private fun corEquipe(ctx: Context, tipo: TipoCarta): Int =
         cor(ctx, if (tipo == TipoCarta.LARANJA) R.color.rabbit_orange else R.color.rabbit_green)
 
-    /** Cor do texto que tem bom contraste sobre a cor da equipe. */
+    /**
+     * Obtem Cor do texto que tem bom contraste sobre a cor da equipe.
+     * @param [ctx] contexto do app.
+     * @param [tipo] papel da equipe.
+     * @return cor do texto.
+     */
     private fun corSobreEquipe(ctx: Context, tipo: TipoCarta): Int =
         cor(ctx, if (tipo == TipoCarta.LARANJA) R.color.on_background else R.color.on_primary)
 
     /**
      * Define as cores de uma carta no gabarito.
-     *
+     * @param [ctx] contexto do app.
+     * @param [tipo] papel da carta.
      * @return par (cor de fundo, cor do texto) com bom contraste.
      */
     private fun estiloDaCarta(ctx: Context, tipo: TipoCarta): Pair<Int, Int> = when (tipo) {
@@ -124,7 +161,12 @@ object PdfExporter {
         TipoCarta.ASSASSINA -> Pair(cor(ctx, R.color.on_background), cor(ctx, R.color.on_primary))
     }
 
-    /** Nome do papel da carta, no idioma do app. */
+    /**
+     * Nome do papel da carta, no idioma do app.
+     * @param [ctx] contexto do app.
+     * @param [tipo] papel da carta.
+     * @return nome do papel.
+     */
     private fun nomePapel(ctx: Context, tipo: TipoCarta): String = when (tipo) {
         TipoCarta.LARANJA -> ctx.getString(R.string.team_orange)
         TipoCarta.VERDE -> ctx.getString(R.string.team_green)
@@ -132,17 +174,21 @@ object PdfExporter {
         TipoCarta.ASSASSINA -> ctx.getString(R.string.card_role_assassin)
     }
 
-    /** Letra que identifica o papel da carta sem depender só da cor. */
+    /**
+     * Letra que identifica o papel da carta.
+     * @param [ctx] contexto do app.
+     * @param [tipo] papel da carta.
+     * @return letra do papel.
+     */
     private fun marcador(ctx: Context, tipo: TipoCarta): String =
         nomePapel(ctx, tipo).first().uppercaseChar().toString()
 
     /**
      * Reduz o tamanho do texto até ele caber na largura máxima.
-     *
-     * @param pintura pintura a ajustar.
-     * @param conteudo texto que será medido.
-     * @param larguraMaxima largura disponível.
-     * @param tamanhoMaximo tamanho inicial.
+     * @param [pintura] pintura a ajustar.
+     * @param [conteudo] texto que será medido.
+     * @param [larguraMaxima] largura disponível.
+     * @param [tamanhoMaximo] tamanho inicial.
      */
     private fun ajustarTexto(pintura: Paint, conteudo: String, larguraMaxima: Float, tamanhoMaximo: Float) {
         var tamanho = tamanhoMaximo
@@ -155,7 +201,10 @@ object PdfExporter {
 
     /**
      * Desenha a marca, o título da página e o rodapé.
-     *
+     * @param [canvas] onde desenhar.
+     * @param [ctx] contexto do app.
+     * @param [titulo] texto do título.
+     * @param [subtitulo] texto do rodapé.
      * @return posição vertical onde o conteúdo da página pode começar.
      */
     private fun desenharCabecalho(canvas: Canvas, ctx: Context, titulo: String, subtitulo: String): Float {
@@ -183,6 +232,11 @@ object PdfExporter {
     /**
      * Desenha o tabuleiro 5x5. Com [mostrarCores], pinta cada carta com a cor do seu papel
      * e escreve a letra do papel; sem ele, as cartas ficam neutras (palavras apenas).
+     * @param [canvas] onde desenhar.
+     * @param [ctx] contexto do app.
+     * @param [partida] dados da partida.
+     * @param [mostrarCores] `true` para mostrar a cor de cada carta.
+     * @return posição vertical onde o conteúdo da página pode começar.
      */
     private fun desenharMapa(canvas: Canvas, ctx: Context, partida: PartidaPdf, mostrarCores: Boolean) {
         val titulo = ctx.getString(if (mostrarCores) R.string.key_title else R.string.nav_label_jogo)
@@ -198,11 +252,9 @@ object PdfExporter {
             val cima = topo + (i / COLUNAS) * (ALTURA_CARTA + ESPACO)
             val retangulo = RectF(esquerda, cima, esquerda + larguraCarta, cima + ALTURA_CARTA)
 
-            val (fundo, corTexto) = if (mostrarCores) {
-                estiloDaCarta(ctx, carta.tipo)
-            } else {
-                Pair(cor(ctx, R.color.surface), tinta)
-            }
+            val (fundo, corTexto) = if (mostrarCores) { estiloDaCarta(ctx, carta.tipo) }
+            else { Pair(cor(ctx, R.color.surface), tinta) }
+
             canvas.drawRoundRect(retangulo, 8f, 8f, preenchimento(fundo))
             canvas.drawRoundRect(retangulo, 8f, 8f, contorno(borda))
 
@@ -234,8 +286,12 @@ object PdfExporter {
     }
 
     /**
-     * Desenha o resumo: vencedora e placar, gráfico de acertos por rodada e a lista de dicas
+     * Desenha o resumo: equipe vencedora, placar, gráfico de acertos por rodada e a lista de dicas
      * de cada equipe.
+     * @param [canvas] onde desenhar.
+     * @param [ctx] contexto do app.
+     * @param [partida] dados da partida.
+     * @return posição vertical onde o conteúdo da página pode começar.
      */
     private fun desenharResumo(canvas: Canvas, ctx: Context, partida: PartidaPdf) {
         val tinta = cor(ctx, R.color.on_background)
@@ -274,8 +330,11 @@ object PdfExporter {
 
     /**
      * Desenha as barras de acertos por rodada (uma por equipe) e a legenda.
-     *
-     * @return posição vertical logo abaixo do gráfico.
+     * @param [canvas] onde desenhar.
+     * @param [ctx] contexto do app.
+     * @param [partida] dados da partida.
+     * @param [topo] posição vertical onde desenhar.
+     * @return posição vertical onde desenhar.
      */
     private fun desenharGrafico(canvas: Canvas, ctx: Context, partida: PartidaPdf, topo: Float): Float {
         val suave = cor(ctx, R.color.on_surface_muted)
@@ -314,6 +373,11 @@ object PdfExporter {
 
     /**
      * Lista as dicas de cada equipe em duas colunas; para de desenhar ao chegar ao fim da página.
+     * @param [canvas] onde desenhar.
+     * @param [ctx] contexto do app.
+     * @param [partida] dados da partida.
+     * @param [topo] posição vertical onde desenhar.
+     * @return posição vertical onde desenhar.
      */
     private fun desenharListaDeDicas(canvas: Canvas, ctx: Context, partida: PartidaPdf, topo: Float) {
         val tinta = cor(ctx, R.color.on_background)

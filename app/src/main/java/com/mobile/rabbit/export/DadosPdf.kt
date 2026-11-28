@@ -5,7 +5,6 @@ enum class TipoCarta { LARANJA, VERDE, NEUTRA, ASSASSINA }
 
 /**
  * O que o PDF deve conter.
- *
  * - [TABULEIRO]: só as palavras, sem cores (pode ser compartilhado com todos);
  * - [GABARITO]: tabuleiro pintado com a cor de cada carta (só para os mestres);
  * - [RESUMO_E_GABARITO]: resumo da partida seguido do gabarito.
@@ -43,12 +42,12 @@ data class JogadaPdf(
  * É um modelo simples e independente do banco: o estado real do jogo deve ser convertido
  * para ele antes de exportar.
  *
- * @property nomeLaranja nome da equipe laranja.
- * @property nomeVerde nome da equipe verde.
- * @property cartas as 25 cartas do tabuleiro, em ordem de leitura (linha por linha).
- * @property vencedora equipe vencedora ([TipoCarta.LARANJA] ou [TipoCarta.VERDE]).
- * @property encerradaPelaAssassina `true` se a partida acabou porque a carta assassina foi revelada.
- * @property jogadas histórico de jogadas da partida.
+ * @property [nomeLaranja] nome da equipe laranja.
+ * @property [nomeVerde] nome da equipe verde.
+ * @property [cartas] as 25 cartas do tabuleiro, em ordem de leitura (linha por linha).
+ * @property [vencedora] equipe vencedora ([TipoCarta.LARANJA] ou [TipoCarta.VERDE]).
+ * @property [encerradaPelaAssassina] `true` se a partida acabou porque a carta assassina foi revelada.
+ * @property [jogadas] histórico de jogadas da partida.
  */
 data class PartidaPdf(
     val nomeLaranja: String,

@@ -9,10 +9,7 @@ import java.security.MessageDigest
 object Senha {
 
     /**
-     * Calcula o hash SHA-256 de uma senha.
-     *
-     * Espaços no início e no fim são ignorados.
-     *
+     * Calcula o hash SHA-256 de uma senha. Espaços no início e no fim são ignorados.
      * @param senha texto digitado pelo usuário.
      * @return hash em hexadecimal (64 caracteres).
      */
