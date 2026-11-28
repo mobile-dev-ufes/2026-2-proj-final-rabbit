@@ -15,9 +15,11 @@ import com.mobile.rabbit.R
 import com.mobile.rabbit.data.model.EquipeModel
 import com.mobile.rabbit.data.remote.PalavrasRemoteSource
 import com.mobile.rabbit.databinding.FragmentCriarEquipesBinding
+import com.mobile.rabbit.view.ui.configurarCabecalho
 import com.mobile.rabbit.view.ui.navegar
 import com.mobile.rabbit.view.ui.voltar
 import com.mobile.rabbit.view.viewmodel.JogoViewModel
+import java.util.Locale
 
 /**
  * Tela de criação das equipes: valida o formulário, busca as palavras no Firestore,
@@ -32,9 +34,6 @@ class CriarEquipesFragment : Fragment() {
     private val binding get() = _binding!!
 
     private val handler = Handler(Looper.getMainLooper())
-
-    // TEMPORÁRIO: trocar pelo idioma escolhido no seletor da pessoa 3 ("pt" ou "en")
-    private val idiomaDasPalavras = "pt"
 
     /**
      * Cria a view do Fragment a partir do binding.
@@ -54,14 +53,27 @@ class CriarEquipesFragment : Fragment() {
     }
 
     /**
-     * Liga a seta de voltar e o botão de iniciar.
+     * Liga a seta de voltar, o seletor de idioma das cartas e o botão de iniciar.
      *
      * @param view view raiz do Fragment.
      * @param savedInstanceState estado salvo do Fragment, se existir.
      */
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        binding.arrow.setOnClickListener { voltar() }
+        configurarCabecalho(binding.cabecalho, R.string.teams_title)
+
+        val isEnglish = Locale.getDefault().language == "en"
+        binding.switchLanguage.isChecked = isEnglish
+        binding.textLanguageStatus.setText(
+            if (isEnglish) R.string.teams_language_en else R.string.teams_language_pt
+        )
+
+        binding.switchLanguage.setOnCheckedChangeListener { _, isChecked ->
+            binding.textLanguageStatus.setText(
+                if (isChecked) R.string.teams_language_en else R.string.teams_language_pt
+            )
+        }
+
         binding.startButton.setOnClickListener {
             if (formularioValido()) iniciarPartida()
         }
@@ -112,9 +124,10 @@ class CriarEquipesFragment : Fragment() {
         if (textoMestreLaranja.isNotEmpty() && textoMestreLaranja.equals(textoMestreVerde, ignoreCase = true)) {
             marcarErro(mestreVerde, R.string.teams_error_master_equal)
         }
-        if (senha.text.isBlank()) {
+        val textoSenha = senha.text.toString().trim()
+        if (textoSenha.isEmpty()) {
             marcarErro(senha, R.string.teams_error_password_required)
-        } else if (senha.text.length < TAMANHO_MINIMO_SENHA) {
+        } else if (textoSenha.length < TAMANHO_MINIMO_SENHA) {
             marcarErro(senha, R.string.teams_error_password_short)
         }
 
@@ -123,13 +136,15 @@ class CriarEquipesFragment : Fragment() {
     }
 
     /**
-     * Busca as palavras do idioma e, quando chegam, inicializa a partida e navega para as Dicas.
+     * Busca as palavras do idioma escolhido e, quando chegam, inicializa a partida e navega para as Dicas.
      *
      * Enquanto busca, o botão fica desligado e mostra "Preparando a toca…"; se falhar ou demorar
      * mais que [TIMEOUT_PALAVRAS_MS], volta ao normal e avisa o motivo. Só a primeira resposta
      * (rede, falha ou tempo esgotado) vale.
      */
     private fun iniciarPartida() {
+        val idioma = if (binding.switchLanguage.isChecked) "en" else "pt"
+
         val equipe1 = EquipeModel(
             partidaId = 0L,
             numero = 1,
@@ -160,7 +175,7 @@ class CriarEquipesFragment : Fragment() {
                 else -> {
                     viewModel.iniciarPartida(
                         palavras = palavras,
-                        idioma = idiomaDasPalavras,
+                        idioma = idioma,
                         equipe1 = equipe1,
                         equipe2 = equipe2,
                         senha = senha
@@ -173,7 +188,7 @@ class CriarEquipesFragment : Fragment() {
         tempoEsgotado = Runnable { concluir(null) }
         handler.postDelayed(tempoEsgotado, TIMEOUT_PALAVRAS_MS)
 
-        PalavrasRemoteSource().buscar(idiomaDasPalavras)
+        PalavrasRemoteSource().buscar(idioma)
             .addOnSuccessListener { palavras -> concluir(palavras) }
             .addOnFailureListener { concluir(null) }
     }

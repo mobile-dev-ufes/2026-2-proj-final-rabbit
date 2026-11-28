@@ -12,6 +12,7 @@ import androidx.navigation.fragment.findNavController
 import com.mobile.rabbit.R
 import com.mobile.rabbit.databinding.FragmentResultadoBinding
 import com.mobile.rabbit.export.ConteudoPdf
+import com.mobile.rabbit.view.ui.configurarCabecalho
 import com.mobile.rabbit.view.ui.PreparacaoActivity
 import com.mobile.rabbit.view.ui.compartilharPdf
 import com.mobile.rabbit.view.ui.components.setRodadas
@@ -77,11 +78,7 @@ class  ResultadoFragment : Fragment() {
      * Liga a seta de voltar e os botões de histórico, início e nova partida.
      */
     private fun setListener() {
-        binding.arrow.setOnClickListener {
-            if (!findNavController().navigateUp()) {
-                activity?.finish()
-            }
-        }
+        configurarCabecalho(binding.cabecalho, R.string.result_title)
 
         binding.historyButton.setOnClickListener {
             if (findNavController().currentDestination?.id == R.id.resultadoFragment) {

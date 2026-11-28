@@ -8,6 +8,7 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import com.mobile.rabbit.R
 import com.mobile.rabbit.databinding.FragmentGabaritoSenhaBinding
+import com.mobile.rabbit.view.ui.configurarCabecalho
 import com.mobile.rabbit.view.ui.navegar
 import com.mobile.rabbit.view.ui.voltar
 import com.mobile.rabbit.view.viewmodel.JogoViewModel
@@ -47,7 +48,7 @@ class GabaritoSenhaFragment : Fragment() {
      */
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        binding.imgLeftArrow.setOnClickListener { voltar() }
+        configurarCabecalho(binding.cabecalho, R.string.access_title)
         binding.btnBackWithoutOpening.setOnClickListener { voltar() }
         binding.btnUnlockKey.setOnClickListener { tentarDesbloquear() }
     }

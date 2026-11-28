@@ -60,7 +60,7 @@ class PreparacaoActivity : AppCompatActivity() {
         enableEdgeToEdge()
         setContentView(R.layout.activity_preparacao)
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.nav_host)) { view, insets ->
-            val barras = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            val barras = insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.ime())
             view.setPadding(barras.left, barras.top, barras.right, barras.bottom)
             insets
         }

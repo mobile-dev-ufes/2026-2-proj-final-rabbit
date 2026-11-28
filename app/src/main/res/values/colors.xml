@@ -16,10 +16,13 @@
 
     <!-- Texto -->
     <color name="on_background">#2B1A0E</color>
-    <color name="on_surface_muted">#8A7A66</color>
+    <color name="on_surface_muted">#6B5B48</color>
     <color name="on_primary">#FFFFFF</color>
-    <color name="on_orange">#FFFFFF</color>
+    <color name="on_orange">#2B1810</color>
     <color name="on_green">#1B5E20</color>
+    <color name="on_orange_container">#7A3A00</color>
+    <color name="on_card_green">#FFFFFF</color>
+    <color name="on_card_assassin">#FFFFFF</color>
 
     <!-- Papéis do tabuleiro -->
     <color name="card_team_orange">#F57F0F</color>

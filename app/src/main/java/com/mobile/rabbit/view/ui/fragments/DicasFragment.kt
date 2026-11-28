@@ -13,7 +13,9 @@ import androidx.fragment.app.activityViewModels
 import com.mobile.rabbit.R
 import com.mobile.rabbit.databinding.FragmentDicasBinding
 import com.mobile.rabbit.utils.corContainerDaEquipe
+import com.mobile.rabbit.utils.corDoTextoSobreEquipe
 import com.mobile.rabbit.utils.corPrincipalDaEquipe
+import com.mobile.rabbit.view.ui.configurarCabecalho
 import com.mobile.rabbit.view.ui.confirmarSaidaAoVoltar
 import com.mobile.rabbit.view.ui.exibirDialogoConfirmacaoSaida
 import com.mobile.rabbit.view.ui.navegar
@@ -54,7 +56,7 @@ class DicasFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
 
         confirmarSaidaAoVoltar()
-        binding.arrow.setOnClickListener { exibirDialogoConfirmacaoSaida() }
+        configurarCabecalho(binding.cabecalho, R.string.clue_title) { exibirDialogoConfirmacaoSaida() }
         binding.viewKeyButton.setOnClickListener {
             navegar(R.id.action_dicas_to_gabarito_senha)
         }
@@ -115,6 +117,7 @@ class DicasFragment : Fragment() {
             ColorStateList.valueOf(requireContext().corContainerDaEquipe(equipe))
         binding.passButton.backgroundTintList =
             ColorStateList.valueOf(requireContext().corPrincipalDaEquipe(equipe))
+        binding.passButton.setTextColor(requireContext().corDoTextoSobreEquipe(equipe))
         binding.teamIcon.setImageResource(if (equipe == 1) R.drawable.carrot else R.drawable.leaf)
         mostrarNumeros()
     }
@@ -137,10 +140,8 @@ class DicasFragment : Fragment() {
             )
             numero.backgroundTintList = if (selecionado) corSelecionada else null
             numero.setTextColor(
-                ContextCompat.getColor(
-                    requireContext(),
-                    if (selecionado) R.color.on_primary else R.color.on_background
-                )
+                if (selecionado) requireContext().corDoTextoSobreEquipe(equipe)
+                else ContextCompat.getColor(requireContext(), R.color.on_background)
             )
         }
     }

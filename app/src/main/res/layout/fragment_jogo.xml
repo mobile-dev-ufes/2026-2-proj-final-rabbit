@@ -9,33 +9,23 @@
     android:background="@color/background"
     android:padding="20dp">
 
-    <!-- NAVBAR -->
+    <!-- NAVBAR (cabeçalho compartilhado) -->
     <LinearLayout
         android:id="@+id/linear_navbar"
-        android:layout_width="wrap_content"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        android:layout_marginVertical="10dp"
-        android:paddingBottom="20dp"
-
+        android:layout_marginTop="-4dp"
+        android:layout_marginBottom="8dp"
         android:orientation="horizontal"
-        android:gravity="center">
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
 
-        <ImageView
-            android:id="@+id/img_left_arrow"
-            android:layout_width="30dp"
-            android:layout_height="30dp"
-            android:src="@drawable/left_arrow"/>
-
-        <TextView
-            android:id="@+id/text_board_title"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:paddingHorizontal="30dp"
-            android:text="@string/board_title"
-            android:textSize="20sp"
-            android:textStyle="bold" />
+        <include
+            android:id="@+id/cabecalho"
+            layout="@layout/layout_cabecalho"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
     </LinearLayout>
 
     <!-- informacoes da rodada e turno de que equipe -->
@@ -43,7 +33,7 @@
         android:id="@+id/linear_round_info"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@drawable/corner_light_orange_container_color"
+        android:background="@drawable/corner_orange_container_color"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/linear_navbar"
         android:paddingVertical="5dp"
@@ -56,6 +46,7 @@
             android:id="@+id/img_carrot"
             android:layout_width="30dp"
             android:layout_height="30dp"
+            app:tint="@color/on_background"
             android:src="@drawable/carrot"
             />
 
@@ -65,6 +56,7 @@
             android:layout_height="wrap_content"
             android:paddingHorizontal="30dp"
             android:text="@string/clue_round_turn"
+            android:textColor="@color/on_background"
             android:textSize="15sp"
             />
     </LinearLayout>
@@ -98,7 +90,7 @@
                 android:letterSpacing="0.05"
                 android:text="@string/board_master_clue_label"
                 android:textAllCaps="true"
-                android:textColor="#6E5D4F"
+                android:textColor="@color/on_background"
                 android:textSize="11sp"
                 android:textStyle="bold" />
 
@@ -108,7 +100,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
                 android:text="@string/default_value"
-                android:textColor="#2C221E"
+                android:textColor="@color/on_background"
                 android:textSize="22sp"
                 android:textStyle="bold" />
         </LinearLayout>
@@ -119,7 +111,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/board_progress"
-            android:textColor="#2C221E"
+            android:textColor="@color/on_background"
             android:textSize="20sp"
             android:textStyle="bold" />
     </LinearLayout>
@@ -189,7 +181,7 @@
             android:layout_height="68dp"
             android:layout_marginEnd="6dp"
             android:layout_weight="1"
-            android:background="@drawable/corner_light_orange_container_color"
+            android:background="@drawable/corner_orange_container_color"
             android:clickable="true"
             android:focusable="true"
             android:foreground="?attr/selectableItemBackground"
@@ -206,7 +198,7 @@
                 android:letterSpacing="0.04"
                 android:text="@string/team_orange"
                 android:textAllCaps="true"
-                android:textColor="#2C221E"
+                android:textColor="@color/on_orange_container"
                 android:textSize="11sp"
                 android:textStyle="bold"
                 app:layout_constraintStart_toStartOf="parent"
@@ -217,7 +209,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/board_progress"
-                android:textColor="#2C221E"
+                android:textColor="@color/on_orange_container"
                 android:textSize="22sp"
                 android:textStyle="bold"
                 app:layout_constraintBottom_toBottomOf="parent"
@@ -232,7 +224,7 @@
             android:layout_height="68dp"
             android:layout_marginStart="6dp"
             android:layout_weight="1"
-            android:background="@drawable/corner_light_green_container_color"
+            android:background="@drawable/corner_green_container_color"
             android:clickable="true"
             android:focusable="true"
             android:foreground="?attr/selectableItemBackground"
@@ -249,7 +241,7 @@
                 android:letterSpacing="0.04"
                 android:text="@string/team_green"
                 android:textAllCaps="true"
-                android:textColor="#1B5E20"
+                android:textColor="@color/on_green"
                 android:textSize="11sp"
                 android:textStyle="bold"
                 app:layout_constraintStart_toStartOf="parent"
@@ -260,7 +252,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/board_progress"
-                android:textColor="#1B5E20"
+                android:textColor="@color/on_green"
                 android:textSize="22sp"
                 android:textStyle="bold"
                 app:layout_constraintBottom_toBottomOf="parent"
@@ -319,9 +311,6 @@
             android:textStyle="bold" />
 
     </LinearLayout>
-
-
-
 
 
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+
+    <!-- Mesma cor usada para pintar a carta revelada (CoresDaCarta.kt) -->
+    <solid android:color="@color/card_team_orange" />
+    <corners android:radius="8dp" />
+</shape>

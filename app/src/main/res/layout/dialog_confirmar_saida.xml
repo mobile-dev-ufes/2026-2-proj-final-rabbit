@@ -21,7 +21,7 @@
             android:layout_width="64dp"
             android:layout_height="64dp"
             android:layout_marginBottom="16dp"
-            android:background="@drawable/corner_light_orange_container_color">
+            android:background="@drawable/corner_orange_container_color">
 
             <ImageView
                 android:layout_width="40dp"
@@ -81,7 +81,7 @@
                 android:layout_weight="1"
                 android:backgroundTint="@color/rabbit_orange"
                 android:text="@string/dialog_exit_game_confirm"
-                android:textColor="@color/on_primary"
+                android:textColor="@color/on_orange"
                 android:textSize="15sp"
                 android:textStyle="bold"
                 app:cornerRadius="14dp" />

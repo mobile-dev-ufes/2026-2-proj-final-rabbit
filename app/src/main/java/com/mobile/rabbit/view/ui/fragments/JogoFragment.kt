@@ -8,23 +8,22 @@ import android.widget.TextView
 import androidx.core.widget.TextViewCompat
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
-import androidx.lifecycle.lifecycleScope
 import com.mobile.rabbit.R
 import com.mobile.rabbit.data.model.CartaModel
 import com.mobile.rabbit.data.model.CorCarta
 import com.mobile.rabbit.databinding.FragmentJogoBinding
 import com.mobile.rabbit.export.ConteudoPdf
-import com.mobile.rabbit.utils.corContainerDaEquipe
+import android.app.Dialog
 import com.mobile.rabbit.utils.corDeFundoDaCarta
 import com.mobile.rabbit.utils.corDoTextoDaCarta
+import com.mobile.rabbit.view.ui.configurarCabecalho
 import com.mobile.rabbit.view.ui.compartilharPdf
 import com.mobile.rabbit.view.ui.confirmarSaidaAoVoltar
 import com.mobile.rabbit.view.ui.exibirDialogoConfirmacaoSaida
 import com.mobile.rabbit.view.ui.navegar
 import com.mobile.rabbit.view.viewmodel.EstadoPartida
 import com.mobile.rabbit.view.viewmodel.JogoViewModel
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
+import com.mobile.rabbit.view.ui.exibirDialogoCartaAmpliada
 
 /**
  * Tela do tabuleiro, onde a equipe escolhe as palavras da rodada.
@@ -37,10 +36,16 @@ class JogoFragment : Fragment(R.layout.fragment_jogo) {
     private val binding get() = _binding!!
 
     /**
-     * Indica que a troca de vez foi pedida pelo botão. Nesse caso a tela volta na hora, sem a pausa
-     * que existe para ver a carta revelada quando a vez passa sozinha.
+     * Posições das cartas reveladas na última atualização do tabuleiro. Fica `null` até a primeira,
+     * para a ampliação não aparecer ao reabrir a tela ou girar o aparelho.
      */
-    private var trocaImediata = false
+    private var reveladasAnteriores: Set<Int>? = null
+
+    /** O que fazer quando o usuário fechar a carta ampliada, como ir para a próxima tela. */
+    private var acaoAoFechar: (() -> Unit)? = null
+
+    /** Diálogo com a carta ampliada; é `null` quando nenhuma carta está sendo mostrada. */
+    private var dialogCarta: Dialog? = null
 
     /** Os 25 campos do tabuleiro, na ordem das posições 0 a 24. */
     private val camposDasCartas: List<TextView>
@@ -68,7 +73,7 @@ class JogoFragment : Fragment(R.layout.fragment_jogo) {
         binding.textTeamGreenLabel.text = viewModel.nomeDaEquipe(2).orEmpty()
 
         confirmarSaidaAoVoltar()
-        binding.imgLeftArrow.setOnClickListener { exibirDialogoConfirmacaoSaida() }
+        configurarCabecalho(binding.cabecalho, R.string.board_title) { exibirDialogoConfirmacaoSaida() }
         binding.linearBottomButtonsClueViewKey.setOnClickListener {
             navegar(R.id.action_jogo_to_gabarito_senha)
         }
@@ -78,6 +83,7 @@ class JogoFragment : Fragment(R.layout.fragment_jogo) {
         }
 
         viewModel.cartas.observe(viewLifecycleOwner) { cartas ->
+            detectarNovaCarta(cartas)
             mostrarCartas(cartas)
             mostrarPlacar(cartas)
         }
@@ -89,8 +95,8 @@ class JogoFragment : Fragment(R.layout.fragment_jogo) {
             binding.textRoundInfo.text = getString(R.string.clue_round_turn, rodada.numero, cor)
             binding.linearRoundInfo.backgroundTintList = null
             binding.linearRoundInfo.setBackgroundResource(
-                if (rodada.equipe == 1) R.drawable.corner_light_orange_container_color
-                else R.drawable.corner_light_green_container_color
+                if (rodada.equipe == 1) R.drawable.corner_orange_container_color
+                else R.drawable.corner_green_container_color
             )
             binding.textBoardMasterClueLabelBottom.text = rodada.dica
             binding.linearMasterClueRight.text =
@@ -103,22 +109,23 @@ class JogoFragment : Fragment(R.layout.fragment_jogo) {
             binding.btnEndTurn.alpha = if (estado == EstadoPartida.JOGANDO) 1f else 0.4f
             when (estado) {
                 EstadoPartida.AGUARDANDO_DICA ->
-                    if (trocaImediata) navegar(R.id.action_jogo_to_dicas)
-                    else aposPausa { navegar(R.id.action_jogo_to_dicas) }
-                EstadoPartida.FINALIZADA -> aposPausa { navegar(R.id.action_jogo_to_resultado) }
+                    aposCartaAmpliada { navegar(R.id.action_jogo_to_dicas) }
+                EstadoPartida.FINALIZADA ->
+                    aposCartaAmpliada { navegar(R.id.action_jogo_to_resultado) }
                 EstadoPartida.JOGANDO -> Unit
             }
         }
 
-        binding.btnEndTurn.setOnClickListener {
-            trocaImediata = true
-            viewModel.encerrarVez()
-        }
+        binding.btnEndTurn.setOnClickListener { viewModel.encerrarVez() }
     }
 
-    /** Libera o binding quando a view do Fragment é destruída, para não vazar memória. */
+    /** Fecha a carta ampliada, se houver, e libera o binding quando a view é destruída. */
     override fun onDestroyView() {
         super.onDestroyView()
+        dialogCarta?.setOnDismissListener(null)
+        dialogCarta?.dismiss()
+        dialogCarta = null
+        acaoAoFechar = null
         _binding = null
     }
 
@@ -135,7 +142,7 @@ class JogoFragment : Fragment(R.layout.fragment_jogo) {
             val campo = campos[carta.posicao]
             campo.text = carta.palavra
             TextViewCompat.setAutoSizeTextTypeUniformWithConfiguration(
-                campo, 8, 14, 1, TypedValue.COMPLEX_UNIT_SP
+                campo, 5, 12, 1, TypedValue.COMPLEX_UNIT_SP
             )
             if (carta.revelada) {
                 campo.backgroundTintList =
@@ -161,21 +168,52 @@ class JogoFragment : Fragment(R.layout.fragment_jogo) {
     }
 
     /**
-     * Espera um instante, para os jogadores verem a carta revelada, e então executa a ação.
+     * Descobre se uma carta foi revelada desde a última atualização e, se sim, a mostra ampliada.
      *
-     * A espera é cancelada se a tela for fechada antes.
+     * Na primeira atualização da tela só guarda o estado atual, sem ampliar nada.
      *
-     * @param acao o que fazer depois da pausa.
+     * @param cartas as 25 cartas do tabuleiro.
      */
-    private fun aposPausa(acao: () -> Unit) {
-        viewLifecycleOwner.lifecycleScope.launch {
-            delay(PAUSA_MS)
-            acao()
-        }
+    private fun detectarNovaCarta(cartas: List<CartaModel>) {
+        val reveladas = cartas.filter { it.revelada }.map { it.posicao }.toSet()
+        val anteriores = reveladasAnteriores
+        reveladasAnteriores = reveladas
+        if (anteriores == null) return
+        cartas.firstOrNull { it.posicao in reveladas - anteriores }?.let { mostrarCartaAmpliada(it) }
     }
 
-    private companion object {
-        /** Tempo, em milissegundos, para ver a carta revelada antes de mudar de tela. */
-        const val PAUSA_MS = 1500L
+    /**
+     * Mostra a carta em tamanho grande, com o que ela era para a equipe da vez.
+     *
+     * @param carta a carta que acabou de ser revelada.
+     */
+    private fun mostrarCartaAmpliada(carta: CartaModel) {
+        val corDaVez =
+            if (viewModel.rodada.value?.equipe == 1) CorCarta.EQUIPE_1 else CorCarta.EQUIPE_2
+        val papel = when (carta.cor) {
+            CorCarta.ASSASSINO -> R.string.card_role_assassin
+            CorCarta.NEUTRA -> R.string.card_role_neutral
+            corDaVez -> R.string.card_role_correct
+            else -> R.string.card_role_opponent
+        }
+        dialogCarta = exibirDialogoCartaAmpliada(carta, papel) { aoFecharCartaAmpliada() }
+    }
+
+    /** Chamada quando o diálogo fecha: executa a ação que estava esperando por isso, se houver. */
+    private fun aoFecharCartaAmpliada() {
+        dialogCarta = null
+        val acao = acaoAoFechar
+        acaoAoFechar = null
+        acao?.invoke()
+    }
+
+    /**
+     * Executa a ação depois que o usuário fechar a carta ampliada. Se nenhuma carta está ampliada,
+     * como quando a vez é encerrada pelo botão, executa na hora.
+     *
+     * @param acao o que fazer, normalmente trocar de tela.
+     */
+    private fun aposCartaAmpliada(acao: () -> Unit) {
+        if (dialogCarta != null) acaoAoFechar = acao else acao()
     }
 }

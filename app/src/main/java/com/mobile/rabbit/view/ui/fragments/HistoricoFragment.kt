@@ -13,6 +13,7 @@ import com.mobile.rabbit.R
 import com.mobile.rabbit.databinding.FragmentHistoricoBinding
 import com.mobile.rabbit.utils.Resource
 import com.mobile.rabbit.view.adapter.HistoricoAdapter
+import com.mobile.rabbit.view.ui.configurarCabecalho
 import com.mobile.rabbit.view.ui.voltar
 import com.mobile.rabbit.view.viewmodel.HistoricoViewModel
 import com.mobile.rabbit.view.viewmodel.HistoryItem
@@ -51,7 +52,7 @@ class HistoricoFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        binding.arrow.setOnClickListener { voltar() }
+        configurarCabecalho(binding.cabecalho, R.string.history_title)
         binding.recyclerPartidas.adapter = adapter
 
         binding.searchInput.doAfterTextChanged { viewModel.buscar(it?.toString().orEmpty()) }

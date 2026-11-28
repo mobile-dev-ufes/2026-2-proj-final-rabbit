@@ -65,6 +65,9 @@
     <string name="teams_password_hint">Mínimo de 4 caracteres · exemplo: RABBIT</string>
     <string name="teams_start">Sortear palavras e começar</string>
     <string name="teams_footer">25 palavras · 2 equipes · 1 toca para evitar</string>
+    <string name="teams_language_label">Idioma das cartas</string>
+    <string name="teams_language_pt">Português (PT)</string>
+    <string name="teams_language_en">Inglês (EN)</string>
     <string name="teams_error_password_required">Informe a senha dos mestres</string>
     <string name="teams_error_password_short">Use pelo menos 4 caracteres</string>
     <string name="teams_error_name_required">Informe o nome da equipe</string>
@@ -122,7 +125,7 @@
     <string name="card_role_correct">Acerto</string>
     <string name="card_role_neutral">Neutra</string>
     <string name="card_role_opponent">Do adversário</string>
-    <string name="card_role_assassin">Assassina</string>
+    <string name="card_role_assassin">A Toca</string>
 
     <!-- Acesso dos mestres -->
     <string name="access_title">Só para os mestres</string>

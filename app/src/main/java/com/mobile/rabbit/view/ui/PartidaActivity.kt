@@ -31,7 +31,7 @@ class PartidaActivity : AppCompatActivity() {
         binding = ActivityPartidaBinding.inflate(layoutInflater)
         setContentView(binding.root)
         ViewCompat.setOnApplyWindowInsetsListener(binding.navHost) { view, insets ->
-            val barras = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            val barras = insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.ime())
             view.setPadding(barras.left, barras.top, barras.right, barras.bottom)
             insets
         }
