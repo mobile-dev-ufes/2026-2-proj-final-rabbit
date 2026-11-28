@@ -276,6 +276,18 @@ class JogoViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     /**
+     * Encerra a vez da equipe atual, a pedido dos jogadores, e passa para a equipe adversária.
+     *
+     * Só vale enquanto a equipe está escolhendo cartas ([EstadoPartida.JOGANDO]). Os acertos já
+     * feitos na rodada continuam contando; os palpites que sobraram são perdidos. Em seguida o
+     * mestre da outra equipe dá a nova dica.
+     */
+    fun encerrarVez() {
+        if (_estado.value != EstadoPartida.JOGANDO) return
+        passarAVez()
+    }
+
+    /**
      * Devolve o número da outra equipe
      *
      * @param equipe número da equipe (1 ou 2)

@@ -178,7 +178,7 @@
         android:layout_height="wrap_content"
         android:layout_marginBottom="12dp"
         android:orientation="horizontal"
-        app:layout_constraintBottom_toTopOf="@id/linear_bottom_buttons"
+        app:layout_constraintBottom_toTopOf="@id/btn_end_turn"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent">
 
@@ -198,8 +198,11 @@
 
             <TextView
                 android:id="@+id/text_team_orange_label"
-                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_width="0dp"
+                android:maxLines="1"
+                android:ellipsize="end"
+                app:layout_constraintEnd_toEndOf="parent"
                 android:letterSpacing="0.04"
                 android:text="@string/team_orange"
                 android:textAllCaps="true"
@@ -238,8 +241,11 @@
 
             <TextView
                 android:id="@+id/text_team_green_label"
-                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_width="0dp"
+                android:maxLines="1"
+                android:ellipsize="end"
+                app:layout_constraintEnd_toEndOf="parent"
                 android:letterSpacing="0.04"
                 android:text="@string/team_green"
                 android:textAllCaps="true"
@@ -263,6 +269,20 @@
         </androidx.constraintlayout.widget.ConstraintLayout>
 
     </LinearLayout>
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/btn_end_turn"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="12dp"
+        android:background="@drawable/corner_with_stroke_surface_color"
+        android:stateListAnimator="@null"
+        android:text="@string/board_end_turn"
+        android:textAllCaps="false"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toTopOf="@id/linear_bottom_buttons"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
 
     <!-- botao de compartilhar mapa -->
     <LinearLayout

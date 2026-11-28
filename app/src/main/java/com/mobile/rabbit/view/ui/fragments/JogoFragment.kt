@@ -36,6 +36,12 @@ class JogoFragment : Fragment(R.layout.fragment_jogo) {
     private var _binding: FragmentJogoBinding? = null
     private val binding get() = _binding!!
 
+    /**
+     * Indica que a troca de vez foi pedida pelo botão. Nesse caso a tela volta na hora, sem a pausa
+     * que existe para ver a carta revelada quando a vez passa sozinha.
+     */
+    private var trocaImediata = false
+
     /** Os 25 campos do tabuleiro, na ordem das posições 0 a 24. */
     private val camposDasCartas: List<TextView>
         get() = with(binding) {
@@ -58,6 +64,9 @@ class JogoFragment : Fragment(R.layout.fragment_jogo) {
         super.onViewCreated(view, savedInstanceState)
         _binding = FragmentJogoBinding.bind(view)
 
+        binding.textTeamOrangeLabel.text = viewModel.nomeDaEquipe(1).orEmpty()
+        binding.textTeamGreenLabel.text = viewModel.nomeDaEquipe(2).orEmpty()
+
         confirmarSaidaAoVoltar()
         binding.imgLeftArrow.setOnClickListener { exibirDialogoConfirmacaoSaida() }
         binding.linearBottomButtonsClueViewKey.setOnClickListener {
@@ -78,8 +87,11 @@ class JogoFragment : Fragment(R.layout.fragment_jogo) {
                 if (rodada.equipe == 1) R.string.team_orange_caps else R.string.team_green_caps
             )
             binding.textRoundInfo.text = getString(R.string.clue_round_turn, rodada.numero, cor)
-            binding.linearRoundInfo.backgroundTintList =
-                ColorStateList.valueOf(requireContext().corContainerDaEquipe(rodada.equipe))
+            binding.linearRoundInfo.backgroundTintList = null
+            binding.linearRoundInfo.setBackgroundResource(
+                if (rodada.equipe == 1) R.drawable.corner_light_orange_container_color
+                else R.drawable.corner_light_green_container_color
+            )
             binding.textBoardMasterClueLabelBottom.text = rodada.dica
             binding.linearMasterClueRight.text =
                 getString(R.string.board_progress, rodada.acertos, rodada.palpitesPermitidos)
@@ -87,11 +99,20 @@ class JogoFragment : Fragment(R.layout.fragment_jogo) {
         }
 
         viewModel.estado.observe(viewLifecycleOwner) { estado ->
+            binding.btnEndTurn.isEnabled = estado == EstadoPartida.JOGANDO
+            binding.btnEndTurn.alpha = if (estado == EstadoPartida.JOGANDO) 1f else 0.4f
             when (estado) {
-                EstadoPartida.AGUARDANDO_DICA -> aposPausa { navegar(R.id.action_jogo_to_dicas) }
+                EstadoPartida.AGUARDANDO_DICA ->
+                    if (trocaImediata) navegar(R.id.action_jogo_to_dicas)
+                    else aposPausa { navegar(R.id.action_jogo_to_dicas) }
                 EstadoPartida.FINALIZADA -> aposPausa { navegar(R.id.action_jogo_to_resultado) }
                 EstadoPartida.JOGANDO -> Unit
             }
+        }
+
+        binding.btnEndTurn.setOnClickListener {
+            trocaImediata = true
+            viewModel.encerrarVez()
         }
     }
 

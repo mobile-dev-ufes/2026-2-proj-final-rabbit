@@ -70,6 +70,7 @@
     <string name="teams_error_name_required">Informe o nome da equipe</string>
     <string name="teams_error_master_required">Informe o nome do mestre</string>
     <string name="teams_error_names_equal">As equipes precisam ter nomes diferentes</string>
+    <string name="teams_error_master_equal">Os mestres precisam ter nomes diferentes</string>
 
     <!-- Configurações -->
     <string name="settings_title">Configurações</string>
