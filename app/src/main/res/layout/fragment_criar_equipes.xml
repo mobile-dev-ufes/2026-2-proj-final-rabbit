@@ -21,25 +21,11 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
-
-        <ImageView
-            android:id="@+id/arrow"
-            android:layout_width="24dp"
-            android:layout_height="24dp"
-            android:contentDescription="@string/access_title"
-            android:src="@drawable/left_arrow"
-            app:tint="@color/on_background" />
-
-        <TextView
-            android:id="@+id/title"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:paddingStart="16dp"
-            android:paddingEnd="16dp"
-            android:text="@string/teams_title"
-            android:textColor="@color/on_background"
-            android:textSize="20sp"
-            android:textStyle="bold" />
+        <include
+            android:id="@+id/cabecalho"
+            layout="@layout/layout_cabecalho"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
     </LinearLayout>
 
     <!-- 2. SCROLLABLE & PROPORTIONED BODY -->
@@ -103,7 +89,7 @@
                         android:layout_height="wrap_content"
                         android:paddingEnd="10dp"
                         android:text="@string/how_number1"
-                        android:textColor="@color/rabbit_orange_light"
+                        android:textColor="@color/on_orange_container"
                         android:textSize="18sp"
                         android:textStyle="bold" />
 
@@ -111,7 +97,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/teams_orange_header"
-                        android:textColor="@color/rabbit_orange_light"
+                        android:textColor="@color/on_orange_container"
                         android:textSize="18sp"
                         android:textStyle="bold" />
                 </LinearLayout>
@@ -177,7 +163,7 @@
                         android:layout_height="wrap_content"
                         android:paddingEnd="10dp"
                         android:text="@string/how_number2"
-                        android:textColor="@color/rabbit_green_light"
+                        android:textColor="@color/on_green"
                         android:textSize="18sp"
                         android:textStyle="bold" />
 
@@ -185,7 +171,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/teams_green_header"
-                        android:textColor="@color/rabbit_green_light"
+                        android:textColor="@color/on_green"
                         android:textSize="18sp"
                         android:textStyle="bold" />
 

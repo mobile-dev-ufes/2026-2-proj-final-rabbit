@@ -15,6 +15,7 @@ import com.mobile.rabbit.R
 import com.mobile.rabbit.data.model.EquipeModel
 import com.mobile.rabbit.data.remote.PalavrasRemoteSource
 import com.mobile.rabbit.databinding.FragmentCriarEquipesBinding
+import com.mobile.rabbit.view.ui.configurarCabecalho
 import com.mobile.rabbit.view.ui.navegar
 import com.mobile.rabbit.view.ui.voltar
 import com.mobile.rabbit.view.viewmodel.JogoViewModel
@@ -59,7 +60,7 @@ class CriarEquipesFragment : Fragment() {
      */
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        binding.arrow.setOnClickListener { voltar() }
+        configurarCabecalho(binding.cabecalho, R.string.teams_title)
 
         val isEnglish = Locale.getDefault().language == "en"
         binding.switchLanguage.isChecked = isEnglish

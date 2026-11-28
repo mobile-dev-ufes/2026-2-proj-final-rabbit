@@ -17,29 +17,15 @@
         android:orientation="horizontal"
         android:paddingHorizontal="20dp"
         android:paddingTop="16dp"
-        android:paddingBottom="12dp"
+        android:paddingBottom="8dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
-
-        <ImageView
-            android:id="@+id/img_left_arrow"
-            android:layout_width="24dp"
-            android:layout_height="24dp"
-            android:contentDescription="@string/key_title"
-            android:src="@drawable/left_arrow"
-            app:tint="@color/on_background" />
-
-        <TextView
-            android:id="@+id/text_key_title"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:paddingStart="16dp"
-            android:paddingEnd="16dp"
-            android:text="@string/key_title"
-            android:textColor="@color/on_background"
-            android:textSize="20sp"
-            android:textStyle="bold" />
+        <include
+            android:id="@+id/cabecalho"
+            layout="@layout/layout_cabecalho"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
     </LinearLayout>
 
     <!-- SCROLLABLE BODY -->
@@ -186,7 +172,7 @@
                     android:stateListAnimator="@null"
                     android:text="@string/key_back_to_game"
                     android:textAllCaps="false"
-                    android:textColor="#FFFFFF"
+                    android:textColor="@color/on_primary"
                     android:textSize="15sp"
                     android:textStyle="bold" />
 

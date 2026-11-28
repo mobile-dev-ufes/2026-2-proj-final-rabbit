@@ -1,8 +1,24 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Base application theme. -->
     <style name="Base.Theme.Rabbit" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+        <!--
+            Paleta do Rabbit ligada ao tema. As cores em res/values e res/values-night têm
+            os mesmos nomes, então o tema fica igual no claro e no escuro. Qualquer view sem
+            textColor/background explícito usa estes valores em vez do padrão do Material.
+        -->
+        <item name="colorPrimary">@color/rabbit_green</item>
+        <item name="colorOnPrimary">@color/on_primary</item>
+        <item name="colorSecondary">@color/rabbit_orange</item>
+        <item name="colorOnSecondary">@color/on_orange</item>
+        <item name="colorSurface">@color/surface</item>
+        <item name="colorOnSurface">@color/on_background</item>
+        <item name="colorSurfaceVariant">@color/surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/on_surface_muted</item>
+        <item name="colorOutline">@color/outline</item>
+        <item name="android:colorBackground">@color/background</item>
+        <item name="android:textColorPrimary">@color/on_background</item>
+        <item name="android:textColorSecondary">@color/on_surface_muted</item>
+        <item name="android:textColorHint">@color/on_surface_muted</item>
     </style>
 
     <style name="Theme.Rabbit" parent="Base.Theme.Rabbit" />
@@ -36,7 +52,7 @@
         <item name="android:layout_margin">3dp</item>
 
         <!-- Visual da carta -->
-        <item name="android:background">@drawable/corner_orange_team</item>
+        <item name="android:background">@drawable/corner_card_orange</item>
         <item name="android:gravity">center</item>
         <item name="android:maxLines">1</item>
         <item name="android:ellipsize">end</item>
@@ -57,12 +73,12 @@
         <item name="android:layout_margin">3dp</item>
 
         <!-- Visual da carta -->
-        <item name="android:background">@drawable/corner_dark_green</item>
+        <item name="android:background">@drawable/corner_card_green</item>
         <item name="android:gravity">center</item>
         <item name="android:maxLines">1</item>
         <item name="android:ellipsize">end</item>
         <item name="android:paddingHorizontal">2dp</item>
-        <item name="android:textColor">@color/on_primary</item>
+        <item name="android:textColor">@color/on_card_green</item>
         <item name="android:textStyle">bold</item>
         <item name="android:autoSizeTextType">uniform</item>
         <item name="android:autoSizeMinTextSize">8sp</item>
@@ -83,7 +99,7 @@
         <item name="android:maxLines">1</item>
         <item name="android:ellipsize">end</item>
         <item name="android:paddingHorizontal">2dp</item>
-        <item name="android:textColor">@color/on_primary</item>
+        <item name="android:textColor">@color/on_card_assassin</item>
         <item name="android:textStyle">bold</item>
         <item name="android:autoSizeTextType">uniform</item>
         <item name="android:autoSizeMinTextSize">8sp</item>

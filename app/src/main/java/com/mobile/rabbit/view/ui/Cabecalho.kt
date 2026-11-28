@@ -15,11 +15,14 @@ import com.mobile.rabbit.databinding.LayoutCabecalhoBinding
  * @param cabecalho binding do `<include>` do cabeçalho.
  * @param titulo recurso de string com o título da tela; `0` deixa o título vazio.
  * @param comMenu `true` para mostrar o ícone de menu em vez da seta de voltar.
+ * @param aoVoltar ação da seta de voltar; por padrão volta uma tela, e telas de partida em
+ * andamento passam o diálogo de confirmação de saída.
  */
 fun Fragment.configurarCabecalho(
     cabecalho: LayoutCabecalhoBinding,
     @StringRes titulo: Int = 0,
-    comMenu: Boolean = false
+    comMenu: Boolean = false,
+    aoVoltar: () -> Unit = { voltar() }
 ) {
     val botaoVoltar = cabecalho.cabecalhoVoltar
     val botaoMenu = cabecalho.cabecalhoMenu
@@ -33,6 +36,6 @@ fun Fragment.configurarCabecalho(
         textoTitulo.setPaddingRelative(0, 0, 0, 0)
         botaoMenu.setOnClickListener { (activity as? PreparacaoActivity)?.abrirDrawer() }
     } else {
-        botaoVoltar.setOnClickListener { voltar() }
+        botaoVoltar.setOnClickListener { aoVoltar() }
     }
 }
