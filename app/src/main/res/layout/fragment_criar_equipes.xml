@@ -53,7 +53,7 @@
         android:text="@string/teams_subtitle"
         android:textSize="16sp"
         android:textColor="@color/on_surface_muted"
-        android:paddingBottom="25dp"
+        android:paddingBottom="15dp"
         app:layout_constraintTop_toBottomOf="@id/headline"
         tools:ignore="MissingConstraints" />
 
@@ -64,7 +64,7 @@
         android:orientation="vertical"
         app:layout_constraintTop_toBottomOf="@id/subtitle"
         android:background="@drawable/bg_card_orange"
-        android:padding="15dp"
+        android:padding="10dp"
         >
 
         <LinearLayout
@@ -146,7 +146,7 @@
         app:layout_constraintTop_toBottomOf="@id/orange"
         android:background="@drawable/bg_card_green"
         android:layout_marginVertical="12dp"
-        android:padding="15dp">
+        android:padding="10dp">
 
         <LinearLayout
             android:layout_width="wrap_content"
@@ -272,7 +272,7 @@
         android:backgroundTint="@color/rabbit_green"
         android:textColor="@color/on_primary"
         android:paddingVertical="14dp"
-        android:layout_marginTop="30dp"
+        android:layout_marginTop="20dp"
         app:cornerRadius="10dp"
         />
 
