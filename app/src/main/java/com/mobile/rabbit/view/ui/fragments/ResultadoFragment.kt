@@ -115,6 +115,7 @@ class  ResultadoFragment : Fragment() {
         viewModel.vencedor.observe(viewLifecycleOwner) { vencedor ->
             if (vencedor != null) mostrarResultado(vencedor)
         }
+
         viewModel.rodadas.observe(viewLifecycleOwner) { rodadas ->
             binding.roundsChart.setRodadas(rodadas)
         }

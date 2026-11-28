@@ -67,8 +67,12 @@ class InicioFragment : Fragment() {
 
         if (ultimaPartida != null) {
             val rodadas = repository.getRodadas(ultimaPartida.id)
-            val acertosLaranja = rodadas.filter { it.equipe == 1 }.sumOf { it.acertos }
-            val acertosVerde = rodadas.filter { it.equipe == 2 }.sumOf { it.acertos }
+            val acertosLaranja = rodadas.sumOf { r ->
+                if (r.equipe == 1) r.acertos else r.acertosAdversario
+            }
+            val acertosVerde = rodadas.sumOf { r ->
+                if (r.equipe == 2) r.acertos else r.acertosAdversario
+            }
 
             texto = getString(R.string.home_last_game_value,
                 getString(R.string.team_orange),

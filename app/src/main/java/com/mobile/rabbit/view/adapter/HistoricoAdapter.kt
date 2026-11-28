@@ -2,6 +2,7 @@ package com.mobile.rabbit.view.adapter
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
+import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
@@ -23,6 +24,14 @@ class HistoricoAdapter(
             val context = binding.root.context
             val orange = context.getString(R.string.team_orange)
             val green = context.getString(R.string.team_green)
+
+            val ehVerde = item.partida.equipeVencedora == 2
+            binding.statusChip.setBackgroundResource(
+                if (ehVerde) R.drawable.bg_chip_green else R.drawable.bg_chip_orange
+            )
+            binding.statusChip.setTextColor(
+                ContextCompat.getColor(context, if (ehVerde) R.color.on_primary else R.color.on_orange)
+            )
 
             val rodadas = context.resources.getQuantityString(
                 R.plurals.history_rounds, item.rodadas, item.rodadas

@@ -4,12 +4,15 @@ import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.liveData
 import androidx.lifecycle.map
 import androidx.lifecycle.switchMap
 import com.mobile.rabbit.data.model.CorCarta
 import com.mobile.rabbit.data.model.PartidaModel
 import com.mobile.rabbit.data.repository.PartidaRepository
 import com.mobile.rabbit.utils.Resource
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 
 /**
  * Dados prontos para exibir um card do Histórico.
@@ -35,15 +38,19 @@ class HistoricoViewModel(application: Application) : AndroidViewModel(applicatio
 
     private val repository = PartidaRepository(application)
     private val filtro = MutableLiveData(Filtro())
+    private val _delay : Long = 100
 
     /** Partidas finalizadas que atendem à busca e ao filtro, como [Resource]. */
     val partidas: LiveData<Resource<List<HistoryItem>>> = filtro.switchMap { f ->
-        val base = if (f.texto.isBlank()) {
-            repository.getHistorico()
-        } else {
-            repository.buscarHistoricoPorEquipe(f.texto.trim())
+        liveData(Dispatchers.IO) {
+            emit(Resource.Loading)
+            delay(_delay)
+
+            val base = if (f.texto.isBlank()) { repository.getHistorico() }
+            else { repository.buscarHistoricoPorEquipe(f.texto.trim()) }
+
+            emitSource(base.map { lista -> montar(lista, f.vencedora) })
         }
-        base.map { lista -> montar(lista, f.vencedora) }
     }
 
     /**
@@ -76,8 +83,12 @@ class HistoricoViewModel(application: Application) : AndroidViewModel(applicatio
             nomeLaranja = equipes.getOrNull(0)?.nome.orEmpty(),
             nomeVerde = equipes.getOrNull(1)?.nome.orEmpty(),
             rodadas = rodadas.size,
-            acertosLaranja = rodadas.filter { it.equipe == 1 }.sumOf { it.acertos },
-            acertosVerde = rodadas.filter { it.equipe == 2 }.sumOf { it.acertos },
+            acertosLaranja = rodadas.sumOf { r ->
+                if (r.equipe == 1) r.acertos else r.acertosAdversario
+            },
+            acertosVerde = rodadas.sumOf { r ->
+                if (r.equipe == 2) r.acertos else r.acertosAdversario
+            },
             assassinoRevelado = cartas.any { it.revelada && it.cor == CorCarta.ASSASSINO },
         )
     }
