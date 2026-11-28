@@ -99,6 +99,8 @@ class CriarEquipesFragment : Fragment() {
 
         val textoNomeLaranja = nomeLaranja.text.toString().trim()
         val textoNomeVerde = nomeVerde.text.toString().trim()
+        val textoMestreLaranja = mestreLaranja.text.toString().trim()
+        val textoMestreVerde = mestreVerde.text.toString().trim()
 
         if (textoNomeLaranja.isEmpty()) marcarErro(nomeLaranja, R.string.teams_error_name_required)
         if (mestreLaranja.text.isBlank()) marcarErro(mestreLaranja, R.string.teams_error_master_required)
@@ -106,6 +108,9 @@ class CriarEquipesFragment : Fragment() {
         if (mestreVerde.text.isBlank()) marcarErro(mestreVerde, R.string.teams_error_master_required)
         if (textoNomeLaranja.isNotEmpty() && textoNomeLaranja.equals(textoNomeVerde, ignoreCase = true)) {
             marcarErro(nomeVerde, R.string.teams_error_names_equal)
+        }
+        if (textoMestreLaranja.isNotEmpty() && textoMestreLaranja.equals(textoMestreVerde, ignoreCase = true)) {
+            marcarErro(mestreVerde, R.string.teams_error_master_equal)
         }
         if (senha.text.isBlank()) {
             marcarErro(senha, R.string.teams_error_password_required)
