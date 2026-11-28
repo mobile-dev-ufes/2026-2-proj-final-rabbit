@@ -75,12 +75,22 @@ class JogoViewModel(application: Application) : AndroidViewModel(application) {
     @Volatile
     private var rodadaId = 0L
 
+    /** Número da rodada em andamento, começando em 1. */
     var numeroDaRodada = 1
         private set
 
+    /**
+     * Quantidade de palpites escolhida na tela de Dica.
+     *
+     * Nunca passa de [maximoDePalpites], mesmo que o valor guardado seja maior.
+     */
     var palpitesEscolhidos = 3
         get() = field.coerceAtMost(maximoDePalpites)
 
+    /**
+     * Máximo de palpites que a equipe da vez pode pedir: o menor entre 9 e o número de cartas
+     * dela que ainda não foram reveladas. Nunca é menor que 1.
+     */
     val maximoDePalpites: Int
         get() {
             val equipe = _equipeDaVez.value ?: return 9
@@ -100,7 +110,7 @@ class JogoViewModel(application: Application) : AndroidViewModel(application) {
      * @param senha senha dos espiões mestres, guardada apenas em hash.
      */
     fun iniciarPartida(
-        palavras: List<String> = PALAVRAS_PADRAO,
+        palavras: List<String>,
         idioma: String = "pt",
         equipe1: EquipeModel,
         equipe2: EquipeModel,
@@ -387,14 +397,6 @@ class JogoViewModel(application: Application) : AndroidViewModel(application) {
         escritor.shutdown()
     }
 
-    companion object {
-        val PALAVRAS_PADRAO = listOf(
-            "MAR", "LUA", "SOL", "CASA", "FOGO", "ÁGUA", "TERRA", "VENTO", "PEDRA", "ÁRVORE",
-            "LIVRO", "PONTE", "CHAVE", "RELÓGIO", "ESPELHO", "JANELA", "PORTA", "CAMINHO", "TOCA",
-            "CENOURA", "COUVE", "CHAPÉU", "ESTRELA", "NUVEM", "RIO", "MONTANHA", "FLORESTA",
-            "CASTELO", "DRAGÃO", "BARCO", "SINO"
-        )
-    }
 }
 
 /** Fase em que a partida se encontra */

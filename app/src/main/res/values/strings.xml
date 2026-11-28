@@ -113,6 +113,8 @@
     <string name="board_pick_correct_orange">%1$s é do time laranja. Boa escolha!</string>
     <string name="board_pick_correct_green">%1$s é do time verde. Boa escolha!</string>
     <string name="board_share_title">Compartilhar mapa</string>
+    <string name="words_empty">Não há palavras suficientes para este idioma.</string>
+    <string name="words_error_load">Não foi possível carregar as palavras. Verifique a conexão e tente de novo.</string>
 
 
     <!-- Papéis das cartas -->
