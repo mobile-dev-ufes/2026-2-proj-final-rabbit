@@ -1,43 +1,51 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/background"
+    android:orientation="vertical"
     tools:context=".view.ui.fragments.InicioFragment">
 
-    <androidx.constraintlayout.widget.ConstraintLayout
+    <!-- FIXED HEADER -->
+    <LinearLayout
+        android:id="@+id/header"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:background="@color/background"
-        android:padding="20dp">
+        android:layout_height="wrap_content"
+        android:paddingHorizontal="20dp"
+        android:paddingTop="16dp"
+        android:paddingBottom="8dp">
 
         <include
             android:id="@+id/cabecalho"
             layout="@layout/layout_cabecalho"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent" />
+            android:layout_height="wrap_content" />
+    </LinearLayout>
 
-        <!-- Container vertical que centraliza e empilha todos os elementos no meio -->
+    <!-- SCROLLABLE & CENTERED BODY -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:gravity="center"
             android:orientation="vertical"
-            android:gravity="center_horizontal"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent">
+            android:paddingHorizontal="20dp"
+            android:paddingBottom="24dp">
 
             <!-- Logo -->
             <ImageView
                 android:id="@+id/img_rabbit_logo"
-                android:layout_width="150dp"
-                android:layout_height="150dp"
-                android:layout_marginBottom="16dp"
+                android:layout_width="140dp"
+                android:layout_height="140dp"
+                android:layout_marginBottom="12dp"
+                android:contentDescription="@string/app_name"
                 android:src="@drawable/rabbit" />
 
             <!-- Tipografia -->
@@ -45,7 +53,8 @@
                 android:id="@+id/img_rabbit_tipografia"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:padding="10dp"
+                android:contentDescription="@string/app_name"
+                android:padding="8dp"
                 android:src="@drawable/logo" />
 
             <!-- Tagline -->
@@ -53,9 +62,11 @@
                 android:id="@+id/text_app_tagline"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:paddingBottom="5dp"
+                android:layout_marginTop="8dp"
+                android:paddingBottom="4dp"
                 android:text="@string/app_tagline"
+                android:textColor="@color/on_background"
+                android:textSize="14sp"
                 android:textStyle="bold" />
 
             <!-- Descrição -->
@@ -63,23 +74,25 @@
                 android:id="@+id/text_app_tagline_caps"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:text="@string/home_description"
                 android:textAlignment="center"
-                android:text="@string/home_description" />
+                android:textColor="@color/on_surface_muted"
+                android:textSize="14sp" />
 
             <!-- Ações e Botões -->
             <LinearLayout
                 android:id="@+id/linear_bottom_actions"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="30dp"
+                android:layout_marginTop="24dp"
                 android:orientation="vertical">
 
                 <!-- Botão Principal Verde -->
                 <androidx.appcompat.widget.AppCompatButton
                     android:id="@+id/btn_create_teams"
                     android:layout_width="match_parent"
-                    android:layout_height="54dp"
-                    android:layout_marginBottom="12dp"
+                    android:layout_height="52dp"
+                    android:layout_marginBottom="10dp"
                     android:background="@drawable/corner_dark_green"
                     android:stateListAnimator="@null"
                     android:text="@string/teams_title"
@@ -92,11 +105,12 @@
                 <androidx.appcompat.widget.AppCompatButton
                     android:id="@+id/btn_history"
                     android:layout_width="match_parent"
-                    android:layout_height="54dp"
+                    android:layout_height="52dp"
                     android:background="@drawable/corner_with_stroke_surface_color"
                     android:stateListAnimator="@null"
                     android:text="@string/history_title"
                     android:textAllCaps="false"
+                    android:textColor="@color/on_background"
                     android:textSize="16sp"
                     android:textStyle="bold" />
 
@@ -105,16 +119,16 @@
                     android:id="@+id/preview"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="20dp"
+                    android:layout_marginTop="16dp"
                     android:background="@drawable/bg_card_beige"
                     android:gravity="center"
                     android:orientation="vertical"
-                    android:paddingVertical="20dp">
+                    android:paddingVertical="16dp">
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginBottom="5dp"
+                        android:layout_marginBottom="4dp"
                         android:text="@string/home_last_game_label"
                         android:textColor="@color/on_background"
                         android:textSize="10sp" />
@@ -124,7 +138,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:textColor="@color/on_background"
-                        android:textSize="20sp"
+                        android:textSize="18sp"
                         android:textStyle="bold"
                         tools:text="@string/home_last_game_value" />
 
@@ -133,7 +147,5 @@
             </LinearLayout>
 
         </LinearLayout>
-
-    </androidx.constraintlayout.widget.ConstraintLayout>
-
-</FrameLayout>
+    </ScrollView>
+</LinearLayout>

@@ -135,7 +135,7 @@ class JogoFragment : Fragment(R.layout.fragment_jogo) {
             val campo = campos[carta.posicao]
             campo.text = carta.palavra
             TextViewCompat.setAutoSizeTextTypeUniformWithConfiguration(
-                campo, 8, 14, 1, TypedValue.COMPLEX_UNIT_SP
+                campo, 5, 12, 1, TypedValue.COMPLEX_UNIT_SP
             )
             if (carta.revelada) {
                 campo.backgroundTintList =

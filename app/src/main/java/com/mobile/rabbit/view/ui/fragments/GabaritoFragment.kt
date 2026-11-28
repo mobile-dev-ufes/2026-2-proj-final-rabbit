@@ -101,7 +101,7 @@ class GabaritoFragment : Fragment() {
             val campo = campos[carta.posicao]
             campo.text = carta.palavra
             TextViewCompat.setAutoSizeTextTypeUniformWithConfiguration(
-                campo, 8, 14, 1, TypedValue.COMPLEX_UNIT_SP
+                campo, 5, 12, 1, TypedValue.COMPLEX_UNIT_SP
             )
             campo.backgroundTintList = ColorStateList.valueOf(contexto.corDeFundoDaCarta(carta.cor))
             campo.setTextColor(contexto.corDoTextoDaCarta(carta.cor))

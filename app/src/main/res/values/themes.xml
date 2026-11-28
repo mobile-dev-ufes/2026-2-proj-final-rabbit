@@ -10,67 +10,85 @@
     <style name="BoardCardUnrevealedStyle">
         <!-- Largura 0dp + columnWeight 1 garante 5 colunas de tamanhos idênticos -->
         <item name="android:layout_width">0dp</item>
-        <item name="android:layout_height">64dp</item>
+        <item name="android:layout_height">60dp</item>
         <item name="android:layout_columnWeight">1</item>
-        <item name="android:layout_margin">4dp</item>
+        <item name="android:layout_margin">3dp</item>
 
         <!-- Visual da carta -->
         <item name="android:background">@drawable/corner_with_stroke_surface_color</item>
         <item name="android:gravity">center</item>
         <item name="android:maxLines">1</item>
-        <item name="android:paddingHorizontal">4dp</item>
-        <item name="android:textSize">13sp</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:paddingHorizontal">2dp</item>
+        <item name="android:textColor">@color/on_background</item>
         <item name="android:textStyle">bold</item>
+        <item name="android:autoSizeTextType">uniform</item>
+        <item name="android:autoSizeMinTextSize">8sp</item>
+        <item name="android:autoSizeMaxTextSize">12sp</item>
+        <item name="android:autoSizeStepGranularity">0.5sp</item>
     </style>
 
     <style name="BoardCardOrangeStyle">
         <!-- Largura 0dp + columnWeight 1 garante 5 colunas de tamanhos idênticos -->
         <item name="android:layout_width">0dp</item>
-        <item name="android:layout_height">64dp</item>
+        <item name="android:layout_height">60dp</item>
         <item name="android:layout_columnWeight">1</item>
-        <item name="android:layout_margin">4dp</item>
+        <item name="android:layout_margin">3dp</item>
 
         <!-- Visual da carta -->
         <item name="android:background">@drawable/corner_orange_team</item>
         <item name="android:gravity">center</item>
         <item name="android:maxLines">1</item>
-        <item name="android:paddingHorizontal">4dp</item>
-        <item name="android:textSize">13sp</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:paddingHorizontal">2dp</item>
+        <item name="android:textColor">@color/on_orange</item>
         <item name="android:textStyle">bold</item>
+        <item name="android:autoSizeTextType">uniform</item>
+        <item name="android:autoSizeMinTextSize">8sp</item>
+        <item name="android:autoSizeMaxTextSize">12sp</item>
+        <item name="android:autoSizeStepGranularity">0.5sp</item>
     </style>
 
     <style name="BoardCardGreenStyle">
         <!-- Largura 0dp + columnWeight 1 garante 5 colunas de tamanhos idênticos -->
         <item name="android:layout_width">0dp</item>
-        <item name="android:layout_height">64dp</item>
+        <item name="android:layout_height">60dp</item>
         <item name="android:layout_columnWeight">1</item>
-        <item name="android:layout_margin">4dp</item>
+        <item name="android:layout_margin">3dp</item>
 
         <!-- Visual da carta -->
         <item name="android:background">@drawable/corner_dark_green</item>
         <item name="android:gravity">center</item>
         <item name="android:maxLines">1</item>
-        <item name="android:paddingHorizontal">4dp</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:paddingHorizontal">2dp</item>
         <item name="android:textColor">@color/on_primary</item>
-        <item name="android:textSize">13sp</item>
         <item name="android:textStyle">bold</item>
+        <item name="android:autoSizeTextType">uniform</item>
+        <item name="android:autoSizeMinTextSize">8sp</item>
+        <item name="android:autoSizeMaxTextSize">12sp</item>
+        <item name="android:autoSizeStepGranularity">0.5sp</item>
     </style>
 
     <style name="BoardCardAssassinStyle">
         <!-- Largura 0dp + columnWeight 1 garante 5 colunas de tamanhos idênticos -->
         <item name="android:layout_width">0dp</item>
-        <item name="android:layout_height">64dp</item>
+        <item name="android:layout_height">60dp</item>
         <item name="android:layout_columnWeight">1</item>
-        <item name="android:layout_margin">4dp</item>
+        <item name="android:layout_margin">3dp</item>
 
         <!-- Visual da carta -->
         <item name="android:background">@drawable/corner_assassin</item>
         <item name="android:gravity">center</item>
         <item name="android:maxLines">1</item>
-        <item name="android:paddingHorizontal">4dp</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:paddingHorizontal">2dp</item>
         <item name="android:textColor">@color/on_primary</item>
-        <item name="android:textSize">13sp</item>
         <item name="android:textStyle">bold</item>
+        <item name="android:autoSizeTextType">uniform</item>
+        <item name="android:autoSizeMinTextSize">8sp</item>
+        <item name="android:autoSizeMaxTextSize">12sp</item>
+        <item name="android:autoSizeStepGranularity">0.5sp</item>
     </style>
 
     <!-- Textos em negrito -->
