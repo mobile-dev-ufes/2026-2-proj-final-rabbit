@@ -124,7 +124,7 @@
     <string name="card_role_correct">Hit</string>
     <string name="card_role_neutral">Neutral</string>
     <string name="card_role_opponent">Opponent\'s</string>
-    <string name="card_role_assassin">Assassin</string>
+    <string name="card_role_assassin">The Burrow</string>
 
     <!-- Spymaster access -->
     <string name="access_title">Spymasters only</string>
