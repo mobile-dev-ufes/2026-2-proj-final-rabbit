@@ -64,6 +64,9 @@
     <string name="teams_password_hint">At least 4 characters · example: RABBIT</string>
     <string name="teams_start">Draw words and start</string>
     <string name="teams_footer">25 words · 2 teams · 1 burrow to avoid</string>
+    <string name="teams_language_label">Card language</string>
+    <string name="teams_language_pt">Portuguese (PT)</string>
+    <string name="teams_language_en">English (EN)</string>
     <string name="teams_error_password_required">Enter the spymasters\' password</string>
     <string name="teams_error_password_short">Use at least 4 characters</string>
     <string name="teams_error_name_required">Enter the team name</string>

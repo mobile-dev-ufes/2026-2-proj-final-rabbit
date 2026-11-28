@@ -1,7 +1,23 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Base application theme. -->
     <style name="Base.Theme.Rabbit" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your dark theme here. -->
-        <!-- <item name="colorPrimary">@color/my_dark_primary</item> -->
+        <!--
+            Paleta do Rabbit ligada ao tema. As cores em res/values e res/values-night têm
+            os mesmos nomes, então o tema fica igual no claro e no escuro. Qualquer view sem
+            textColor/background explícito usa estes valores em vez do padrão do Material.
+        -->
+        <item name="colorPrimary">@color/rabbit_green</item>
+        <item name="colorOnPrimary">@color/on_primary</item>
+        <item name="colorSecondary">@color/rabbit_orange</item>
+        <item name="colorOnSecondary">@color/on_orange</item>
+        <item name="colorSurface">@color/surface</item>
+        <item name="colorOnSurface">@color/on_background</item>
+        <item name="colorSurfaceVariant">@color/surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/on_surface_muted</item>
+        <item name="colorOutline">@color/outline</item>
+        <item name="android:colorBackground">@color/background</item>
+        <item name="android:textColorPrimary">@color/on_background</item>
+        <item name="android:textColorSecondary">@color/on_surface_muted</item>
+        <item name="android:textColorHint">@color/on_surface_muted</item>
     </style>
 </resources>

@@ -6,166 +6,194 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/background"
-    tools:context=".view.ui.fragments.GabaritoSenhaFragment"
-    android:padding="20dp">
+    tools:context=".view.ui.fragments.GabaritoSenhaFragment">
 
-    <!-- NAVBAR -->
+    <!-- FIXED HEADER -->
     <LinearLayout
-        android:id="@+id/linear_navbar"
-        android:layout_width="wrap_content"
+        android:id="@+id/header"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginVertical="10dp"
-        android:gravity="center"
+        android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:paddingBottom="20dp"
+        android:paddingHorizontal="20dp"
+        android:paddingTop="16dp"
+        android:paddingBottom="8dp"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
-
-        <ImageView
-            android:id="@+id/img_left_arrow"
-            android:layout_width="30dp"
-            android:layout_height="30dp"
-            android:src="@drawable/left_arrow" />
-
-        <TextView
-            android:id="@+id/text_access_title"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:paddingHorizontal="30dp"
-            android:text="@string/access_title"
-            android:textSize="20sp"
-            android:textStyle="bold" />
-    </LinearLayout>
-
-    <TextView
-        android:id="@+id/text_access_headline"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:paddingBottom="5dp"
-        android:text="@string/access_headline"
-        android:textColor="@color/on_background"
-        android:textSize="28sp"
-        android:textStyle="bold"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/linear_navbar" />
-
-    <TextView
-        android:id="@+id/text_access_description"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:paddingBottom="20dp"
-        android:text="@string/access_description"
-        android:textColor="@color/on_surface_muted"
-        android:textSize="16sp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/text_access_headline" />
-
-    <!-- Cartão Bege: Gabarito protegido (fica logo abaixo da descrição) -->
-    <LinearLayout
-        android:id="@+id/card_protected_key"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:background="@drawable/corner_outline_color"
-        android:orientation="vertical"
-        android:paddingHorizontal="20dp"
-        android:paddingVertical="22dp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/text_access_description">
-
-        <TextView
-            android:id="@+id/text_protected_title"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/access_card_title"
-            android:textSize="22sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:id="@+id/text_password_label"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:layout_marginBottom="8dp"
-            android:text="@string/access_password_label"
-            android:textSize="13sp"
-            android:textStyle="bold" />
-
-        <EditText
-            android:id="@+id/edit_master_password"
+        <include
+            android:id="@+id/cabecalho"
+            layout="@layout/layout_cabecalho"
             android:layout_width="match_parent"
-            android:layout_height="52dp"
-            android:background="@drawable/corner_surface_color"
-            android:hint="@string/type_password"
-            android:importantForAutofill="no"
-            android:inputType="textPassword"
-            android:maxLines="1"
-            android:paddingHorizontal="16dp"
-            android:textColor="#2C221E"
-            android:textColorHint="#9E8F7E"
-            android:textSize="18sp" />
-
+            android:layout_height="wrap_content" />
     </LinearLayout>
 
-    <ImageView
-        android:layout_width="200dp"
-        android:layout_height="200dp"
-        android:src="@drawable/logo_dividida"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/card_protected_key"
-        app:layout_constraintBottom_toTopOf="@id/linear_bottom_actions" />
-
-
-    <!-- Bloco Inferior: Botões e texto de rodapé ancorados no final da tela -->
-    <LinearLayout
-        android:id="@+id/linear_bottom_actions"
+    <!-- SCROLLABLE BODY -->
+    <ScrollView
+        android:id="@+id/scroll_body"
         android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
+        android:layout_height="0dp"
+        android:fillViewport="true"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent">
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/header">
 
-        <!-- Botão Principal Verde: Desbloquear gabarito -->
-        <androidx.appcompat.widget.AppCompatButton
-            android:id="@+id/btn_unlock_key"
-            android:layout_width="match_parent"
-            android:layout_height="54dp"
-            android:layout_marginBottom="12dp"
-            android:background="@drawable/corner_dark_green"
-            android:stateListAnimator="@null"
-            android:text="@string/access_unlock"
-            android:textAllCaps="false"
-            android:textColor="@color/on_primary"
-            android:textSize="16sp"
-            android:textStyle="bold" />
-
-        <!-- Botão Secundário Claro: Voltar sem abrir -->
-        <androidx.appcompat.widget.AppCompatButton
-            android:id="@+id/btn_back_without_opening"
-            android:layout_width="match_parent"
-            android:layout_height="54dp"
-            android:background="@drawable/corner_with_stroke_surface_color"
-            android:stateListAnimator="@null"
-            android:text="@string/access_back_without_opening"
-            android:textAllCaps="false"
-            android:textSize="16sp"
-            android:textStyle="bold" />
-
-        <!-- Texto informativo inferior -->
-        <TextView
-            android:id="@+id/text_lock_warning"
+        <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            android:gravity="center"
-            android:text="@string/access_footer"
-            android:textColor="#6E5D4F"
-            android:textSize="13sp" />
+            android:paddingHorizontal="20dp"
+            android:paddingBottom="24dp">
 
-    </LinearLayout>
+            <TextView
+                android:id="@+id/text_access_headline"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:paddingBottom="4dp"
+                android:text="@string/access_headline"
+                android:textColor="@color/on_background"
+                android:textSize="26sp"
+                android:textStyle="bold"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/text_access_description"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:paddingBottom="16dp"
+                android:text="@string/access_description"
+                android:textColor="@color/on_surface_muted"
+                android:textSize="15sp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/text_access_headline" />
+
+            <!-- Protected Key Password Card -->
+            <LinearLayout
+                android:id="@+id/card_protected_key"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:background="@drawable/corner_outline_color"
+                android:orientation="vertical"
+                android:paddingHorizontal="16dp"
+                android:paddingVertical="18dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/text_access_description">
+
+                <TextView
+                    android:id="@+id/text_protected_title"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/access_card_title"
+                    android:textColor="@color/on_background"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/text_password_label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:layout_marginBottom="6dp"
+                    android:text="@string/access_password_label"
+                    android:textColor="@color/on_background"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/passwordInputLayout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:boxBackgroundMode="none"
+                    app:endIconMode="password_toggle"
+                    app:endIconTint="@color/on_surface_muted"
+                    app:hintEnabled="false">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/edit_master_password"
+                        android:layout_width="match_parent"
+                        android:layout_height="50dp"
+                        android:background="@drawable/corner_surface_color"
+                        android:hint="@string/type_password"
+                        android:importantForAutofill="no"
+                        android:inputType="textPassword"
+                        android:maxLines="1"
+                        android:paddingHorizontal="16dp"
+                        android:textColor="@color/on_background"
+                        android:textColorHint="@color/on_surface_muted"
+                        android:textSize="16sp" />
+
+                </com.google.android.material.textfield.TextInputLayout>
+
+            </LinearLayout>
+
+            <!-- Mascot Illustration -->
+            <ImageView
+                android:layout_width="160dp"
+                android:layout_height="160dp"
+                android:layout_marginVertical="16dp"
+                android:contentDescription="@string/app_name"
+                android:src="@drawable/logo_dividida"
+                app:layout_constraintBottom_toTopOf="@id/linear_bottom_actions"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/card_protected_key" />
+
+            <!-- Bottom Action Block -->
+            <LinearLayout
+                android:id="@+id/linear_bottom_actions"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:orientation="vertical"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent">
+
+                <!-- Primary Unlock Button -->
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btn_unlock_key"
+                    android:layout_width="match_parent"
+                    android:layout_height="52dp"
+                    android:layout_marginBottom="10dp"
+                    android:background="@drawable/corner_dark_green"
+                    android:stateListAnimator="@null"
+                    android:text="@string/access_unlock"
+                    android:textAllCaps="false"
+                    android:textColor="@color/on_primary"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <!-- Secondary Back Button -->
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btn_back_without_opening"
+                    android:layout_width="match_parent"
+                    android:layout_height="52dp"
+                    android:background="@drawable/corner_with_stroke_surface_color"
+                    android:stateListAnimator="@null"
+                    android:text="@string/access_back_without_opening"
+                    android:textAllCaps="false"
+                    android:textColor="@color/on_background"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <!-- Footer Note -->
+                <TextView
+                    android:id="@+id/text_lock_warning"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:gravity="center"
+                    android:text="@string/access_footer"
+                    android:textColor="@color/on_surface_muted"
+                    android:textSize="13sp" />
+
+            </LinearLayout>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </ScrollView>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

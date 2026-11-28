@@ -20,6 +20,9 @@
     <color name="on_primary">#2B1810</color>
     <color name="on_orange">#2B1810</color>
     <color name="on_green">#DCEBD0</color>
+    <color name="on_orange_container">#F6B36D</color>
+    <color name="on_card_green">#FFFFFF</color>
+    <color name="on_card_assassin">#FFF0D4</color>
 
     <!-- Papéis do tabuleiro -->
     <color name="card_team_orange">#E06D06</color>

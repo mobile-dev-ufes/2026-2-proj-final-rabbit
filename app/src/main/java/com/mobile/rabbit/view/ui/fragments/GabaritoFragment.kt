@@ -17,6 +17,7 @@ import com.mobile.rabbit.databinding.FragmentGabaritoBinding
 import com.mobile.rabbit.export.ConteudoPdf
 import com.mobile.rabbit.utils.corDeFundoDaCarta
 import com.mobile.rabbit.utils.corDoTextoDaCarta
+import com.mobile.rabbit.view.ui.configurarCabecalho
 import com.mobile.rabbit.view.ui.compartilharPdf
 import com.mobile.rabbit.view.ui.voltar
 import com.mobile.rabbit.view.viewmodel.JogoViewModel
@@ -68,7 +69,7 @@ class GabaritoFragment : Fragment() {
      */
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        binding.imgLeftArrow.setOnClickListener { voltar() }
+        configurarCabecalho(binding.cabecalho, R.string.key_title)
         binding.btnBackToGame.setOnClickListener { voltar() }
         binding.btnShareKeyMap.setOnClickListener {
             val partidaPdf = viewModel.obterPartidaPdf()
@@ -101,7 +102,7 @@ class GabaritoFragment : Fragment() {
             val campo = campos[carta.posicao]
             campo.text = carta.palavra
             TextViewCompat.setAutoSizeTextTypeUniformWithConfiguration(
-                campo, 8, 14, 1, TypedValue.COMPLEX_UNIT_SP
+                campo, 5, 12, 1, TypedValue.COMPLEX_UNIT_SP
             )
             campo.backgroundTintList = ColorStateList.valueOf(contexto.corDeFundoDaCarta(carta.cor))
             campo.setTextColor(contexto.corDoTextoDaCarta(carta.cor))

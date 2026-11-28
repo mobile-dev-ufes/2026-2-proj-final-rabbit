@@ -17,6 +17,7 @@ import com.mobile.rabbit.export.ConteudoPdf
 import com.mobile.rabbit.utils.corContainerDaEquipe
 import com.mobile.rabbit.utils.corDeFundoDaCarta
 import com.mobile.rabbit.utils.corDoTextoDaCarta
+import com.mobile.rabbit.view.ui.configurarCabecalho
 import com.mobile.rabbit.view.ui.compartilharPdf
 import com.mobile.rabbit.view.ui.confirmarSaidaAoVoltar
 import com.mobile.rabbit.view.ui.exibirDialogoConfirmacaoSaida
@@ -68,7 +69,7 @@ class JogoFragment : Fragment(R.layout.fragment_jogo) {
         binding.textTeamGreenLabel.text = viewModel.nomeDaEquipe(2).orEmpty()
 
         confirmarSaidaAoVoltar()
-        binding.imgLeftArrow.setOnClickListener { exibirDialogoConfirmacaoSaida() }
+        configurarCabecalho(binding.cabecalho, R.string.board_title) { exibirDialogoConfirmacaoSaida() }
         binding.linearBottomButtonsClueViewKey.setOnClickListener {
             navegar(R.id.action_jogo_to_gabarito_senha)
         }
@@ -89,8 +90,8 @@ class JogoFragment : Fragment(R.layout.fragment_jogo) {
             binding.textRoundInfo.text = getString(R.string.clue_round_turn, rodada.numero, cor)
             binding.linearRoundInfo.backgroundTintList = null
             binding.linearRoundInfo.setBackgroundResource(
-                if (rodada.equipe == 1) R.drawable.corner_light_orange_container_color
-                else R.drawable.corner_light_green_container_color
+                if (rodada.equipe == 1) R.drawable.corner_orange_container_color
+                else R.drawable.corner_green_container_color
             )
             binding.textBoardMasterClueLabelBottom.text = rodada.dica
             binding.linearMasterClueRight.text =
@@ -135,7 +136,7 @@ class JogoFragment : Fragment(R.layout.fragment_jogo) {
             val campo = campos[carta.posicao]
             campo.text = carta.palavra
             TextViewCompat.setAutoSizeTextTypeUniformWithConfiguration(
-                campo, 8, 14, 1, TypedValue.COMPLEX_UNIT_SP
+                campo, 5, 12, 1, TypedValue.COMPLEX_UNIT_SP
             )
             if (carta.revelada) {
                 campo.backgroundTintList =
