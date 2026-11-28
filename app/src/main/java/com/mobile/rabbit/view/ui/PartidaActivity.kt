@@ -26,11 +26,7 @@ class PartidaActivity : AppCompatActivity() {
      */
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        // TODO: reativar na integração, quando o id vier da tela de equipes
-//        if (idPartida == ID_INVALIDO) {
-//            finish()
-//            return
-//        }
+
         enableEdgeToEdge()
         binding = ActivityPartidaBinding.inflate(layoutInflater)
         setContentView(binding.root)

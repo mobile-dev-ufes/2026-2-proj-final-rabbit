@@ -1,31 +1,49 @@
 package com.mobile.rabbit.view.ui.fragments
 
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.EditText
+import android.widget.Toast
 import androidx.annotation.StringRes
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import com.mobile.rabbit.R
 import com.mobile.rabbit.data.model.EquipeModel
+import com.mobile.rabbit.data.remote.PalavrasRemoteSource
 import com.mobile.rabbit.databinding.FragmentCriarEquipesBinding
 import com.mobile.rabbit.view.ui.navegar
 import com.mobile.rabbit.view.ui.voltar
 import com.mobile.rabbit.view.viewmodel.JogoViewModel
 
 /**
- * Tela de criação das equipes: valida o formulário, inicializa a partida na [JogoViewModel]
- * e navega para a tela de dicas do mestre.
+ * Tela de criação das equipes: valida o formulário, busca as palavras no Firestore,
+ * inicializa a partida na [JogoViewModel] e navega para a tela de dicas do mestre.
  */
 class CriarEquipesFragment : Fragment() {
 
     private val viewModel: JogoViewModel by activityViewModels()
 
+    /** Binding da view do Fragment; só existe entre [onCreateView] e [onDestroyView]. */
     private var _binding: FragmentCriarEquipesBinding? = null
     private val binding get() = _binding!!
 
+    private val handler = Handler(Looper.getMainLooper())
+
+    // TEMPORÁRIO: trocar pelo idioma escolhido no seletor da pessoa 3 ("pt" ou "en")
+    private val idiomaDasPalavras = "pt"
+
+    /**
+     * Cria a view do Fragment a partir do binding.
+     *
+     * @param inflater usado para inflar o layout.
+     * @param container view pai, se existir.
+     * @param savedInstanceState estado salvo do Fragment, se existir.
+     * @return a view raiz do layout.
+     */
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
@@ -49,8 +67,10 @@ class CriarEquipesFragment : Fragment() {
         }
     }
 
+    /** Cancela a espera da busca e libera o binding quando a view é destruída. */
     override fun onDestroyView() {
         super.onDestroyView()
+        handler.removeCallbacksAndMessages(null)
         _binding = null
     }
 
@@ -98,7 +118,11 @@ class CriarEquipesFragment : Fragment() {
     }
 
     /**
-     * Inicializa os dados da partida na [JogoViewModel] e navega para a tela de Dicas.
+     * Busca as palavras do idioma e, quando chegam, inicializa a partida e navega para as Dicas.
+     *
+     * Enquanto busca, o botão fica desligado e mostra "Preparando a toca…"; se falhar ou demorar
+     * mais que [TIMEOUT_PALAVRAS_MS], volta ao normal e avisa o motivo. Só a primeira resposta
+     * (rede, falha ou tempo esgotado) vale.
      */
     private fun iniciarPartida() {
         val equipe1 = EquipeModel(
@@ -115,15 +139,54 @@ class CriarEquipesFragment : Fragment() {
         )
         val senha = binding.passwordInput.text.toString()
 
-        viewModel.iniciarPartida(
-            equipe1 = equipe1,
-            equipe2 = equipe2,
-            senha = senha
-        )
-        navegar(R.id.action_criar_equipes_to_dicas)
+        binding.startButton.isEnabled = false
+        binding.startButton.setText(R.string.splash_loading)
+
+        var terminou = false
+        lateinit var tempoEsgotado: Runnable
+
+        fun concluir(palavras: List<String>?) {
+            if (terminou || _binding == null) return
+            terminou = true
+            handler.removeCallbacks(tempoEsgotado)
+            when {
+                palavras == null -> falhar(R.string.words_error_load)
+                palavras.distinct().size < PALAVRAS_MINIMAS -> falhar(R.string.words_empty)
+                else -> {
+                    viewModel.iniciarPartida(
+                        palavras = palavras,
+                        idioma = idiomaDasPalavras,
+                        equipe1 = equipe1,
+                        equipe2 = equipe2,
+                        senha = senha
+                    )
+                    navegar(R.id.action_criar_equipes_to_dicas)
+                }
+            }
+        }
+
+        tempoEsgotado = Runnable { concluir(null) }
+        handler.postDelayed(tempoEsgotado, TIMEOUT_PALAVRAS_MS)
+
+        PalavrasRemoteSource().buscar(idiomaDasPalavras)
+            .addOnSuccessListener { palavras -> concluir(palavras) }
+            .addOnFailureListener { concluir(null) }
+    }
+
+    /**
+     * Volta o botão ao normal e avisa o usuário do problema.
+     *
+     * @param mensagem texto a mostrar ao usuário.
+     */
+    private fun falhar(@StringRes mensagem: Int) {
+        binding.startButton.isEnabled = true
+        binding.startButton.setText(R.string.teams_start)
+        Toast.makeText(requireContext(), mensagem, Toast.LENGTH_LONG).show()
     }
 
     private companion object {
         const val TAMANHO_MINIMO_SENHA = 4
+        const val PALAVRAS_MINIMAS = 25
+        const val TIMEOUT_PALAVRAS_MS = 8_000L
     }
 }

@@ -112,6 +112,8 @@
     <string name="board_pick_correct_orange">%1$s belongs to the orange team. Nice pick!</string>
     <string name="board_pick_correct_green">%1$s belongs to the green team. Nice pick!</string>
     <string name="board_share_title">Share map</string>
+    <string name="words_error_load">Couldn\'t load the words. Check your connection and try again.</string>
+    <string name="words_empty">Not enough words available for this language.</string>
 
     <!-- Card roles -->
     <string name="card_role_correct">Hit</string>
