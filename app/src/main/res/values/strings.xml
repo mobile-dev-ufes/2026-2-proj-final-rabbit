@@ -125,7 +125,7 @@
     <string name="card_role_correct">Acerto</string>
     <string name="card_role_neutral">Neutra</string>
     <string name="card_role_opponent">Do adversário</string>
-    <string name="card_role_assassin">Assassina</string>
+    <string name="card_role_assassin">A Toca</string>
 
     <!-- Acesso dos mestres -->
     <string name="access_title">Só para os mestres</string>
