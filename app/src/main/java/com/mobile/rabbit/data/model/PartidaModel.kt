@@ -4,7 +4,14 @@ import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 
-/** Uma partida do jogo; `equipeVencedora` é nula enquanto ela não termina. */
+/**
+ * Representa uma partida do jogo e seu estado geral de progresso.
+ *
+ * @property [dataInicio] Timestamp Unix (em milissegundos) de quando a partida foi iniciada.
+ * @property [idioma] Idioma das palavras sorteadas para esta partida (ex: `"pt"`, `"en"`).
+ * @property [equipeVencedora] Número da equipe vencedora (`1` ou `2`), ou `null` enquanto a partida estiver em andamento.
+ * @property [senhaHash] Hash da senha de acesso para proteger a visão do mestre; vazio caso a partida não tenha senha.
+ */
 @Entity(tableName = "partida")
 data class PartidaModel(
     @PrimaryKey(autoGenerate = true)

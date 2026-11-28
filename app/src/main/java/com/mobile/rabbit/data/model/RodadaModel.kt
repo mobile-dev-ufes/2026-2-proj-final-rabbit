@@ -4,7 +4,15 @@ import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 
-/** Rodada de uma partida: a dica do espião e os acertos (usados no gráfico). */
+/**
+ * Representa uma rodada de uma partida, registrando a dica dada pelo mestre e o desempenho dos palpites.
+ * @property [partidaId] Chave estrangeira da partida à qual esta rodada pertence.
+ * @property [equipe] Número da equipe que está jogando o turno: `1` (laranja) ou `2` (verde).
+ * @property [numero] Número sequencial da rodada dentro da partida (iniciando em `1`).
+ * @property [palpitesPermitidos] Quantidade máxima de palpites que a equipe pode fazer neste turno.
+ * @property [acertos] Quantidade de cartas da própria equipe reveladas corretamente na rodada.
+ * @property [acertosAdversario] Quantidade de cartas da equipe adversária reveladas por engano durante a rodada.
+ */
 @Entity(tableName = "rodada")
 data class RodadaModel(
     @PrimaryKey(autoGenerate = true)
@@ -15,7 +23,7 @@ data class RodadaModel(
     val partidaId: Long,
 
     @ColumnInfo(name = "equipe")
-    val equipe: Int, // equipe que joga a rodada: 1 (laranja) ou 2 (verde)
+    val equipe: Int,
 
     @ColumnInfo(name = "numero")
     val numero: Int,

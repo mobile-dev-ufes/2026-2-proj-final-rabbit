@@ -16,8 +16,7 @@ object ArquivosPdf {
 
     /**
      * Nome sugerido para o arquivo de cada tipo de conteúdo.
-     *
-     * @param conteudo tipo de conteúdo do PDF.
+     * @param [conteudo] tipo de conteúdo do PDF.
      * @return nome do arquivo, com extensão.
      */
     fun nomePara(conteudo: ConteudoPdf): String = when (conteudo) {
@@ -28,10 +27,9 @@ object ArquivosPdf {
 
     /**
      * Gera o PDF na pasta de cache do app, substituindo uma versão anterior.
-     *
-     * @param contexto contexto do app.
-     * @param partida dados da partida a exportar.
-     * @param conteudo o que o PDF deve conter.
+     * @param [contexto] contexto do app.
+     * @param [partida] dados da partida a exportar.
+     * @param [conteudo] o que o PDF deve conter.
      * @return o arquivo gerado.
      * @throws IOException se a pasta ou o arquivo não puderem ser escritos.
      */
@@ -46,9 +44,8 @@ object ArquivosPdf {
 
     /**
      * Converte um arquivo da pasta de PDFs em um [Uri] compartilhável.
-     *
-     * @param contexto contexto do app.
-     * @param arquivo arquivo criado por [criarTemporario].
+     * @param [contexto] contexto do app.
+     * @param [arquivo] arquivo criado por [criarTemporario].
      * @return Uri de conteúdo (`content://`) apontando para o arquivo.
      */
     fun obterUri(contexto: Context, arquivo: File): Uri =

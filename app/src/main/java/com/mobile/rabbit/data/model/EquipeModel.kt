@@ -4,7 +4,12 @@ import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 
-/** Equipe (1 ou 2) de uma partida. */
+/**
+ * Representa uma das equipes participantes de uma partida.
+ * @property [partidaId] Chave estrangeira da partida à qual esta equipe pertence.
+ * @property [numero] Identificador numérico da equipe dentro da partida (`1` ou `2`).
+ * @property [mestre] Nome do jogador definido como mestre das dicas (spymaster); vazio caso ainda não tenha sido escolhido.
+ */
 @Entity(tableName = "equipe")
 data class EquipeModel(
     @PrimaryKey(autoGenerate = true)

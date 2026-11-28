@@ -41,7 +41,7 @@ abstract class AppDatabase : RoomDatabase() {
                     "rabbit.db"
                 )
                     .fallbackToDestructiveMigration()
-                    .allowMainThreadQueries()
+                    .allowMainThreadQueries()           // garante q funcione em single thread
                     .build()
 
                 INSTANCE = instance

@@ -4,7 +4,12 @@ import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 
-/** Carta do tabuleiro 5x5; `posicao` vai de 0 a 24. */
+/**
+ * Representa uma carta no tabuleiro 5x5 de uma partida (estilo Codenames).
+ * @property [partidaId] Chave estrangeira da partida à qual esta carta pertence.
+ * @property [posicao] Índice da carta no grid, variando de 0 (canto superior esquerdo) a 24 (inferior direito).
+ * @property [revelada] Indica se a carta já foi virada pelos jogadores durante a rodada.
+ */
 @Entity(tableName = "carta")
 data class CartaModel(
     @PrimaryKey(autoGenerate = true)

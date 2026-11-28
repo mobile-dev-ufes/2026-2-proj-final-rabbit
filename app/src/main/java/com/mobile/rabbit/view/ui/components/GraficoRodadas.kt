@@ -17,11 +17,9 @@ private const val GROUP_SPACE = 0.1f // (0.4 + 0.05) * 2 + 0.1 = 1.0, como o gru
 
 /**
  * Preenche o gráfico com os acertos de cada equipe em cada rodada.
- *
  * Cada rodada vira um grupo de duas barras (laranja e verde). Como cada rodada
  * é jogada por uma equipe só, a barra da outra equipe fica em zero.
  * Convenção de [RodadaModel.equipe]: 1 = laranja, 2 = verde.
- *
  * @param rodadas rodadas da partida (ex.: de `PartidaRepository.observarRodadas`).
  */
 fun BarChart.setRodadas(rodadas: List<RodadaModel>) {
