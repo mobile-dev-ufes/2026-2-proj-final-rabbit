@@ -170,6 +170,7 @@
     <string name="history_footer">Check teams, score and game result.</string>
     <string name="history_empty">No games saved yet.</string>
     <string name="history_empty_search">No games match your search.</string>
+    <string name="history_loading">Loading history…</string>
     <string name="history_error">Could not load the history.</string>
     <string name="history_retry">Try again</string>
 

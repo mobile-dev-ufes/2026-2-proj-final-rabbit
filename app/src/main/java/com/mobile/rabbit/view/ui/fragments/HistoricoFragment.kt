@@ -92,7 +92,7 @@ class HistoricoFragment : Fragment() {
      * @param estado carregando, vazio, erro ou sucesso com os cards.
      */
     private fun mostrar(estado: Resource<List<HistoryItem>>) {
-        binding.progress.visibility = if (estado is Resource.Loading) View.VISIBLE else View.GONE
+        binding.loadingGroup.visibility = if (estado is Resource.Loading) View.VISIBLE else View.GONE
         binding.errorGroup.visibility = if (estado is Resource.Error) View.VISIBLE else View.GONE
         binding.recyclerPartidas.visibility =
             if (estado is Resource.Success) View.VISIBLE else View.INVISIBLE
