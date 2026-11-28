@@ -2,12 +2,17 @@ package com.mobile.rabbit.data.repository.client
 
 import com.google.firebase.firestore.FirebaseFirestore
 
-/** Singleton do cliente do Firestore (mesmo padrão do cliente do Retrofit). */
+/**
+ * Gerencia a instância singleton do cliente [FirebaseFirestore] utilizada pelos repositórios remotos.
+ */
 class ClientRabbitFirestore {
     companion object {
         private lateinit var INSTANCE: FirebaseFirestore
 
-        /** Devolve a única instância do Firestore, criando-a na primeira chamada. */
+        /**
+         * Obtém a instância única do [FirebaseFirestore], inicializando-a de forma preguiçosa (lazy) na primeira chamada.
+         * @return Instância configurada do [FirebaseFirestore].
+         */
         fun getClientInstance(): FirebaseFirestore {
             if (!::INSTANCE.isInitialized) {
                 INSTANCE = FirebaseFirestore.getInstance()

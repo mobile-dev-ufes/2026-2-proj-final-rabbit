@@ -13,9 +13,11 @@ import com.mobile.rabbit.data.repository.service.PalavraService
 import com.mobile.rabbit.utils.Resource
 
 /**
- * Repository das palavras do jogo.
- *
- * Ordem de busca: Room (cache) -> Firestore.
+ * Repositório responsável pelo fornecimento e sincronização das palavras do jogo,
+ * caso ainda não tenha sido requisitado as palavras do [database]
+ * @param [context] Contexto da aplicação.
+ * @param [database] Instância do [AppDatabase].
+ * @param [service] Serviço remoto de acesso ao Firestore.
  */
 class PalavraRepository(
     context: Context,
@@ -26,14 +28,10 @@ class PalavraRepository(
     private val handler = Handler(Looper.getMainLooper())
 
     /**
-     * Devolve as palavras de um idioma.
-     *
-     * Se houver cache no Room, o resultado já sai preenchido. Senão, emite
-     * [Resource.Loading] e consulta o Firestore (com timeout).
-     *
-     * @param language código do idioma ("pt" ou "en").
-     * @return LiveData com [Resource.Success] com as palavras, [Resource.Empty] se o
-     * documento existir sem palavras ou [Resource.Error] se a rede falhar sem cache.
+     * Obtém a lista de palavras disponíveis para um idioma. Se a lista já tiver sisdo requisitada e está em memória, não faz request de novo
+     * @param language Código do idioma desejado (ex: `"pt"` ou `"en"`).
+     * @return [LiveData] contendo [Resource.Success] com as palavras, [Resource.Empty] se o
+     * documento remoto não possuir palavras, ou [Resource.Error] em caso de falha ou timeout.
      */
     fun getPalavras(language: String): LiveData<Resource<List<String>>> {
         val result = MutableLiveData<Resource<List<String>>>()
@@ -79,6 +77,11 @@ class PalavraRepository(
         return result
     }
 
+    /**
+     * Salva uma lista de palavras em cache local.
+     * @param [language] Código do idioma das palavras.
+     * @param [palavras] Lista de palavras a serem salvas.
+     */
     private fun save(language: String, palavras: List<PalavraModel>) {
         database.runInTransaction(Runnable {
             dao.deleteByLanguage(language)

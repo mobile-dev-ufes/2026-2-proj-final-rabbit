@@ -46,6 +46,12 @@ class HistoricoViewModel(application: Application) : AndroidViewModel(applicatio
         base.map { lista -> montar(lista, f.vencedora) }
     }
 
+    /**
+     * Monta a lista de itens do histórico a partir de uma lista de partidas.
+     * @param [lista] a lista de partidas a converter.
+     * @param [vencedora] a equipe vencedora a filtrar.
+     * @return a lista de itens do histórico.
+     */
     private fun montar(lista: List<PartidaModel>, vencedora: Int?): Resource<List<HistoryItem>> =
         try {
             val itens = lista
@@ -56,6 +62,11 @@ class HistoricoViewModel(application: Application) : AndroidViewModel(applicatio
             Resource.Error(e)
         }
 
+    /**
+     * Monta um item do histórico a partir de uma partida.
+     * @param [partida] a partida a converter.
+     * @return o item do histórico.
+     */
     private fun montarItem(partida: PartidaModel): HistoryItem {
         val equipes = repository.getEquipes(partida.id).sortedBy { it.numero }
         val rodadas = repository.getRodadas(partida.id)
@@ -71,21 +82,25 @@ class HistoricoViewModel(application: Application) : AndroidViewModel(applicatio
         )
     }
 
-    /** Define o texto da busca por nome de equipe. */
+    /**
+     * Define o texto da busca por nome de equipe.
+     * @param [texto] o texto a procurar.
+     */
     fun buscar(texto: String) {
         filtro.value = (filtro.value ?: Filtro()).copy(texto = texto)
     }
 
     /**
      * Define o filtro por vencedora.
-     *
-     * @param equipe 1 (laranja), 2 (verde) ou nulo para todas.
+     * @param [equipe] 1 (laranja), 2 (verde) ou nulo para todas.
      */
     fun filtrarPorVencedora(equipe: Int?) {
         filtro.value = (filtro.value ?: Filtro()).copy(vencedora = equipe)
     }
 
-    /** Refaz a consulta com a busca e o filtro atuais. */
+    /**
+     * Refaz a consulta com a busca e o filtro atuais.
+     */
     fun recarregar() {
         filtro.value = filtro.value
     }

@@ -5,7 +5,6 @@ import com.google.firebase.firestore.FirebaseFirestore
 
 /**
  * Leitura das palavras do jogo no Firestore.
- *
  * @param firestore cliente do Firestore; por padrão, a instância compartilhada do app.
  */
 class PalavrasRemoteSource(
@@ -13,7 +12,6 @@ class PalavrasRemoteSource(
 ) {
     /**
      * Busca as palavras de um idioma.
-     *
      * @param idioma código do idioma ("pt" ou "en").
      * @return a tarefa que entrega a lista de palavras, vazia se o documento não existir. A
      * tarefa falha se houver problema de rede ou de permissão.

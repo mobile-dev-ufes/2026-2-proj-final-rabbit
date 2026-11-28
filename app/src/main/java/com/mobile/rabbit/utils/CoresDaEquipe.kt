@@ -6,8 +6,7 @@ import com.mobile.rabbit.R
 
 /**
  * Cor principal de uma equipe, usada em botões e destaques.
- *
- * @param equipe número da equipe (1 laranja, 2 verde)
+ * @param [equipe] número da equipe (1 laranja, 2 verde)
  * @return a cor resolvida, pronta para uso
  */
 fun Context.corPrincipalDaEquipe(equipe: Int): Int =
@@ -15,8 +14,7 @@ fun Context.corPrincipalDaEquipe(equipe: Int): Int =
 
 /**
  * Cor clara de fundo de uma equipe, usada em faixas e cartões.
- *
- * @param equipe número da equipe (1 laranja, 2 verde)
+ * @param [equipe] número da equipe (1 laranja, 2 verde)
  * @return a cor resolvida, pronta para uso
  */
 fun Context.corContainerDaEquipe(equipe: Int): Int =

@@ -11,7 +11,6 @@ class PalavraService(private val firestore: FirebaseFirestore = ClientRabbitFire
 
     /**
      * Busca o documento de palavras de um idioma.
-     *
      * @param language código do idioma ("pt" ou "en").
      * @return a tarefa que entrega o documento, que pode não existir.
      */

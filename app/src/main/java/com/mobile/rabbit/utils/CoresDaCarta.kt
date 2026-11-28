@@ -7,9 +7,7 @@ import com.mobile.rabbit.data.model.CorCarta
 
 /**
  * Cor de fundo de uma carta revelada ou do gabarito.
- *
  * A neutra usa o bege em vez de `card_neutral`, que é quase igual ao branco da carta fechada.
- *
  * @param cor papel da carta no tabuleiro.
  * @return a cor resolvida, pronta para uso.
  */
