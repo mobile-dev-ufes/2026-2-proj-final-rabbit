@@ -14,12 +14,9 @@ import androidx.fragment.app.activityViewModels
 import com.mobile.rabbit.R
 import com.mobile.rabbit.data.model.EquipeModel
 import com.mobile.rabbit.data.remote.PalavrasRemoteSource
-import com.mobile.rabbit.data.repository.PalavraRepository
 import com.mobile.rabbit.databinding.FragmentCriarEquipesBinding
-import com.mobile.rabbit.utils.Resource
 import com.mobile.rabbit.view.ui.configurarCabecalho
 import com.mobile.rabbit.view.ui.navegar
-import com.mobile.rabbit.view.ui.voltar
 import com.mobile.rabbit.view.viewmodel.JogoViewModel
 import java.util.Locale
 
@@ -190,16 +187,9 @@ class CriarEquipesFragment : Fragment() {
         tempoEsgotado = Runnable { concluir(null) }
         handler.postDelayed(tempoEsgotado, TIMEOUT_PALAVRAS_MS)
 
-        PalavraRepository(requireContext())
-            .getPalavras(idioma)
-            .observe(viewLifecycleOwner) { resource ->
-                when (resource) {
-                    is Resource.Success -> concluir(resource.data)
-                    is Resource.Empty -> concluir(emptyList())
-                    is Resource.Error -> concluir(null)
-                    is Resource.Loading -> Unit
-                }
-            }
+        PalavrasRemoteSource().buscar(idioma)
+            .addOnSuccessListener { palavras -> concluir(palavras) }
+            .addOnFailureListener { concluir(null) }
     }
 
     /**
