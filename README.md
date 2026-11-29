@@ -84,7 +84,7 @@ Informe o nome de cada equipe e do seu mestre, escolha uma senha dos mestres e o
 
 A equipe que começa é sorteada. O mestre da equipe da vez escreve uma dica e escolhe de 1 a 9 palpites. Se quiser, ele consulta o **gabarito**, digitando a senha. Depois toca em **Passar para a equipe**.
 
-<p align="center">
+<div align="center">
     <table>
     <tr>
         <td><img src="capturas/05-dica.png" alt="Dica do mestre" width="130"></td>
@@ -92,20 +92,20 @@ A equipe que começa é sorteada. O mestre da equipe da vez escreve uma dica e e
         <td><img src="capturas/07-gabarito.png" alt="Gabarito dos mestres" width="130"></td>
     </tr>
     </table>
-</p>
+</div>
 
 **4. Adivinhar**
 
 A equipe toca nas cartas do tabuleiro. Cada carta revelada aparece ampliada na cor do seu papel: laranja ou verde para as equipes, bege para neutra e preta para o assassino. Toque em qualquer lugar para fechar.
 
-<p align="center">
+<div align="center">
     <table>
     <tr>
         <td><img src="capturas/08-tabuleiro.png" alt="Tabuleiro" width="130"></td>
         <td><img src="capturas/09-carta-ampliada.png" alt="Carta ampliada" width="130"></td>
     </tr>
     </table>
-</p>
+</div>
 
 **5. Passar a vez**
 
@@ -115,14 +115,14 @@ A vez passa sozinha quando a equipe revela uma carta neutra ou do adversário ou
 
 A partida termina quando uma equipe encontra todas as suas palavras ou quando alguém acha a toca, ou seja, revela o assassino. A tela de resultado mostra a equipe vencedora, as cartas encontradas por cada uma e o gráfico de acertos por rodada. De lá é possível abrir o histórico, começar uma nova partida e **exportar o PDF** com o resumo do tabuleiro, que pode ser compartilhado.
 
-<p align="center">
+<div align="center">
 <table>
   <tr>
     <td><img src="capturas/10-resultado.jpeg" alt="Resultado da partida" width="130"></td>
     <td><img src="capturas/11-pdf.png" alt="PDF exportado" width="130"></td>
   </tr>
 </table>
-</p>
+</div>
 
 **7. Histórico**
 
@@ -136,14 +136,14 @@ As partidas finalizadas ficam salvas. Busque pelo nome das equipes ou filtre pel
 
 Em Configurações, alterne entre o tema claro e o escuro e entre português e inglês.
 
-<p align="center">
+<div align="center">
 <table>
   <tr>
     <td><img src="capturas/13-config-claro.png" alt="Configurações no tema claro" width="130"></td>
     <td><img src="capturas/14-config-escuro.png" alt="Configurações no tema escuro" width="130"></td>
   </tr>
 </table>
-</p>
+</div>
 
 **9. Widget**
 
