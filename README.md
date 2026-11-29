@@ -13,7 +13,6 @@
 ## Descrição do projeto
 O **RABBIT** é um aplicativo Android nativo, desenvolvido em Kotlin como projeto final da disciplina de **Desenvolvimento Mobile (2026/2)** da **Universidade Federal do Espírito Santo (UFES)**. Inspirado no clássico jogo de tabuleiro *Codenames*, o app digitaliza partidas presenciais de dedução e mantém o funcionamento natural do jogo: duas equipes, cada uma com um mestre das dicas, disputam para encontrar primeiro todas as suas palavras, sem esbarrar na carta do assassino, ou melhor, da toca ;)
 
-<!-- 📸 CAPTURA 01 (visão geral): imagem lado a lado com 3 telas do jogo (Dicas, Tabuleiro e Resultado). -->
 <p align="center">
   <img src="capturas/01-visao-geral.png" alt="Telas de Dicas, Tabuleiro e Resultado do RABBIT" width="720">
 </p>
@@ -69,15 +68,17 @@ Para jogar, use **um aparelho** que passa entre os jogadores, com pelo menos qua
 
 Na tela inicial, toque para criar uma partida.
 
-<!-- 📸 CAPTURA 03: tela Início (PT-BR, tema claro). -->
-![Tela inicial](capturas/03-inicio.png)
+<p align="center">
+    <img src="capturas/03-inicio.png" alt="Widget na tela inicial" width="220">
+</p>
 
 **2. Criar as equipes**
 
 Informe o nome de cada equipe e do seu mestre, escolha uma senha dos mestres e o idioma das palavras. Toque em **Sortear palavras e começar**.
 
-<!-- 📸 CAPTURA 04: tela Criar equipes preenchida. Opcional: uma segunda captura com erros de validação. -->
-![Criar equipes](capturas/04-criar-equipes.png)
+<p align="center">
+    <img src="capturas/04-criar-equipes.png" alt="Widget na tela inicial" width="220">
+</p>
 
 **3. Dica do mestre**
 
@@ -85,7 +86,6 @@ A equipe que começa é sorteada. O mestre da equipe da vez escreve uma dica e e
 
 <table>
   <tr>
-    <!-- 📸 CAPTURAS 05, 06 e 07: Dica do mestre (laranja), tela da senha e Gabarito aberto. -->
     <td><img src="capturas/05-dica.png" alt="Dica do mestre" width="220"></td>
     <td><img src="capturas/06-senha.png" alt="Senha do gabarito" width="220"></td>
     <td><img src="capturas/07-gabarito.png" alt="Gabarito dos mestres" width="220"></td>
@@ -98,7 +98,6 @@ A equipe toca nas cartas do tabuleiro. Cada carta revelada aparece ampliada na c
 
 <table>
   <tr>
-    <!-- 📸 CAPTURAS 08 e 09: tabuleiro em andamento e uma carta ampliada. -->
     <td><img src="capturas/08-tabuleiro.png" alt="Tabuleiro" width="220"></td>
     <td><img src="capturas/09-carta-ampliada.png" alt="Carta ampliada" width="220"></td>
   </tr>
@@ -114,8 +113,7 @@ A partida termina quando uma equipe encontra todas as suas palavras ou quando al
 
 <table>
   <tr>
-    <!-- 📸 CAPTURAS 10 e 11: tela Resultado (de preferência com gráfico de pelo menos 3 rodadas) e a primeira página do PDF exportado. -->
-    <td><img src="capturas/10-resultado.png" alt="Resultado da partida" width="220"></td>
+    <td><img src="capturas/10-resultado.jpeg" alt="Resultado da partida" width="220"></td>
     <td><img src="capturas/11-pdf.png" alt="PDF exportado" width="220"></td>
   </tr>
 </table>
@@ -124,8 +122,9 @@ A partida termina quando uma equipe encontra todas as suas palavras ou quando al
 
 As partidas finalizadas ficam salvas. Busque pelo nome das equipes ou filtre pela equipe vencedora.
 
-<!-- 📸 CAPTURA 12: Histórico com a busca ou o filtro em uso. -->
-![Histórico de partidas](capturas/12-historico.png)
+<p align="center">
+    <img src="capturas/12-historico.png" alt="Widget na tela inicial" width="220">
+</p>
 
 **8. Tema e idioma**
 
@@ -133,7 +132,6 @@ Em Configurações, alterne entre o tema claro e o escuro e entre português e i
 
 <table>
   <tr>
-    <!-- 📸 CAPTURAS 13 e 14: Configurações no tema claro e no escuro (a mesma tela, um idioma em cada). -->
     <td><img src="capturas/13-config-claro.png" alt="Configurações no tema claro" width="220"></td>
     <td><img src="capturas/14-config-escuro.png" alt="Configurações no tema escuro" width="220"></td>
   </tr>
@@ -143,8 +141,9 @@ Em Configurações, alterne entre o tema claro e o escuro e entre português e i
 
 Adicione o widget do RABBIT à tela inicial para iniciar uma nova partida.
 
-<!-- 📸 CAPTURA 15: o widget na tela inicial do aparelho. -->
-<img src="capturas/15-widget.png" alt="Widget na tela inicial" width="220">
+<p align="center">
+    <img src="capturas/15-widget.png" alt="Widget na tela inicial" width="220">
+</p>
 
 
 ## Mapa de Implementação
