@@ -43,9 +43,8 @@ Grupos de ao menos quatro pessoas (dois mestres e dois times), de amigos a famí
 * **Widget na tela inicial:** convite, em forma de widget, para iniciar um novo jogo.
 * **Internacionalização e temas:** suporte completo aos idiomas **Português (PT-BR)** e **Inglês (EN)** e alternância persistente entre **Tema Claro e Escuro**.
 
-<!-- 📸 CAPTURA 02 (funcionalidades): grade 2x2 com Gabarito, Carta ampliada, Resultado com gráfico e Histórico. -->
 <p align="center">
-  <img src="capturas/02-funcionalidades.png" alt="Gabarito, carta ampliada, resultado com gráfico e histórico" width="300">
+  <img src="capturas/02-funcionalidades.png" alt="Gabarito, carta ampliada, resultado com gráfico e histórico" width="720">
 </p>
 
 ## Como usar
