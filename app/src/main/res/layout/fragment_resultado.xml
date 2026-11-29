@@ -102,7 +102,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/result_score_orange_label"
-                        android:textColor="@color/on_background"
+                        android:textColor="@color/rabbit_orange"
                         android:textSize="11sp" />
 
                     <TextView
