@@ -1,17 +1,46 @@
-*.iml
-.gradle
-/local.properties
+# Artefatos de compilação e APKs (exigido pelo item 5)
 *.apk
-.idea/
-/.idea/caches
-/.idea/libraries
-/.idea/modules.xml
-/.idea/workspace.xml
-/.idea/navEditor.xml
-/.idea/assetWizardSettings.xml
-.DS_Store
-/build
-/captures
-.externalNativeBuild
-.cxx
+*.aar
+*.ap_
+*.aab
+*.dex
+*.class
+
+# Pastas de build e cache do Kotlin/Gradle
+build/
+bin/
+gen/
+out/
+.kotlin/
+.gradle/
+!gradle/wrapper/gradle-wrapper.jar
+
+# Configurações locais de ambiente
 local.properties
+
+# Configurações de IDE (exigido pelo item 5)
+*.iml
+.idea/
+.vscode/
+*.swp
+*~
+
+# Arquivos de base de dados locais / Room exports (exigido pelo item 5)
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# Chaves de assinatura
+*.jks
+*.keystore
+
+# Logs, builds nativos e capturas
+.DS_Store
+Thumbs.db
+*.log
+hs_err_pid*
+.externalNativeBuild/
+.cxx/
+captures/
