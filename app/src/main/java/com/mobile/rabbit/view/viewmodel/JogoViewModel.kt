@@ -9,6 +9,7 @@ import com.mobile.rabbit.data.model.CorCarta
 import com.mobile.rabbit.data.model.EquipeModel
 import com.mobile.rabbit.data.model.PartidaModel
 import com.mobile.rabbit.data.model.RodadaModel
+import com.mobile.rabbit.data.model.paraAcertosDaRodada
 import com.mobile.rabbit.export.CartaPdf
 import com.mobile.rabbit.export.JogadaPdf
 import com.mobile.rabbit.export.PartidaPdf
@@ -371,8 +372,7 @@ class JogoViewModel(application: Application) : AndroidViewModel(application) {
                 rodada = r.numero,
                 equipe = if (r.equipe == 1) TipoCarta.LARANJA else TipoCarta.VERDE,
                 dica = r.dica,
-                quantidade = r.palpitesPermitidos,
-                acertos = r.acertos
+                quantidade = r.palpitesPermitidos
             )
         }
 
@@ -382,7 +382,8 @@ class JogoViewModel(application: Application) : AndroidViewModel(application) {
             cartas = cartasPdf,
             vencedora = vencedoraEquipe,
             encerradaPelaAssassina = assassinoRevelado,
-            jogadas = jogadasPdf
+            jogadas = jogadasPdf,
+            acertosPorRodada = _rodadas.value.orEmpty().paraAcertosDaRodada()
         )
     }
 

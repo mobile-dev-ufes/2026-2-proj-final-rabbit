@@ -7,8 +7,11 @@ import android.graphics.Paint
 import android.graphics.RectF
 import android.graphics.Typeface
 import android.graphics.pdf.PdfDocument
+import android.view.View
 import androidx.core.content.ContextCompat
+import com.github.mikephil.charting.charts.BarChart
 import com.mobile.rabbit.R
+import com.mobile.rabbit.view.ui.components.setAcertos
 import java.io.OutputStream
 import java.text.DateFormat
 import java.util.Date
@@ -25,7 +28,7 @@ object PdfExporter {
     private const val COLUNAS = 5
     private const val ESPACO = 8f
     private const val ALTURA_CARTA = 96f
-    private const val ALTURA_GRAFICO = 110f
+    private const val ALTURA_GRAFICO = 150f
 
     /**
      * Escreve o PDF no fluxo de saída informado.
@@ -329,46 +332,37 @@ object PdfExporter {
     }
 
     /**
-     * Desenha as barras de acertos por rodada (uma por equipe) e a legenda.
+     * Desenha o gráfico de acertos por rodada, o mesmo da tela de resultado.
+     * O gráfico é um [BarChart] montado fora da tela e desenhado direto na página, então
+     * barras, números, eixos e legenda são idênticos aos da tela, sem duplicar o desenho.
+     * Textos e margens do gráfico são em dp: ele é medido em pixels de tela e reduzido pela
+     * densidade, assim 1 dp do gráfico vira 1 ponto do PDF e as fontes ficam proporcionais.
      * @param [canvas] onde desenhar.
-     * @param [ctx] contexto do app.
+     * @param [ctx] contexto claro, usado para as cores, os textos e a densidade.
      * @param [partida] dados da partida.
-     * @param [topo] posição vertical onde desenhar.
-     * @return posição vertical onde desenhar.
+     * @param [topo] posição vertical onde o gráfico começa.
+     * @return posição vertical logo abaixo do gráfico.
      */
     private fun desenharGrafico(canvas: Canvas, ctx: Context, partida: PartidaPdf, topo: Float): Float {
-        val suave = cor(ctx, R.color.on_surface_muted)
-        val rodadas = partida.totalRodadas.coerceAtLeast(1)
-        val maximo = partida.jogadas.maxOfOrNull { it.acertos }?.coerceAtLeast(1) ?: 1
-        val base = topo + ALTURA_GRAFICO
-        val larguraGrupo = (LARGURA - 2 * MARGEM) / rodadas
-        val larguraBarra = minOf(18f, larguraGrupo / 3f)
+        val densidade = ctx.resources.displayMetrics.density
+        val largura = ((LARGURA - 2 * MARGEM) * densidade).toInt()
+        val altura = (ALTURA_GRAFICO * densidade).toInt()
 
-        canvas.drawLine(MARGEM, base, LARGURA - MARGEM, base, contorno(cor(ctx, R.color.outline)))
-        for (rodada in 1..rodadas) {
-            val centro = MARGEM + (rodada - 0.5f) * larguraGrupo
-            val equipes = listOf(TipoCarta.LARANJA, TipoCarta.VERDE)
-            equipes.forEachIndexed { indice, equipe ->
-                val acertos = partida.jogadas.filter { it.rodada == rodada && it.equipe == equipe }.sumOf { it.acertos }
-                val altura = ALTURA_GRAFICO * acertos / maximo
-                val esquerda = centro + (indice - 1) * (larguraBarra + 2f) + 1f
-                canvas.drawRect(esquerda, base - altura, esquerda + larguraBarra, base, preenchimento(corEquipe(ctx, equipe)))
-            }
-            canvas.drawText(
-                ctx.getString(R.string.result_round_short, rodada), centro, base + 14f,
-                texto(suave, 9f, alinhamento = Paint.Align.CENTER)
+        val grafico = BarChart(ctx).apply {
+            measure(
+                View.MeasureSpec.makeMeasureSpec(largura, View.MeasureSpec.EXACTLY),
+                View.MeasureSpec.makeMeasureSpec(altura, View.MeasureSpec.EXACTLY)
             )
+            layout(0, 0, largura, altura)
+            setAcertos(partida.acertosPorRodada)
         }
 
-        var x = MARGEM
-        val yLegenda = base + 34f
-        listOf(TipoCarta.LARANJA, TipoCarta.VERDE).forEach { equipe ->
-            canvas.drawRect(x, yLegenda - 8f, x + 8f, yLegenda, preenchimento(corEquipe(ctx, equipe)))
-            val nome = nomeEquipe(partida, equipe)
-            canvas.drawText(nome, x + 13f, yLegenda, texto(suave, 10f))
-            x += 13f + texto(suave, 10f).measureText(nome) + 18f
-        }
-        return yLegenda
+        canvas.save()
+        canvas.translate(MARGEM, topo)
+        canvas.scale(1f / densidade, 1f / densidade)
+        grafico.draw(canvas)
+        canvas.restore()
+        return topo + ALTURA_GRAFICO
     }
 
     /**
