@@ -68,6 +68,9 @@ class PreparacaoActivity : AppCompatActivity() {
         val navController = (supportFragmentManager.findFragmentById(R.id.nav_host)
             as NavHostFragment).navController
         configurarDrawer(findViewById(R.id.nav_view), navController)
+        if (savedInstanceState == null && intent.getBooleanExtra(EXTRA_PULAR_SPLASH, false)) {
+            navController.navigate(R.id.action_splash_to_inicio)
+        }
 
 
         /**
@@ -173,14 +176,18 @@ class PreparacaoActivity : AppCompatActivity() {
     }
 
     companion object {
+        private const val EXTRA_PULAR_SPLASH = "extra_pular_splash"
+
         /**
-         * Cria o Intent para abrir o fluxo de preparação (por exemplo, "Nova partida").
+         * Cria o Intent para abrir o fluxo de preparação.
          *
          * @param contexto contexto de origem.
+         * @param pularSplash `true` para abrir direto no Início (por exemplo, ao voltar de uma partida).
          * @return Intent pronto para `startActivity`.
          */
-        fun criarIntent(contexto: Context): Intent =
+        fun criarIntent(contexto: Context, pularSplash: Boolean = false): Intent =
             Intent(contexto, PreparacaoActivity::class.java)
+                .putExtra(EXTRA_PULAR_SPLASH, pularSplash)
     }
 
     /** script para inserir as palavras no firestore */
