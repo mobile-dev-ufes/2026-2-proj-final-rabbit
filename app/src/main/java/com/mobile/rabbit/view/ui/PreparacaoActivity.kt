@@ -71,67 +71,6 @@ class PreparacaoActivity : AppCompatActivity() {
         if (savedInstanceState == null && intent.getBooleanExtra(EXTRA_PULAR_SPLASH, false)) {
             navController.navigate(R.id.action_splash_to_inicio)
         }
-
-
-        /**
-         * esse teste verifica se o repository ta salvando de fato as coisas no room
-         * (ate o momento, as palavras apeans)
-        val idioma = "pt"
-        lifecycleScope.launch {
-            when (val r = PalavraRepository(applicationContext).getPalavras(idioma)) {
-                is Resource.Success -> Log.d("Palavras", "${idioma} = ${r.data.size}")
-                is Resource.Empty -> Log.d("Palavras", "vazio")
-                is Resource.Error -> Log.e("Palavras", "erro", r.cause)
-                is Resource.Loading -> Unit
-            }
-        }
-        */
-
-
-        /**
-         * teste do historico !!
-        Log.d("TesteHistorico", "antes do oncreate")
-        if (BuildConfig.DEBUG) {
-            Log.d("TesteHistorico", "onCreate da PreparacaoActivity rodou")
-            val repo = PartidaRepository(applicationContext)
-            repeat(7) {
-                val id = repo.iniciarPartida(
-                    partida = PartidaModel(dataInicio = System.currentTimeMillis(), idioma = "pt"),
-                    equipes = listOf(
-                        EquipeModel(
-                            partidaId = 0,
-                            numero = 1,
-                            nome = "rayssa's team",
-                            mestre = "ray"
-                        ),
-                        EquipeModel(partidaId = 0, numero = 2, nome = "abaporu da sorte", mestre = "pe grande"),
-                    ),
-                    cartas = List(25) { i ->
-                        CartaModel(
-                            partidaId = 0,
-                            posicao = i,
-                            palavra = "palavra$i",
-                            cor = if (i == 0) CorCarta.ASSASSINO else CorCarta.NEUTRA,
-                            revelada = i == 0,
-                        )
-                    },
-                )
-                repo.registrarRodada(
-                    RodadaModel(
-                        partidaId = id,
-                        equipe = 0,
-                        numero = 1,
-                        dica = "teste",
-                        palpitesPermitidos = 3,
-                        acertos = 2
-                    )
-                )
-                repo.registrarRodada(RodadaModel(partidaId = id, equipe = 1, numero = 2, dica = "teste", palpitesPermitidos = 2, acertos = 1))
-                repo.finalizarPartida(id, equipeVencedora = 1)
-                Log.d("TesteHistorico", "finalizadas = ${repo.getFinalizada()}")
-            }
-        }
-        */
     }
 
     /**

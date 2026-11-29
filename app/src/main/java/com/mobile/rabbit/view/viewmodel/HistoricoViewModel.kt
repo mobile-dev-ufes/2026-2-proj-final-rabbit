@@ -83,12 +83,8 @@ class HistoricoViewModel(application: Application) : AndroidViewModel(applicatio
             nomeLaranja = equipes.getOrNull(0)?.nome.orEmpty(),
             nomeVerde = equipes.getOrNull(1)?.nome.orEmpty(),
             rodadas = rodadas.size,
-            acertosLaranja = rodadas.sumOf { r ->
-                if (r.equipe == 1) r.acertos else r.acertosAdversario
-            },
-            acertosVerde = rodadas.sumOf { r ->
-                if (r.equipe == 2) r.acertos else r.acertosAdversario
-            },
+            acertosLaranja = cartas.count { it.cor == CorCarta.EQUIPE_1 && it.revelada },
+            acertosVerde = cartas.count { it.cor == CorCarta.EQUIPE_2 && it.revelada },
             assassinoRevelado = cartas.any { it.revelada && it.cor == CorCarta.ASSASSINO },
         )
     }

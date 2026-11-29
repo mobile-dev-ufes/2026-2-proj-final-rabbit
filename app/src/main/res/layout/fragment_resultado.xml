@@ -103,7 +103,8 @@
                         android:layout_height="wrap_content"
                         android:text="@string/result_score_orange_label"
                         android:textColor="@color/rabbit_orange"
-                        android:textSize="11sp" />
+                        android:textSize="11sp"
+                        android:textStyle="bold"/>
 
                     <TextView
                         android:id="@+id/scoreOrange"
@@ -138,7 +139,8 @@
                         android:layout_height="wrap_content"
                         android:text="@string/result_score_green_label"
                         android:textColor="@color/rabbit_green"
-                        android:textSize="11sp" />
+                        android:textSize="11sp"
+                        android:textStyle="bold"/>
 
                     <TextView
                         android:id="@+id/scoreGreen"

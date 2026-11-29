@@ -10,6 +10,8 @@ import com.mobile.rabbit.databinding.FragmentComoJogarBinding
 import com.mobile.rabbit.view.ui.PartidaActivity
 import com.mobile.rabbit.view.ui.configurarCabecalho
 
+import com.mobile.rabbit.view.ui.setOnSingleClickListener
+
 /**
  * Tela com as regras do jogo. O botão final abre a [PartidaActivity], que começa na criação de equipes.
  */
@@ -38,7 +40,7 @@ class ComoJogarFragment : Fragment() {
 
         configurarCabecalho(binding.cabecalho, R.string.how_title, comMenu = true)
 
-        binding.start.setOnClickListener {
+        binding.start.setOnSingleClickListener {
             startActivity(PartidaActivity.criarIntent(requireContext()))
         }
     }

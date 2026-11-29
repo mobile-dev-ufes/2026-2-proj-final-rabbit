@@ -1,20 +1,42 @@
 package com.mobile.rabbit.view.ui
 
-import android.graphics.Color
-import androidx.activity.OnBackPressedCallback
-import androidx.annotation.IdRes
-import androidx.fragment.app.Fragment
-import androidx.navigation.fragment.findNavController
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
-import com.mobile.rabbit.databinding.DialogConfirmarSaidaBinding
-import androidx.core.graphics.drawable.toDrawable
 import android.app.Dialog
 import android.content.res.ColorStateList
+import android.graphics.Color
+import android.graphics.drawable.ColorDrawable
+import android.view.View
+import androidx.activity.OnBackPressedCallback
+import androidx.annotation.IdRes
 import androidx.annotation.StringRes
+import androidx.core.graphics.drawable.toDrawable
+import androidx.fragment.app.Fragment
+import androidx.lifecycle.DefaultLifecycleObserver
+import androidx.lifecycle.LifecycleOwner
+import androidx.navigation.fragment.findNavController
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.mobile.rabbit.data.model.CartaModel
 import com.mobile.rabbit.databinding.DialogCartaAmpliadaBinding
+import com.mobile.rabbit.databinding.DialogConfirmarSaidaBinding
 import com.mobile.rabbit.utils.corDeFundoDaCarta
 import com.mobile.rabbit.utils.corDoTextoDaCarta
+
+private var ultimoVoltarTimestamp = 0L
+private var ultimoCliqueGlobalTimestamp = 0L
+
+/**
+ * Registra um clique único na view, ignorando toques duplos muito rápidos.
+ *
+ * @param acao função de callback executada ao clicar na view.
+ */
+fun View.setOnSingleClickListener(acao: (View) -> Unit) {
+    setOnClickListener { v ->
+        val agora = System.currentTimeMillis()
+        if (agora - ultimoCliqueGlobalTimestamp > 600L) {
+            ultimoCliqueGlobalTimestamp = agora
+            acao(v)
+        }
+    }
+}
 
 /**
  * Executa uma ação de navegação do grafo apenas se ela existir a partir do destino atual.
@@ -32,9 +54,13 @@ fun Fragment.navegar(@IdRes acao: Int) {
 }
 
 /**
- * Volta uma tela no grafo de navegação; se não houver para onde voltar, fecha a Activity.
+ * Volta uma tela no grafo de navegação; previne o fechamento acidental da Activity em toques duplos rápidos.
  */
 fun Fragment.voltar() {
+    val agora = System.currentTimeMillis()
+    if (agora - ultimoVoltarTimestamp < 500L) return
+    ultimoVoltarTimestamp = agora
+
     if (!findNavController().navigateUp()) {
         requireActivity().finish()
     }
@@ -42,6 +68,8 @@ fun Fragment.voltar() {
 
 /**
  * Exibe um diálogo personalizado confirmando se o jogador deseja abandonar a partida atual.
+ *
+ * O diálogo é vinculado ao ciclo de vida da View do Fragment para evitar vazamento de janela (WindowLeaked).
  */
 fun Fragment.exibirDialogoConfirmacaoSaida() {
     val binding = DialogConfirmarSaidaBinding.inflate(layoutInflater)
@@ -60,6 +88,15 @@ fun Fragment.exibirDialogoConfirmacaoSaida() {
     binding.btnCancelar.setOnClickListener {
         dialog.dismiss()
     }
+
+    // Fecha o diálogo ao destruir a view do Fragment para prevenir WindowLeaked na rotação de tela
+    viewLifecycleOwner.lifecycle.addObserver(object : DefaultLifecycleObserver {
+        override fun onDestroy(owner: LifecycleOwner) {
+            if (dialog.isShowing) {
+                dialog.dismiss()
+            }
+        }
+    })
 
     dialog.show()
 }
