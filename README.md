@@ -45,7 +45,7 @@ Grupos de ao menos quatro pessoas (dois mestres e dois times), de amigos a famí
 
 <!-- 📸 CAPTURA 02 (funcionalidades): grade 2x2 com Gabarito, Carta ampliada, Resultado com gráfico e Histórico. -->
 <p align="center">
-  <img src="capturas/02-funcionalidades.png" alt="Gabarito, carta ampliada, resultado com gráfico e histórico" width="720">
+  <img src="capturas/02-funcionalidades.png" alt="Gabarito, carta ampliada, resultado com gráfico e histórico" width="300">
 </p>
 
 ## Como usar
@@ -69,7 +69,7 @@ Para jogar, use **um aparelho** que passa entre os jogadores, com pelo menos qua
 Na tela inicial, toque para criar uma partida.
 
 <p align="center">
-    <img src="capturas/03-inicio.png" alt="Widget na tela inicial" width="220">
+    <img src="capturas/03-inicio.png" alt="Widget na tela inicial" width="130">
 </p>
 
 **2. Criar as equipes**
@@ -77,31 +77,35 @@ Na tela inicial, toque para criar uma partida.
 Informe o nome de cada equipe e do seu mestre, escolha uma senha dos mestres e o idioma das palavras. Toque em **Sortear palavras e começar**.
 
 <p align="center">
-    <img src="capturas/04-criar-equipes.png" alt="Widget na tela inicial" width="220">
+    <img src="capturas/04-criar-equipes.png" alt="Widget na tela inicial" width="130">
 </p>
 
 **3. Dica do mestre**
 
 A equipe que começa é sorteada. O mestre da equipe da vez escreve uma dica e escolhe de 1 a 9 palpites. Se quiser, ele consulta o **gabarito**, digitando a senha. Depois toca em **Passar para a equipe**.
 
-<table>
-  <tr>
-    <td><img src="capturas/05-dica.png" alt="Dica do mestre" width="220"></td>
-    <td><img src="capturas/06-senha.png" alt="Senha do gabarito" width="220"></td>
-    <td><img src="capturas/07-gabarito.png" alt="Gabarito dos mestres" width="220"></td>
-  </tr>
-</table>
+<p align="center">
+    <table>
+    <tr>
+        <td><img src="capturas/05-dica.png" alt="Dica do mestre" width="130"></td>
+        <td><img src="capturas/06-senha.png" alt="Senha do gabarito" width="130"></td>
+        <td><img src="capturas/07-gabarito.png" alt="Gabarito dos mestres" width="130"></td>
+    </tr>
+    </table>
+</p>
 
 **4. Adivinhar**
 
 A equipe toca nas cartas do tabuleiro. Cada carta revelada aparece ampliada na cor do seu papel: laranja ou verde para as equipes, bege para neutra e preta para o assassino. Toque em qualquer lugar para fechar.
 
-<table>
-  <tr>
-    <td><img src="capturas/08-tabuleiro.png" alt="Tabuleiro" width="220"></td>
-    <td><img src="capturas/09-carta-ampliada.png" alt="Carta ampliada" width="220"></td>
-  </tr>
-</table>
+<p align="center">
+    <table>
+    <tr>
+        <td><img src="capturas/08-tabuleiro.png" alt="Tabuleiro" width="130"></td>
+        <td><img src="capturas/09-carta-ampliada.png" alt="Carta ampliada" width="130"></td>
+    </tr>
+    </table>
+</p>
 
 **5. Passar a vez**
 
@@ -111,38 +115,42 @@ A vez passa sozinha quando a equipe revela uma carta neutra ou do adversário ou
 
 A partida termina quando uma equipe encontra todas as suas palavras ou quando alguém acha a toca, ou seja, revela o assassino. A tela de resultado mostra a equipe vencedora, as cartas encontradas por cada uma e o gráfico de acertos por rodada. De lá é possível abrir o histórico, começar uma nova partida e **exportar o PDF** com o resumo do tabuleiro, que pode ser compartilhado.
 
+<p align="center">
 <table>
   <tr>
-    <td><img src="capturas/10-resultado.jpeg" alt="Resultado da partida" width="220"></td>
-    <td><img src="capturas/11-pdf.png" alt="PDF exportado" width="220"></td>
+    <td><img src="capturas/10-resultado.jpeg" alt="Resultado da partida" width="130"></td>
+    <td><img src="capturas/11-pdf.png" alt="PDF exportado" width="130"></td>
   </tr>
 </table>
+</p>
 
 **7. Histórico**
 
 As partidas finalizadas ficam salvas. Busque pelo nome das equipes ou filtre pela equipe vencedora.
 
 <p align="center">
-    <img src="capturas/12-historico.png" alt="Widget na tela inicial" width="220">
+    <img src="capturas/12-historico.png" alt="Widget na tela inicial" width="130">
 </p>
 
 **8. Tema e idioma**
 
 Em Configurações, alterne entre o tema claro e o escuro e entre português e inglês.
 
+<p align="center">
 <table>
   <tr>
-    <td><img src="capturas/13-config-claro.png" alt="Configurações no tema claro" width="220"></td>
-    <td><img src="capturas/14-config-escuro.png" alt="Configurações no tema escuro" width="220"></td>
+    <td><img src="capturas/13-config-claro.png" alt="Configurações no tema claro" width="130"></td>
+    <td><img src="capturas/14-config-escuro.png" alt="Configurações no tema escuro" width="130"></td>
   </tr>
 </table>
+</p>
 
 **9. Widget**
 
 Adicione o widget do RABBIT à tela inicial para iniciar uma nova partida.
 
 <p align="center">
-    <img src="capturas/15-widget.png" alt="Widget na tela inicial" width="220">
+    <img src="capturas/15-widget.png" alt="Widget na tela inicial" width="130">
 </p>
 
 
