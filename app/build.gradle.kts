@@ -58,8 +58,8 @@ dependencies {
     implementation("androidx.fragment:fragment-ktx:1.5.4")
 
     // navigation
-    implementation("androidx.navigation:navigation-fragment-ktx:2.5.3")
-    implementation("androidx.navigation:navigation-ui-ktx:2.5.3")
+    implementation(libs.androidx.navigation.fragment.ktx)
+    implementation(libs.androidx.navigation.ui.ktx)
 
     // Retrofit & OkHttp & Gson
     implementation("com.squareup.retrofit2:retrofit:2.9.0")
