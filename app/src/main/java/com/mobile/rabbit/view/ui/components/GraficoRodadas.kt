@@ -9,20 +9,35 @@ import com.github.mikephil.charting.data.BarEntry
 import com.github.mikephil.charting.formatter.IndexAxisValueFormatter
 import com.github.mikephil.charting.formatter.ValueFormatter
 import com.mobile.rabbit.R
+import com.mobile.rabbit.data.model.AcertosDaRodada
 import com.mobile.rabbit.data.model.RodadaModel
+import com.mobile.rabbit.data.model.paraAcertosDaRodada
 
 private const val BAR_WIDTH = 0.4f
 private const val BAR_SPACE = 0.05f
 private const val GROUP_SPACE = 0.1f // (0.4 + 0.05) * 2 + 0.1 = 1.0, como o grupo exige
 
 /**
- * Preenche o gráfico com os acertos de cada equipe em cada rodada.
- * Cada rodada vira um grupo de duas barras (laranja e verde). Como cada rodada
- * é jogada por uma equipe só, a barra da outra equipe fica em zero.
- * Convenção de [RodadaModel.equipe]: 1 = laranja, 2 = verde.
+ * Preenche o gráfico com as rodadas da partida.
+ *
+ * Atalho para [setAcertos] que converte as rodadas do banco em acertos por equipe.
+ *
  * @param rodadas rodadas da partida (ex.: de `PartidaRepository.observarRodadas`).
  */
-fun BarChart.setRodadas(rodadas: List<RodadaModel>) {
+fun BarChart.setRodadas(rodadas: List<RodadaModel>) = setAcertos(rodadas.paraAcertosDaRodada())
+
+/**
+ * Preenche o gráfico com as cartas encontradas por cada equipe em cada rodada.
+ *
+ * Cada rodada vira um grupo de duas barras (laranja e verde): a da equipe da vez mostra os
+ * acertos dela e a da outra equipe, as cartas dela reveladas por engano.
+ *
+ * A tela de resultado e o PDF chamam esta mesma função, então os dois gráficos são iguais.
+ * As cores vêm do contexto do gráfico, que pode ser forçado para o tema claro (como no PDF).
+ *
+ * @param rodadas acertos de cada equipe, em ordem de rodada.
+ */
+fun BarChart.setAcertos(rodadas: List<AcertosDaRodada>) {
     val corLaranja = ContextCompat.getColor(context, R.color.rabbit_orange)
     val corVerde = ContextCompat.getColor(context, R.color.rabbit_green)
     val corTexto = ContextCompat.getColor(context, R.color.on_background)
@@ -35,16 +50,8 @@ fun BarChart.setRodadas(rodadas: List<RodadaModel>) {
         return
     }
 
-    val ordenadas = rodadas.sortedBy { it.numero }
-    val laranja = ArrayList<BarEntry>()
-    val verde = ArrayList<BarEntry>()
-    ordenadas.forEachIndexed { i, r ->
-        val ehLaranja = r.equipe == 1
-        val acertosLaranja = if (ehLaranja) r.acertos else r.acertosAdversario
-        val acertosVerde = if (!ehLaranja) r.acertos else r.acertosAdversario
-        laranja.add(BarEntry(i.toFloat(), acertosLaranja.toFloat()))
-        verde.add(BarEntry(i.toFloat(), acertosVerde.toFloat()))
-    }
+    val laranja = rodadas.mapIndexed { i, r -> BarEntry(i.toFloat(), r.laranja.toFloat()) }
+    val verde = rodadas.mapIndexed { i, r -> BarEntry(i.toFloat(), r.verde.toFloat()) }
 
     val inteiros = object : ValueFormatter() {
         override fun getFormattedValue(value: Float): String =
@@ -64,7 +71,7 @@ fun BarChart.setRodadas(rodadas: List<RodadaModel>) {
         serie(verde, R.string.team_green, corVerde)
     ).apply { barWidth = BAR_WIDTH }
 
-    val rotulos = ordenadas.map { context.getString(R.string.result_round_short, it.numero) }
+    val rotulos = rodadas.map { context.getString(R.string.result_round_short, it.numero) }
     xAxis.apply {
         position = XAxis.XAxisPosition.BOTTOM
         valueFormatter = IndexAxisValueFormatter(rotulos)
@@ -72,8 +79,8 @@ fun BarChart.setRodadas(rodadas: List<RodadaModel>) {
         setCenterAxisLabels(true)
         setDrawGridLines(false)
         axisMinimum = 0f
-        axisMaximum = ordenadas.size.toFloat()
-        setLabelCount(ordenadas.size, false)
+        axisMaximum = rodadas.size.toFloat()
+        setLabelCount(rodadas.size, false)
         textColor = corTexto
     }
 
