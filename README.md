@@ -13,7 +13,6 @@
 ## Descrição do projeto
 O **RABBIT** é um aplicativo Android nativo, desenvolvido em Kotlin como projeto final da disciplina de **Desenvolvimento Mobile (2026/2)** da **Universidade Federal do Espírito Santo (UFES)**. Inspirado no clássico jogo de tabuleiro *Codenames*, o app digitaliza partidas presenciais de dedução e mantém o funcionamento natural do jogo: duas equipes, cada uma com um mestre das dicas, disputam para encontrar primeiro todas as suas palavras, sem esbarrar na carta do assassino, ou melhor, da toca ;)
 
-<!-- 📸 CAPTURA 01 (visão geral): imagem lado a lado com 3 telas do jogo (Dicas, Tabuleiro e Resultado). -->
 <p align="center">
   <img src="capturas/01-visao-geral.png" alt="Telas de Dicas, Tabuleiro e Resultado do RABBIT" width="720">
 </p>
@@ -46,7 +45,7 @@ Grupos de ao menos quatro pessoas (dois mestres e dois times), de amigos a famí
 
 <!-- 📸 CAPTURA 02 (funcionalidades): grade 2x2 com Gabarito, Carta ampliada, Resultado com gráfico e Histórico. -->
 <p align="center">
-  <img src="capturas/02-funcionalidades.png" alt="Gabarito, carta ampliada, resultado com gráfico e histórico" width="720">
+  <img src="capturas/02-funcionalidades.png" alt="Gabarito, carta ampliada, resultado com gráfico e histórico" width="300">
 </p>
 
 ## Como usar
@@ -69,40 +68,44 @@ Para jogar, use **um aparelho** que passa entre os jogadores, com pelo menos qua
 
 Na tela inicial, toque para criar uma partida.
 
-<!-- 📸 CAPTURA 03: tela Início (PT-BR, tema claro). -->
-![Tela inicial](capturas/03-inicio.png)
+<p align="center">
+    <img src="capturas/03-inicio.png" alt="Widget na tela inicial" width="130">
+</p>
 
 **2. Criar as equipes**
 
 Informe o nome de cada equipe e do seu mestre, escolha uma senha dos mestres e o idioma das palavras. Toque em **Sortear palavras e começar**.
 
-<!-- 📸 CAPTURA 04: tela Criar equipes preenchida. Opcional: uma segunda captura com erros de validação. -->
-![Criar equipes](capturas/04-criar-equipes.png)
+<p align="center">
+    <img src="capturas/04-criar-equipes.png" alt="Widget na tela inicial" width="130">
+</p>
 
 **3. Dica do mestre**
 
 A equipe que começa é sorteada. O mestre da equipe da vez escreve uma dica e escolhe de 1 a 9 palpites. Se quiser, ele consulta o **gabarito**, digitando a senha. Depois toca em **Passar para a equipe**.
 
-<table>
-  <tr>
-    <!-- 📸 CAPTURAS 05, 06 e 07: Dica do mestre (laranja), tela da senha e Gabarito aberto. -->
-    <td><img src="capturas/05-dica.png" alt="Dica do mestre" width="220"></td>
-    <td><img src="capturas/06-senha.png" alt="Senha do gabarito" width="220"></td>
-    <td><img src="capturas/07-gabarito.png" alt="Gabarito dos mestres" width="220"></td>
-  </tr>
-</table>
+<div align="center">
+    <table>
+    <tr>
+        <td><img src="capturas/05-dica.png" alt="Dica do mestre" width="130"></td>
+        <td><img src="capturas/06-senha.png" alt="Senha do gabarito" width="130"></td>
+        <td><img src="capturas/07-gabarito.png" alt="Gabarito dos mestres" width="130"></td>
+    </tr>
+    </table>
+</div>
 
 **4. Adivinhar**
 
 A equipe toca nas cartas do tabuleiro. Cada carta revelada aparece ampliada na cor do seu papel: laranja ou verde para as equipes, bege para neutra e preta para o assassino. Toque em qualquer lugar para fechar.
 
-<table>
-  <tr>
-    <!-- 📸 CAPTURAS 08 e 09: tabuleiro em andamento e uma carta ampliada. -->
-    <td><img src="capturas/08-tabuleiro.png" alt="Tabuleiro" width="220"></td>
-    <td><img src="capturas/09-carta-ampliada.png" alt="Carta ampliada" width="220"></td>
-  </tr>
-</table>
+<div align="center">
+    <table>
+    <tr>
+        <td><img src="capturas/08-tabuleiro.png" alt="Tabuleiro" width="130"></td>
+        <td><img src="capturas/09-carta-ampliada.png" alt="Carta ampliada" width="130"></td>
+    </tr>
+    </table>
+</div>
 
 **5. Passar a vez**
 
@@ -112,73 +115,79 @@ A vez passa sozinha quando a equipe revela uma carta neutra ou do adversário ou
 
 A partida termina quando uma equipe encontra todas as suas palavras ou quando alguém acha a toca, ou seja, revela o assassino. A tela de resultado mostra a equipe vencedora, as cartas encontradas por cada uma e o gráfico de acertos por rodada. De lá é possível abrir o histórico, começar uma nova partida e **exportar o PDF** com o resumo do tabuleiro, que pode ser compartilhado.
 
+<div align="center">
 <table>
   <tr>
-    <!-- 📸 CAPTURAS 10 e 11: tela Resultado (de preferência com gráfico de pelo menos 3 rodadas) e a primeira página do PDF exportado. -->
-    <td><img src="capturas/10-resultado.png" alt="Resultado da partida" width="220"></td>
-    <td><img src="capturas/11-pdf.png" alt="PDF exportado" width="220"></td>
+    <td><img src="capturas/10-resultado.jpeg" alt="Resultado da partida" width="130"></td>
+    <td><img src="capturas/11-pdf.png" alt="PDF exportado" width="130"></td>
   </tr>
 </table>
+</div>
 
 **7. Histórico**
 
 As partidas finalizadas ficam salvas. Busque pelo nome das equipes ou filtre pela equipe vencedora.
 
-<!-- 📸 CAPTURA 12: Histórico com a busca ou o filtro em uso. -->
-![Histórico de partidas](capturas/12-historico.png)
+<p align="center">
+    <img src="capturas/12-historico.png" alt="Widget na tela inicial" width="130">
+</p>
 
 **8. Tema e idioma**
 
 Em Configurações, alterne entre o tema claro e o escuro e entre português e inglês.
 
+<div align="center">
 <table>
   <tr>
-    <!-- 📸 CAPTURAS 13 e 14: Configurações no tema claro e no escuro (a mesma tela, um idioma em cada). -->
-    <td><img src="capturas/13-config-claro.png" alt="Configurações no tema claro" width="220"></td>
-    <td><img src="capturas/14-config-escuro.png" alt="Configurações no tema escuro" width="220"></td>
+    <td><img src="capturas/13-config-claro.png" alt="Configurações no tema claro" width="130"></td>
+    <td><img src="capturas/14-config-escuro.png" alt="Configurações no tema escuro" width="130"></td>
   </tr>
 </table>
+</div>
 
 **9. Widget**
 
 Adicione o widget do RABBIT à tela inicial para iniciar uma nova partida.
 
-<!-- 📸 CAPTURA 15: o widget na tela inicial do aparelho. -->
-<img src="capturas/15-widget.png" alt="Widget na tela inicial" width="220">
+<p align="center">
+    <img src="capturas/15-widget.png" alt="Widget na tela inicial" width="130">
+</p>
 
 
 ## Mapa de Implementação
-As tabela abaixo mapeiam cada requisito do **Núcleo Obrigatório** e os itens selecionados do **Cardápio de Funcionalidades**.
+As tabelas abaixo mapeiam cada requisito do **Núcleo Obrigatório** e os itens selecionados do **Cardápio de Funcionalidades**.
 
-> **Nota:** Gere os permalinks no GitHub (atalho `Y` na página do arquivo) somente após o congelamento do código no último commit de entrega.
+> **Nota:** os permalinks foram gerados no GitHub (atalho `Y` na página do arquivo) a partir do commit final de entrega.
+
+> **Sobre os caminhos:** os pacotes `view`, `data`, `utils`, `export` e `widget` ficam em `app/src/main/java/com/mobile/rabbit/`. Os que começam com `res` ficam em `app/src/main/`.
 
 ### 1. Núcleo Obrigatório
-> OBS.: Para reduzir a poluiçào visual gerada pelo tamanho excessivo dos pacotes, eles foram encurtados. Os pacotes pacotes que começam com `res`, eles podem ser encontrados em `app/src/main`. Quanto aos demais (`view`, `data`, `utils`), eles podem ser encontrados em  `app/src/java/com/mobile/rabbit`.
 
-| Id | Categoria | Funcionalidade | Arquivo | Permalink |
+| Id | Categoria | Requisito | Arquivo | Permalink |
 | :--- | :--- | :--- | :--- | :--- |
-| 1 | Estrutura e navegação | Ao menos duas activitys com fluxos distintos | `view/ui/PreparacaoActivity.kt`<br>`view/ui/PartidaActivity.kt` | --- |
-| 2 | Estrutura e navegação | Ao menos seis telas diferentes | `view/ui/fragments/InicioFragment.kt`<br>`view/ui/fragments/CriarEquipesFragment.kt`<br>`view/ui/fragments/DicasFragment.kt`<br>`view/ui/fragments/JogoFragment.kt`<br>`view/ui/fragments/GabaritoFragment.kt`<br>`view/ui/fragments/ResultadoFragment.kt`<br>`view/ui/fragments/HistoricoFragment.kt`<br>`view/ui/fragments/ConfigFragment.kt` | --- |
-| 3 | Estrutura e navegação | Utilizar fragments, Navigation e Grafo de Navegação | `res/navigation/nav_preparacao.xml`<br>`res/navigation/nav_partida.xml`<br>`view/ui/PreparacaoActivity.kt` | --- |
-| 4 | Estrutura e navegação | Passagem de dados entre telas (bundle, safe args, view model) | `view/ui/NavegacaoExt.kt`<br>`view/viewModel/JogoViewModel.kt` | --- |
-| 5 | Estrutura e navegação | Ao menos uma recyclerView | `view/ui/fragments/HistoricoFragment.kt`<br>`view/adapter/HistoricoAdapter.kt` | --- |
-| 6 | Arquitetura | Utilizar MVVM, com ViewModel e LiveData | `view/viewModel/JogoViewModel.kt`<br>`view/viewModel/HistoricoViewModel.kt` | --- |
-| 7 | Arquitetura | Padrão Repository | `data/repository/PalavraRepository.kt`<br>`data/repository/PartidaRepository.kt` | --- |
-| 8 | Arquitetura | Singleton | `data/local/database/AppDatabase.kt`<br>`data/repository/client/ClientRabbitFirestore.kt` | --- |
-| 9 | Dados | Usar Room e fonte externa (Firebase) | `data/local/database/AppDatabase.kt`<br>`data/remote/PalavrasRemoteSource.kt`<br>`data/repository/service/PalavraService.kt` | --- |
-| 10 | Interface e experiência | Tratar estados da interface (carregando, erro (e.g. no connection), lista vazia) | `utils/Resource.kt`<br>`data/repository/PalavraRepository.kt` | --- |
-| 11 | Interface e experiência | Validar entradas com formulários com mensagens de erros | `view/ui/fragments/CriarEquipesFragment.kt`<br>`view/ui/fragments/DicasFragment.kt` | --- |
-| 12 | Outros | Usar strings.xml e colors.xml | `res/values/strings.xml`<br>`res/values/colors.xml` | --- |
-| 13 | Outros | Seguir padrões de nomeclatura do kotlin | `data/repository/PartidaRepository.kt`<br>`view/viewModel/JogoViewModel.kt` | --- |
-| 14 | Outros | Usar duas línguas | `res/values/strings.xml`<br>`res/values-en/strings.xml` | --- |
+| 1 | Estrutura e navegação | Ao menos duas Activities com fluxos distintos | `view/ui/PreparacaoActivity.kt`<br>`view/ui/PartidaActivity.kt` | [PreparacaoActivity](https://github.com/mobile-dev-ufes/2026-2-proj-final-rabbit/blob/b111ef3d697b12e479c4f631742dbae147c4dde8/app/src/main/java/com/mobile/rabbit/view/ui/PreparacaoActivity.kt)<br>[PartidaActivity](https://github.com/mobile-dev-ufes/2026-2-proj-final-rabbit/blob/b111ef3d697b12e479c4f631742dbae147c4dde8/app/src/main/java/com/mobile/rabbit/view/ui/PartidaActivity.kt) |
+| 2 | Estrutura e navegação | Ao menos seis telas diferentes | `view/ui/SplashFragment.kt`<br>`view/ui/fragments/InicioFragment.kt`<br>`view/ui/fragments/ConfigFragment.kt`<br>`view/ui/fragments/ComoJogarFragment.kt`<br>`view/ui/fragments/HistoricoFragment.kt`<br>`view/ui/fragments/CriarEquipesFragment.kt`<br>`view/ui/fragments/DicasFragment.kt`<br>`view/ui/fragments/JogoFragment.kt`<br>`view/ui/fragments/GabaritoSenhaFragment.kt`<br>`view/ui/fragments/GabaritoFragment.kt`<br>`view/ui/fragments/ResultadoFragment.kt` | [SplashFragment](https://github.com/mobile-dev-ufes/2026-2-proj-final-rabbit/blob/b111ef3d697b12e479c4f631742dbae147c4dde8/app/src/main/java/com/mobile/rabbit/view/ui/SplashFragment.kt)<br>[InicioFragment](https://github.com/mobile-dev-ufes/2026-2-proj-final-rabbit/blob/b111ef3d697b12e479c4f631742dbae147c4dde8/app/src/main/java/com/mobile/rabbit/view/ui/fragments/InicioFragment.kt)<br>[ConfigFragment](https://github.com/mobile-dev-ufes/2026-2-proj-final-rabbit/blob/b111ef3d697b12e479c4f631742dbae147c4dde8/app/src/main/java/com/mobile/rabbit/view/ui/fragments/ConfigFragment.kt)<br>[ComoJogarFragment](https://github.com/mobile-dev-ufes/2026-2-proj-final-rabbit/blob/b111ef3d697b12e479c4f631742dbae147c4dde8/app/src/main/java/com/mobile/rabbit/view/ui/fragments/ComoJogarFragment.kt)<br>[HistoricoFragment](https://github.com/mobile-dev-ufes/2026-2-proj-final-rabbit/blob/b111ef3d697b12e479c4f631742dbae147c4dde8/app/src/main/java/com/mobile/rabbit/view/ui/fragments/HistoricoFragment.kt)<br>[CriarEquipesFragment](https://github.com/mobile-dev-ufes/2026-2-proj-final-rabbit/blob/b111ef3d697b12e479c4f631742dbae147c4dde8/app/src/main/java/com/mobile/rabbit/view/ui/fragments/CriarEquipesFragment.kt)<br>[DicasFragment](https://github.com/mobile-dev-ufes/2026-2-proj-final-rabbit/blob/b111ef3d697b12e479c4f631742dbae147c4dde8/app/src/main/java/com/mobile/rabbit/view/ui/fragments/DicasFragment.kt)<br>[JogoFragment](https://github.com/mobile-dev-ufes/2026-2-proj-final-rabbit/blob/b111ef3d697b12e479c4f631742dbae147c4dde8/app/src/main/java/com/mobile/rabbit/view/ui/fragments/JogoFragment.kt)<br>[GabaritoSenhaFragment](https://github.com/mobile-dev-ufes/2026-2-proj-final-rabbit/blob/b111ef3d697b12e479c4f631742dbae147c4dde8/app/src/main/java/com/mobile/rabbit/view/ui/fragments/GabaritoSenhaFragment.kt)<br>[GabaritoFragment](https://github.com/mobile-dev-ufes/2026-2-proj-final-rabbit/blob/b111ef3d697b12e479c4f631742dbae147c4dde8/app/src/main/java/com/mobile/rabbit/view/ui/fragments/GabaritoFragment.kt)<br>[ResultadoFragment](https://github.com/mobile-dev-ufes/2026-2-proj-final-rabbit/blob/b111ef3d697b12e479c4f631742dbae147c4dde8/app/src/main/java/com/mobile/rabbit/view/ui/fragments/ResultadoFragment.kt) |
+| 3 | Estrutura e navegação | Fragments, Navigation e um grafo por fluxo | `res/navigation/nav_preparacao.xml`<br>`res/navigation/nav_partida.xml`<br>`view/ui/NavegacaoExt.kt` | [nav_preparacao](https://github.com/mobile-dev-ufes/2026-2-proj-final-rabbit/blob/b111ef3d697b12e479c4f631742dbae147c4dde8/app/src/main/res/navigation/nav_preparacao.xml)<br>[nav_partida](https://github.com/mobile-dev-ufes/2026-2-proj-final-rabbit/blob/b111ef3d697b12e479c4f631742dbae147c4dde8/app/src/main/res/navigation/nav_partida.xml)<br>[NavegacaoExt](https://github.com/mobile-dev-ufes/2026-2-proj-final-rabbit/blob/b111ef3d697b12e479c4f631742dbae147c4dde8/app/src/main/java/com/mobile/rabbit/view/ui/NavegacaoExt.kt) |
+| 4 | Estrutura e navegação | Passagem de dados entre telas (ViewModel compartilhado e extras de Intent) | `view/viewmodel/JogoViewModel.kt`<br>`view/ui/PartidaActivity.kt`<br>`view/ui/PreparacaoActivity.kt` | [JogoViewModel](https://github.com/mobile-dev-ufes/2026-2-proj-final-rabbit/blob/b111ef3d697b12e479c4f631742dbae147c4dde8/app/src/main/java/com/mobile/rabbit/view/viewmodel/JogoViewModel.kt)<br>[PartidaActivity](https://github.com/mobile-dev-ufes/2026-2-proj-final-rabbit/blob/b111ef3d697b12e479c4f631742dbae147c4dde8/app/src/main/java/com/mobile/rabbit/view/ui/PartidaActivity.kt)<br>[PreparacaoActivity](https://github.com/mobile-dev-ufes/2026-2-proj-final-rabbit/blob/b111ef3d697b12e479c4f631742dbae147c4dde8/app/src/main/java/com/mobile/rabbit/view/ui/PreparacaoActivity.kt) |
+| 5 | Estrutura e navegação | Ao menos uma RecyclerView | `view/ui/fragments/HistoricoFragment.kt`<br>`view/adapter/HistoricoAdapter.kt`<br>`res/layout/item_partida.xml` | [HistoricoFragment](https://github.com/mobile-dev-ufes/2026-2-proj-final-rabbit/blob/b111ef3d697b12e479c4f631742dbae147c4dde8/app/src/main/java/com/mobile/rabbit/view/ui/fragments/HistoricoFragment.kt)<br>[HistoricoAdapter](https://github.com/mobile-dev-ufes/2026-2-proj-final-rabbit/blob/b111ef3d697b12e479c4f631742dbae147c4dde8/app/src/main/java/com/mobile/rabbit/view/adapter/HistoricoAdapter.kt)<br>[item_partida](https://github.com/mobile-dev-ufes/2026-2-proj-final-rabbit/blob/b111ef3d697b12e479c4f631742dbae147c4dde8/app/src/main/res/layout/item_partida.xml) |
+| 6 | Arquitetura | MVVM com ViewModel e LiveData | `view/viewmodel/JogoViewModel.kt`<br>`view/viewmodel/HistoricoViewModel.kt` | [JogoViewModel](https://github.com/mobile-dev-ufes/2026-2-proj-final-rabbit/blob/b111ef3d697b12e479c4f631742dbae147c4dde8/app/src/main/java/com/mobile/rabbit/view/viewmodel/JogoViewModel.kt)<br>[HistoricoViewModel](https://github.com/mobile-dev-ufes/2026-2-proj-final-rabbit/blob/b111ef3d697b12e479c4f631742dbae147c4dde8/app/src/main/java/com/mobile/rabbit/view/viewmodel/HistoricoViewModel.kt) |
+| 7 | Arquitetura | Padrão Repository | `data/repository/room/PartidaRepository.kt` | [PartidaRepository](https://github.com/mobile-dev-ufes/2026-2-proj-final-rabbit/blob/b111ef3d697b12e479c4f631742dbae147c4dde8/app/src/main/java/com/mobile/rabbit/data/repository/room/PartidaRepository.kt) |
+| 8 | Arquitetura | Singleton | `data/local/database/AppDatabase.kt` | [AppDatabase](https://github.com/mobile-dev-ufes/2026-2-proj-final-rabbit/blob/b111ef3d697b12e479c4f631742dbae147c4dde8/app/src/main/java/com/mobile/rabbit/data/local/database/AppDatabase.kt) |
+| 9 | Dados | Room e fonte remota (Firebase/Firestore) | `data/local/database/AppDatabase.kt`<br>`data/local/dao/`<br>`data/remote/PalavrasRemoteSource.kt` | [AppDatabase](https://github.com/mobile-dev-ufes/2026-2-proj-final-rabbit/blob/b111ef3d697b12e479c4f631742dbae147c4dde8/app/src/main/java/com/mobile/rabbit/data/local/database/AppDatabase.kt)<br>[dao/](https://github.com/mobile-dev-ufes/2026-2-proj-final-rabbit/tree/b111ef3d697b12e479c4f631742dbae147c4dde8/app/src/main/java/com/mobile/rabbit/data/local/dao)<br>[PalavrasRemoteSource](https://github.com/mobile-dev-ufes/2026-2-proj-final-rabbit/blob/b111ef3d697b12e479c4f631742dbae147c4dde8/app/src/main/java/com/mobile/rabbit/data/remote/PalavrasRemoteSource.kt) |
+| 10 | Interface e experiência | Estados de carregando, erro e lista vazia | `utils/Resource.kt`<br>`view/ui/fragments/HistoricoFragment.kt`<br>`view/ui/fragments/CriarEquipesFragment.kt` | [Resource](https://github.com/mobile-dev-ufes/2026-2-proj-final-rabbit/blob/b111ef3d697b12e479c4f631742dbae147c4dde8/app/src/main/java/com/mobile/rabbit/utils/Resource.kt)<br>[HistoricoFragment](https://github.com/mobile-dev-ufes/2026-2-proj-final-rabbit/blob/b111ef3d697b12e479c4f631742dbae147c4dde8/app/src/main/java/com/mobile/rabbit/view/ui/fragments/HistoricoFragment.kt)<br>[CriarEquipesFragment](https://github.com/mobile-dev-ufes/2026-2-proj-final-rabbit/blob/b111ef3d697b12e479c4f631742dbae147c4dde8/app/src/main/java/com/mobile/rabbit/view/ui/fragments/CriarEquipesFragment.kt) |
+| 11 | Interface e experiência | Validação de entradas com mensagens de erro | `view/ui/fragments/CriarEquipesFragment.kt` (`formularioValido`)<br>`view/ui/fragments/DicasFragment.kt`<br>`view/ui/fragments/GabaritoSenhaFragment.kt` | [CriarEquipesFragment](https://github.com/mobile-dev-ufes/2026-2-proj-final-rabbit/blob/b111ef3d697b12e479c4f631742dbae147c4dde8/app/src/main/java/com/mobile/rabbit/view/ui/fragments/CriarEquipesFragment.kt)<br>[DicasFragment](https://github.com/mobile-dev-ufes/2026-2-proj-final-rabbit/blob/b111ef3d697b12e479c4f631742dbae147c4dde8/app/src/main/java/com/mobile/rabbit/view/ui/fragments/DicasFragment.kt)<br>[GabaritoSenhaFragment](https://github.com/mobile-dev-ufes/2026-2-proj-final-rabbit/blob/b111ef3d697b12e479c4f631742dbae147c4dde8/app/src/main/java/com/mobile/rabbit/view/ui/fragments/GabaritoSenhaFragment.kt) |
+| 12 | Outros | Uso de `strings.xml` e `colors.xml` | `res/values/strings.xml`<br>`res/values/colors.xml`<br>`res/values-night/colors.xml` | [strings.xml](https://github.com/mobile-dev-ufes/2026-2-proj-final-rabbit/blob/b111ef3d697b12e479c4f631742dbae147c4dde8/app/src/main/res/values/strings.xml)<br>[colors.xml](https://github.com/mobile-dev-ufes/2026-2-proj-final-rabbit/blob/b111ef3d697b12e479c4f631742dbae147c4dde8/app/src/main/res/values/colors.xml)<br>[colors.xml (night)](https://github.com/mobile-dev-ufes/2026-2-proj-final-rabbit/blob/b111ef3d697b12e479c4f631742dbae147c4dde8/app/src/main/res/values-night/colors.xml) |
+| 13 | Outros | Padrões de nomenclatura (Kotlin e XML) | `view/viewmodel/JogoViewModel.kt`<br>`data/repository/room/PartidaRepository.kt`<br>`res/layout/fragment_historico.xml` | [JogoViewModel](https://github.com/mobile-dev-ufes/2026-2-proj-final-rabbit/blob/b111ef3d697b12e479c4f631742dbae147c4dde8/app/src/main/java/com/mobile/rabbit/view/viewmodel/JogoViewModel.kt)<br>[PartidaRepository](https://github.com/mobile-dev-ufes/2026-2-proj-final-rabbit/blob/b111ef3d697b12e479c4f631742dbae147c4dde8/app/src/main/java/com/mobile/rabbit/data/repository/room/PartidaRepository.kt)<br>[fragment_historico](https://github.com/mobile-dev-ufes/2026-2-proj-final-rabbit/blob/b111ef3d697b12e479c4f631742dbae147c4dde8/app/src/main/res/layout/fragment_historico.xml) |
+| 14 | Outros | Duas línguas (português e inglês) | `res/values/strings.xml` (pt-BR)<br>`res/values-en/strings.xml` (en)<br>`view/ui/fragments/ConfigFragment.kt` | [strings.xml (pt)](https://github.com/mobile-dev-ufes/2026-2-proj-final-rabbit/blob/b111ef3d697b12e479c4f631742dbae147c4dde8/app/src/main/res/values/strings.xml)<br>[strings.xml (en)](https://github.com/mobile-dev-ufes/2026-2-proj-final-rabbit/blob/b111ef3d697b12e479c4f631742dbae147c4dde8/app/src/main/res/values-en/strings.xml)<br>[ConfigFragment](https://github.com/mobile-dev-ufes/2026-2-proj-final-rabbit/blob/b111ef3d697b12e479c4f631742dbae147c4dde8/app/src/main/java/com/mobile/rabbit/view/ui/fragments/ConfigFragment.kt) |
 
 ### 2. Cardápio de Funcionalidades (Total: 7 pontos)
+
 | Id | Funcionalidade | Arquivo | Permalink | Pontos |
 | :--- | :--- | :--- | :--- | :--- |
-| 1 | Widget na tela inicial| --- | --- | 2 |
-| 2 | Compartilhamento via Intent implícito (share sheet, abrir mapa, discar, etc.) | --- | --- | 1 |
-| 3 | Gráficos com dados do app | --- | --- | 1 |
-| 4 | Exportação de dados (PDF ou CSV) | --- | --- | 1 |
-| 5 | Tema claro e escuro  | --- | --- | 1 |
-| 6 | Busca e filtros em uma RecyclerView | DUVIDA SE MANTEM | DUVIDA SE MANTEM | 1 |
-
+| 1 | Widget na tela inicial | `widget/RabbitWidgetProvider.kt`<br>`res/layout/widget_rabbit.xml`<br>`res/xml/widget_rabbit_info.xml`<br>`AndroidManifest.xml` | [RabbitWidgetProvider](https://github.com/mobile-dev-ufes/2026-2-proj-final-rabbit/blob/b111ef3d697b12e479c4f631742dbae147c4dde8/app/src/main/java/com/mobile/rabbit/widget/RabbitWidgetProvider.kt)<br>[widget_rabbit](https://github.com/mobile-dev-ufes/2026-2-proj-final-rabbit/blob/b111ef3d697b12e479c4f631742dbae147c4dde8/app/src/main/res/layout/widget_rabbit.xml)<br>[widget_rabbit_info](https://github.com/mobile-dev-ufes/2026-2-proj-final-rabbit/blob/b111ef3d697b12e479c4f631742dbae147c4dde8/app/src/main/res/xml/widget_rabbit_info.xml)<br>[AndroidManifest](https://github.com/mobile-dev-ufes/2026-2-proj-final-rabbit/blob/b111ef3d697b12e479c4f631742dbae147c4dde8/app/src/main/AndroidManifest.xml) | 2 |
+| 2 | Compartilhamento via Intent implícito (share sheet) | `view/ui/PdfAcoes.kt` (`compartilharPdf`)<br>`export/ArquivoPdf.kt`<br>`res/xml/file_paths.xml` | [PdfAcoes](https://github.com/mobile-dev-ufes/2026-2-proj-final-rabbit/blob/b111ef3d697b12e479c4f631742dbae147c4dde8/app/src/main/java/com/mobile/rabbit/view/ui/PdfAcoes.kt)<br>[ArquivoPdf](https://github.com/mobile-dev-ufes/2026-2-proj-final-rabbit/blob/b111ef3d697b12e479c4f631742dbae147c4dde8/app/src/main/java/com/mobile/rabbit/export/ArquivoPdf.kt)<br>[file_paths](https://github.com/mobile-dev-ufes/2026-2-proj-final-rabbit/blob/b111ef3d697b12e479c4f631742dbae147c4dde8/app/src/main/res/xml/file_paths.xml) | 1 |
+| 3 | Gráficos com dados do app | `view/ui/components/GraficoRodadas.kt`<br>`view/ui/fragments/ResultadoFragment.kt` | [GraficoRodadas](https://github.com/mobile-dev-ufes/2026-2-proj-final-rabbit/blob/b111ef3d697b12e479c4f631742dbae147c4dde8/app/src/main/java/com/mobile/rabbit/view/ui/components/GraficoRodadas.kt)<br>[ResultadoFragment](https://github.com/mobile-dev-ufes/2026-2-proj-final-rabbit/blob/b111ef3d697b12e479c4f631742dbae147c4dde8/app/src/main/java/com/mobile/rabbit/view/ui/fragments/ResultadoFragment.kt) | 1 |
+| 4 | Exportação de dados (PDF) | `export/PdfExporter.kt`<br>`export/DadosPdf.kt`<br>`view/ui/PdfAcoes.kt` (`gravarPdf`) | [PdfExporter](https://github.com/mobile-dev-ufes/2026-2-proj-final-rabbit/blob/b111ef3d697b12e479c4f631742dbae147c4dde8/app/src/main/java/com/mobile/rabbit/export/PdfExporter.kt)<br>[DadosPdf](https://github.com/mobile-dev-ufes/2026-2-proj-final-rabbit/blob/b111ef3d697b12e479c4f631742dbae147c4dde8/app/src/main/java/com/mobile/rabbit/export/DadosPdf.kt)<br>[PdfAcoes](https://github.com/mobile-dev-ufes/2026-2-proj-final-rabbit/blob/b111ef3d697b12e479c4f631742dbae147c4dde8/app/src/main/java/com/mobile/rabbit/view/ui/PdfAcoes.kt) | 1 |
+| 5 | Tema claro e escuro | `view/ui/fragments/ConfigFragment.kt`<br>`utils/Preferencias.kt`<br>`RabbitApplication.kt`<br>`res/values-night/colors.xml`<br>`res/values-night/themes.xml` | [ConfigFragment](https://github.com/mobile-dev-ufes/2026-2-proj-final-rabbit/blob/b111ef3d697b12e479c4f631742dbae147c4dde8/app/src/main/java/com/mobile/rabbit/view/ui/fragments/ConfigFragment.kt)<br>[Preferencias](https://github.com/mobile-dev-ufes/2026-2-proj-final-rabbit/blob/b111ef3d697b12e479c4f631742dbae147c4dde8/app/src/main/java/com/mobile/rabbit/utils/Preferencias.kt)<br>[RabbitApplication](https://github.com/mobile-dev-ufes/2026-2-proj-final-rabbit/blob/b111ef3d697b12e479c4f631742dbae147c4dde8/app/src/main/java/com/mobile/rabbit/RabbitApplication.kt)<br>[colors.xml (night)](https://github.com/mobile-dev-ufes/2026-2-proj-final-rabbit/blob/b111ef3d697b12e479c4f631742dbae147c4dde8/app/src/main/res/values-night/colors.xml)<br>[themes.xml (night)](https://github.com/mobile-dev-ufes/2026-2-proj-final-rabbit/blob/b111ef3d697b12e479c4f631742dbae147c4dde8/app/src/main/res/values-night/themes.xml) | 1 |
+| 6 | Busca e filtros em uma RecyclerView | `view/ui/fragments/HistoricoFragment.kt`<br>`view/viewmodel/HistoricoViewModel.kt`<br>`data/local/dao/PartidaDAO.kt` | [HistoricoFragment](https://github.com/mobile-dev-ufes/2026-2-proj-final-rabbit/blob/b111ef3d697b12e479c4f631742dbae147c4dde8/app/src/main/java/com/mobile/rabbit/view/ui/fragments/HistoricoFragment.kt)<br>[HistoricoViewModel](https://github.com/mobile-dev-ufes/2026-2-proj-final-rabbit/blob/b111ef3d697b12e479c4f631742dbae147c4dde8/app/src/main/java/com/mobile/rabbit/view/viewmodel/HistoricoViewModel.kt)<br>[PartidaDAO](https://github.com/mobile-dev-ufes/2026-2-proj-final-rabbit/blob/b111ef3d697b12e479c4f631742dbae147c4dde8/app/src/main/java/com/mobile/rabbit/data/local/dao/PartidaDAO.kt) | 1 |
+| 7 | **TOTAL** | --- | --- | **7** |
