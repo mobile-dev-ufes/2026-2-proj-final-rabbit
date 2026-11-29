@@ -25,6 +25,7 @@ import com.mobile.rabbit.data.model.EquipeModel
 import com.mobile.rabbit.data.model.PartidaModel
 import com.mobile.rabbit.data.model.RodadaModel
 import com.mobile.rabbit.data.repository.PartidaRepository
+import com.mobile.rabbit.utils.Preferencias
 import kotlinx.coroutines.tasks.await
 import org.json.JSONObject
 
@@ -57,6 +58,7 @@ class PreparacaoActivity : AppCompatActivity() {
      */
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        Preferencias.aplicarTemaSalvo(this)
         enableEdgeToEdge()
         setContentView(R.layout.activity_preparacao)
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.nav_host)) { view, insets ->
